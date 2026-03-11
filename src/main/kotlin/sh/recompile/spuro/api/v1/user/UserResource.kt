@@ -7,6 +7,7 @@ import io.ktor.server.resources.*
 import io.ktor.server.routing.*
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
+import org.koin.ktor.ext.inject
 import sh.recompile.spuro.api.v1.ApiResponse
 import sh.recompile.spuro.api.v1.ApiV1
 import sh.recompile.spuro.api.v1.respond
@@ -93,8 +94,8 @@ class UserResource : ApiV1(), KoinComponent {
 }
 
 fun Route.userResource() {
+    val userResource: UserResource by inject()
     val logger = noCoLogger<UserResource>()
-    val userResource = UserResource()
 
     authenticate(SpuroAuthenticator.AUTH_JWT, SpuroAuthenticator.AUTH_API_KEY) {
         get<UserRoute.Ping> { path ->

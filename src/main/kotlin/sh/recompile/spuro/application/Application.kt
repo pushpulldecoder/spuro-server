@@ -29,9 +29,13 @@ import kotlinx.serialization.json.Json
 import org.koin.dsl.module
 import org.koin.ktor.plugin.Koin
 import org.slf4j.event.Level
+import sh.recompile.spuro.api.v1.beacon.BeaconResource
 import sh.recompile.spuro.api.v1.beacon.beaconResource
+import sh.recompile.spuro.api.v1.points.PointsResource
 import sh.recompile.spuro.api.v1.points.pointsResource
+import sh.recompile.spuro.api.v1.setup.SetupResource
 import sh.recompile.spuro.api.v1.setup.setupResource
+import sh.recompile.spuro.api.v1.user.UserResource
 import sh.recompile.spuro.api.v1.user.userResource
 import sh.recompile.spuro.authenticator.SpuroAuthenticator
 import sh.recompile.spuro.database.databaseFactory.DatabaseFactory
@@ -120,6 +124,12 @@ class Spuro : CliktCommand() {
         val pointsRepository: IPointsRepository = LocalPointsRepository(database)
         val fileRepository: IFileRepository = LocalFileRepository(appConfig)
 
+
+        val setupResource = SetupResource()
+        val userResource = UserResource()
+        val beaconResource = BeaconResource()
+        val pointsResource = PointsResource()
+
         val userManager = UserManager()
         val apiKeyManager = ApiKeyManager()
         val pointsManager = PointsManager()
@@ -130,6 +140,11 @@ class Spuro : CliktCommand() {
             single<IApiKeyRepository> { apiKeyRepository }
             single<IFileRepository> { fileRepository }
             single<IPointsRepository> { pointsRepository }
+
+            single { setupResource }
+            single { userResource }
+            single { beaconResource }
+            single { pointsResource }
 
             single<UserManager> { userManager }
             single<ApiKeyManager> { apiKeyManager }

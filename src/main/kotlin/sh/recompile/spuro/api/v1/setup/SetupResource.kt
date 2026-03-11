@@ -9,6 +9,7 @@ import io.ktor.server.resources.*
 import io.ktor.server.routing.*
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
+import org.koin.ktor.ext.inject
 import sh.recompile.spuro.api.v1.ApiResponse
 import sh.recompile.spuro.api.v1.ApiV1
 import sh.recompile.spuro.api.v1.respond
@@ -18,6 +19,7 @@ import sh.recompile.spuro.application.AppConfig
 import sh.recompile.spuro.manager.UserManager
 import sh.recompile.spuro.repository.userRepository.UserEmailAlreadyExistsException
 import sh.recompile.spuro.repository.userRepository.UserNameAlreadyExistsException
+import sh.recompile.spuro.repository.userRepository.UserRepositoryException
 import java.security.KeyFactory
 import java.security.interfaces.RSAPrivateKey
 import java.security.interfaces.RSAPublicKey
@@ -37,32 +39,17 @@ class SetupResource : ApiV1(), KoinComponent {
     }
 
     fun register(request: SetupRequest.Register): ApiResponse<String> {
-        try {
+        return try {
             val userView = userManager.putUser(request.username, request.email, request.password)
-            return ApiResponse.Ok(status = HttpStatusCode.Created, data = "User created")
-        } catch (e: UserEmailAlreadyExistsException) {
-            logger.error("User email already exists : {email}", request.email)
-            return ApiResponse.Error(status = HttpStatusCode.Conflict, errorMessage = e.message)
-        } catch (e: UserNameAlreadyExistsException) {
-            logger.error("User name already exists : {username}", request.username)
-            return ApiResponse.Error(status = HttpStatusCode.Conflict, errorMessage = e.message)
+            ApiResponse.Ok(status = HttpStatusCode.Created, data = "User created")
         } catch (e: Exception) {
             logger.error(e)
-            return ApiResponse.Error(status = HttpStatusCode.UnprocessableEntity, errorMessage = "Unknown error")
-        }
-
-        try {
-            val userView = userManager.putUser(request.username, request.email, request.password)
-            return ApiResponse.Ok(status = HttpStatusCode.Created, data = "User created")
-        } catch (e: UserEmailAlreadyExistsException) {
-            logger.error("User email already exists : {email}", request.email)
-            return ApiResponse.Error(status = HttpStatusCode.Conflict, errorMessage = e.message)
-        } catch (e: UserNameAlreadyExistsException) {
-            logger.error("User name already exists : {username}", request.username)
-            return ApiResponse.Error(status = HttpStatusCode.Conflict, errorMessage = e.message)
-        } catch (e: Exception) {
-            logger.error(e)
-            return ApiResponse.Error(status = HttpStatusCode.UnprocessableEntity, errorMessage = "Unknown error")
+            when(e) {
+                is UserEmailAlreadyExistsException -> ApiResponse.Error(status = HttpStatusCode.Conflict, errorMessage = e.message)
+                is UserNameAlreadyExistsException -> ApiResponse.Error(status = HttpStatusCode.Conflict, errorMessage = e.message)
+                is UserRepositoryException -> ApiResponse.Error(status = HttpStatusCode.UnprocessableEntity, errorMessage = "Unknown error")
+                else -> ApiResponse.Error(status = HttpStatusCode.InternalServerError, errorMessage = "Unknown error")
+            }
         }
     }
 
@@ -83,7 +70,7 @@ class SetupResource : ApiV1(), KoinComponent {
 
 @OptIn(ExperimentalUuidApi::class)
 fun Route.setupResource() {
-    val setupResource = SetupResource()
+    val setupResource: SetupResource by inject()
 
     get<SetupRoute.Ping> {
         val response = setupResource.ping()

@@ -8,6 +8,7 @@ import io.ktor.server.routing.*
 import io.ktor.utils.io.InternalAPI
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
+import org.koin.ktor.ext.inject
 import sh.recompile.spuro.api.v1.ApiResponse
 import sh.recompile.spuro.api.v1.ApiV1
 import sh.recompile.spuro.api.v1.respond
@@ -59,8 +60,8 @@ class PointsResource : ApiV1(), KoinComponent {
 
 @OptIn(InternalAPI::class)
 fun Route.pointsResource() {
+    val pointsResource: PointsResource by inject()
     val logger = noCoLogger<PointsResource>()
-    val pointsResource = PointsResource()
 
     authenticate(SpuroAuthenticator.AUTH_JWT, SpuroAuthenticator.AUTH_API_KEY) {
         get<PointsRoute.PointsCountDate> { request ->
