@@ -1,0 +1,43 @@
+meta {
+  name: GET setup-ping
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/v1/ping
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+example {
+  name: Example#1
+  
+  request: {
+    url: {{baseUrl}}/api/v1/ping
+    method: GET
+    mode: none
+  }
+  
+  response: {
+    headers: {
+      Content-Type: */*
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: text
+      content: '''
+        pong
+      '''
+    }
+  }
+}

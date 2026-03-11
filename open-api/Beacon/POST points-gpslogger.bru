@@ -1,0 +1,39 @@
+meta {
+  name: POST points-gpslogger
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrlV1}}/beacon/gpslogger
+  body: json
+  auth: apikey
+}
+
+auth:apikey {
+  key: super-secret-key
+  value: 7ae55665a6b2d086e866ac4ef34275026afc22f2b1f4d2e1e05a31cd4c0dbe64
+  placement: header
+}
+
+body:json {
+  {
+    "provider": "test_previder",
+    "device": "test_device",
+    "lat": "42.2678",
+    "lon": "-83.0084",
+    "alt": "131",
+    "acc": "13.17",
+    "spd": "0.42",
+    "dir": "47.13",
+    "epoch": "1772253225",
+    "local_time": "2026-02-28T04:33:46.158Z",
+    "batt": "71",
+    "batt_chrg": "false"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

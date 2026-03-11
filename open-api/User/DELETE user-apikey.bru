@@ -1,0 +1,16 @@
+meta {
+  name: DELETE user-apikey
+  type: http
+  seq: 6
+}
+
+delete {
+  url: {{baseUrlV1}}/user/api/test_key_1
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

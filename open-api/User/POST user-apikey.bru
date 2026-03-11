@@ -1,0 +1,23 @@
+meta {
+  name: POST user-apikey
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrlV1}}/user/api
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "key_name": "tes123dsdfc3r-qe",
+    "permissions": [1]
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

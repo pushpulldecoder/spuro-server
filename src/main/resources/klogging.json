@@ -1,0 +1,35 @@
+{
+  "sinks": {
+    "console": {
+      "renderWith": "RENDER_ANSI",
+      "sendTo": "STDOUT"
+    },
+    "stdout": {
+      "renderWith": "RENDER_ANSI",
+      "sendTo": "STDOUT"
+    },
+    "stdErr": {
+      "renderWith": "RENDER_ANSI",
+      "sendTo": "STDERR"
+    }
+  },
+  "kloggingMinLogLevel": "DEBUG",
+  "minDirectLogLevel": "INFO",
+  "baseContext": {
+    "appName": "spuro",
+    "buildNumber": "0.0.1"
+  },
+  "logging": [
+    {
+      "fromLoggerBase": "sh.recompile.spuro",
+      "levelRanges": [
+        {
+          "fromMinLevel": "DEBUG",
+          "toSinks": [
+            "stdout"
+          ]
+        }
+      ]
+    }
+  ]
+}

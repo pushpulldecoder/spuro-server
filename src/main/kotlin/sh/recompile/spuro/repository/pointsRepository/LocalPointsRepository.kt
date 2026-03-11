@@ -1,0 +1,83 @@
+package sh.recompile.spuro.repository.pointsRepository
+
+import io.klogging.noCoLogger
+import kotlinx.datetime.LocalDate
+import org.jetbrains.exposed.v1.core.alias
+import org.jetbrains.exposed.v1.core.count
+import org.jetbrains.exposed.v1.core.eq
+import org.jetbrains.exposed.v1.exceptions.ExposedSQLException
+import org.jetbrains.exposed.v1.jdbc.Database
+import org.jetbrains.exposed.v1.jdbc.select
+import org.postgresql.util.PSQLException
+import sh.recompile.spuro.dataStructure.table.dbTransactionBlocking
+import sh.recompile.spuro.database.model.PointStageable
+import sh.recompile.spuro.database.table.PointStagingEntity
+import sh.recompile.spuro.database.table.PointsStagingTable
+import sh.recompile.spuro.database.table.UserEntity
+import sh.recompile.spuro.extensions.postgis.dateTimeToDateChar2
+import sh.recompile.spuro.extensions.toPrettyString
+import java.time.OffsetDateTime
+import kotlin.uuid.ExperimentalUuidApi
+import kotlin.uuid.Uuid
+
+
+@OptIn(ExperimentalUuidApi::class)
+class LocalPointsRepository(private val database: Database) : IPointsRepository {
+    private val logger = noCoLogger<LocalPointsRepository>()
+
+    override fun putPointStageable(pointStageable: PointStageable) {
+        try {
+            val user = dbTransactionBlocking(db = database) { UserEntity.findById(pointStageable.userId) }
+            if (user == null) throw PointsRepositoryException(message = "Unknown error")
+            dbTransactionBlocking(db = database) {
+                PointStagingEntity.new {
+                    this.user = user
+//                    provider = pointStageable.provider
+//                    device = pointStageable.device
+                    coordinate = pointStageable.coordinate
+                    altitude = pointStageable.altitude
+                    speed = pointStageable.speed
+                    direction = pointStageable.direction
+                    accuracy = pointStageable.accuracy
+                    timestamp = pointStageable.timestamp
+                    batteryPercent = pointStageable.batteryPercent
+                    isCharging = pointStageable.isCharging
+                }
+            }
+        } catch (e: ExposedSQLException) {
+            logger.debug(e)
+            val constraint = (e.cause as? PSQLException)?.serverErrorMessage?.constraint
+            when (constraint) {
+                "unique_points_staging__user_beacon_timestamp" -> throw UniqueBeaconTimestampException(pointStageable.timestamp.toPrettyString(), pointStageable.device, pointStageable.provider)
+                else -> throw e
+            }
+        } catch (e: Exception) {
+            logger.error(e)
+            throw PointsRepositoryException(message = "Unknown error")
+        }
+    }
+
+    override fun getPointsCountByDate(userId: Uuid, startTimestamp: OffsetDateTime, endTimestamp: OffsetDateTime): Map<LocalDate, Long> {
+//        ***   Adjust by timezone
+        try {
+            return dbTransactionBlocking(db = database) {
+                val stdDate = dateTimeToDateChar2(PointsStagingTable.timestamp).alias("std_date")
+
+                val dataPointCountMap = PointsStagingTable
+                    .select(stdDate, PointsStagingTable.id.count())
+                    .where { PointsStagingTable.userId eq userId }
+                    .groupBy(stdDate)
+                    .associate { resultRow ->
+                        val date = LocalDate.parse(resultRow[dateTimeToDateChar2(PointsStagingTable.timestamp)]!!)
+                        Pair(date, resultRow[PointsStagingTable.id.count()])
+                    }
+
+                return@dbTransactionBlocking dataPointCountMap
+            }
+        } catch (e: Exception) {
+            logger.error(e)
+            throw PointsRepositoryException(message = "Unknown error")
+        }
+    }
+}
+

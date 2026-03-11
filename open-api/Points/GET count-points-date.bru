@@ -1,0 +1,22 @@
+meta {
+  name: GET count-points-date
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrlV1}}/points/count?start=2026-02-10&end=2026-03-10&offset=+0100
+  body: none
+  auth: inherit
+}
+
+params:query {
+  start: 2026-02-10
+  end: 2026-03-10
+  offset: +0100
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

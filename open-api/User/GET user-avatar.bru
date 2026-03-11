@@ -1,0 +1,20 @@
+meta {
+  name: GET user-avatar
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrlV1}}/avatar/6ed6c613-448a-4c3c-9a72-c04798cbb95a
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

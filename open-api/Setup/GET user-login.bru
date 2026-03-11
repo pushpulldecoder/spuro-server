@@ -1,0 +1,20 @@
+meta {
+  name: GET user-login
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrlV1}}/login
+  body: none
+  auth: basic
+}
+
+auth:basic {
+  username: user1@email.com
+  password: password
+}
+
+vars:pre-request {
+  baseUrl: https://spuro.tailnet.absurd.cafe
+}

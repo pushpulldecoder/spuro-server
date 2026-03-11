@@ -1,0 +1,20 @@
+meta {
+  name: POST user-avatar
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrlV1}}/user/avatar
+  body: file
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

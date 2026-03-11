@@ -1,0 +1,13 @@
+meta {
+  name: User
+}
+
+auth {
+  mode: apikey
+}
+
+auth:apikey {
+  key: super-secret-key
+  value: {{apiKey}}
+  placement: header
+}
