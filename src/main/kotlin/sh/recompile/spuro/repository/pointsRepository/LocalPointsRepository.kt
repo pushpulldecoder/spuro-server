@@ -3,11 +3,15 @@ package sh.recompile.spuro.repository.pointsRepository
 import io.klogging.noCoLogger
 import kotlinx.datetime.LocalDate
 import org.jetbrains.exposed.v1.core.alias
+import org.jetbrains.exposed.v1.core.and
 import org.jetbrains.exposed.v1.core.count
 import org.jetbrains.exposed.v1.core.eq
+import org.jetbrains.exposed.v1.core.greaterEq
+import org.jetbrains.exposed.v1.core.less
 import org.jetbrains.exposed.v1.exceptions.ExposedSQLException
 import org.jetbrains.exposed.v1.jdbc.Database
 import org.jetbrains.exposed.v1.jdbc.select
+import org.jetbrains.exposed.v1.jdbc.selectAll
 import org.postgresql.util.PSQLException
 import sh.recompile.spuro.dataStructure.table.dbTransactionBlocking
 import sh.recompile.spuro.database.model.PointStageable
@@ -15,7 +19,8 @@ import sh.recompile.spuro.database.table.PointStagingEntity
 import sh.recompile.spuro.database.table.PointsStagingTable
 import sh.recompile.spuro.database.table.UserEntity
 import sh.recompile.spuro.extensions.postgis.dateTimeToDateChar2
-import sh.recompile.spuro.extensions.toPrettyString
+import sh.recompile.spuro.extensions.time.TimeRange
+import sh.recompile.spuro.extensions.time.toPrettyString
 import java.time.OffsetDateTime
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
@@ -61,12 +66,12 @@ class LocalPointsRepository(private val database: Database) : IPointsRepository 
 //        ***   Adjust by timezone
         try {
             return dbTransactionBlocking(db = database) {
-                val stdDate = dateTimeToDateChar2(PointsStagingTable.timestamp).alias("std_date")
+                val dbDate = dateTimeToDateChar2(PointsStagingTable.timestamp).alias("std_date")
 
                 val dataPointCountMap = PointsStagingTable
-                    .select(stdDate, PointsStagingTable.id.count())
+                    .select(dbDate, PointsStagingTable.id.count())
                     .where { PointsStagingTable.userId eq userId }
-                    .groupBy(stdDate)
+                    .groupBy(dbDate)
                     .associate { resultRow ->
                         val date = LocalDate.parse(resultRow[dateTimeToDateChar2(PointsStagingTable.timestamp)]!!)
                         Pair(date, resultRow[PointsStagingTable.id.count()])
@@ -77,6 +82,21 @@ class LocalPointsRepository(private val database: Database) : IPointsRepository 
         } catch (e: Exception) {
             logger.error(e)
             throw PointsRepositoryException(message = "Unknown error")
+        }
+    }
+
+    override fun getRawPointsInTimeRange(userId: Uuid, timeRange: TimeRange): Map<String?, List<PointStagingEntity>> {
+        return dbTransactionBlocking(db = database, readOnly = true) {
+            val dbDate = dateTimeToDateChar2(PointsStagingTable.timestamp).alias("std_date")
+
+            val beaconPointsList = PointsStagingTable
+                .selectAll()
+                .where { (PointsStagingTable.userId eq userId) and (PointsStagingTable.timestamp greaterEq timeRange.startTimestamp) and (PointsStagingTable.timestamp less timeRange.endTimestamp) }
+                .sortedBy { it[PointsStagingTable.timestamp] }
+                .map { PointStagingEntity.wrapRow(it) }
+                .groupBy { it.beacon }
+
+            return@dbTransactionBlocking beaconPointsList
         }
     }
 }

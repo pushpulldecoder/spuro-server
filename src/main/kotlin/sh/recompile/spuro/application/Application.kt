@@ -172,7 +172,6 @@ class Spuro : CliktCommand() {
             }
         }
 
-        install(Compression)
         if (appConfig.isDebug) {
             install(CallLogging) {
                 level = Level.INFO
@@ -183,7 +182,7 @@ class Spuro : CliktCommand() {
         install(ContentNegotiation) {
             json(
                 Json {
-                    prettyPrint = true
+                    prettyPrint = false
                     isLenient = true
                     ignoreUnknownKeys = true
                 }
@@ -194,7 +193,7 @@ class Spuro : CliktCommand() {
             exception<Exception> { call, e ->
                 call.respond(HttpStatusCode.BadRequest, "Invalid request format")
                 mLogger.error(e)
-                mLogger.error("excepetion")
+                mLogger.error("exception")
             }
             this.unhandled {
                 mLogger.error("Unhandled exception occurred", it)

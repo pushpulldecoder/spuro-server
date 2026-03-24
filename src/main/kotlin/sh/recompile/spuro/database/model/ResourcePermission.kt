@@ -34,8 +34,11 @@ sealed class ResourcePermission {
     }
 
     sealed class PointsRoute : ResourcePermission() {
-        object PointsRouteCountDateGet : PointsRoute() {
+        object Raw: PointsRoute() {
             override val id: Int = 5
+        }
+        object PointsRouteCountDateGet : PointsRoute() {
+            override val id: Int = 6
         }
     }
 }
@@ -46,5 +49,6 @@ val ResourcePermissionIdMap = mutableMapOf(
     2 to ResourcePermission.UserRoute.ProfileGet,
     3 to ResourcePermission.UserRoute.AvatarPost,
     4 to ResourcePermission.BeaconRoute.GpsLoggerPost,
-    5 to ResourcePermission.PointsRoute.PointsRouteCountDateGet
+    5 to ResourcePermission.PointsRoute.Raw,
+    6 to ResourcePermission.PointsRoute.PointsRouteCountDateGet
 )

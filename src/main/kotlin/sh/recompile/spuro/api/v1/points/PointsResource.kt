@@ -6,6 +6,7 @@ import io.ktor.server.auth.*
 import io.ktor.server.resources.*
 import io.ktor.server.routing.*
 import io.ktor.utils.io.InternalAPI
+import kotlinx.serialization.json.Json
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 import org.koin.ktor.ext.inject
@@ -15,7 +16,13 @@ import sh.recompile.spuro.api.v1.respond
 import sh.recompile.spuro.authenticator.SpuroAuthenticator
 import sh.recompile.spuro.authenticator.UserPrincipal1
 import sh.recompile.spuro.database.model.ResourcePermission
+import sh.recompile.spuro.extensions.result.Result
+import sh.recompile.spuro.extensions.result.isSuccess
+import sh.recompile.spuro.extensions.time.TimeError
+import sh.recompile.spuro.extensions.time.TimeRange
+import sh.recompile.spuro.extensions.time.timesToRange
 import sh.recompile.spuro.manager.PointsManager
+import sh.recompile.spuro.structure.gpx.Gpx
 import java.time.LocalDate
 import java.time.ZoneOffset
 import kotlin.uuid.ExperimentalUuidApi
@@ -49,11 +56,30 @@ class PointsResource : ApiV1(), KoinComponent {
                 noDays = datePointCountMap.size,
                 datePointCountMap = datePointCountMap
             )
-            return if (datePointCountMap.isEmpty()) ApiResponse.Ok(status = HttpStatusCode.NoContent, data = response)
+            return if (datePointCountMap.isEmpty()) ApiResponse.NoData
             else ApiResponse.Ok(status = HttpStatusCode.OK, data = response)
         } catch (e: Exception) {
             logger.error(e)
             return ApiResponse.Error(status = HttpStatusCode.BadRequest, errorMessage = "Unable to process request")
+        }
+    }
+
+    fun getRawPointsWithinDateRange(userPrincipal: UserPrincipal1.Authorized, start: String?, end: String?): ApiResponse<Gpx> {
+        if (start == null) return ApiResponse.Error(status = HttpStatusCode.BadRequest, errorMessage = "Invalid start timestamp")
+        if (end == null) return ApiResponse.Error(status = HttpStatusCode.BadRequest, errorMessage = "Invalid end timestamp")
+
+        val timeRangeResult: Result<TimeRange, TimeError> = timesToRange(start, end)
+        if (timeRangeResult.isSuccess()) {
+            try {
+                val gpx = pointsManager.getRawPointsInTimeRange(userId = userPrincipal.userId, timeRange = timeRangeResult.value)
+                return if (gpx == null) ApiResponse.NoData
+                else ApiResponse.Ok(status = HttpStatusCode.OK, data = gpx)
+            } catch (e: Exception) {
+                logger.error(e)
+                return ApiResponse.Error(status = HttpStatusCode.BadRequest, errorMessage = "Unable to process request")
+            }
+        } else {
+            return ApiResponse.Error(status = HttpStatusCode.UnprocessableEntity, errorMessage = timeRangeResult.error.message)
         }
     }
 }
@@ -70,6 +96,16 @@ fun Route.pointsResource() {
                 checkAccessCondition = { userPrincipal -> ResourcePermission.PointsRoute.PointsRouteCountDateGet.id in userPrincipal.permissions }
             ) { userPrincipal ->
                 val apiResponse = pointsResource.countPointsByDate(userPrincipal = userPrincipal, start = request.start, end = request.end, offset = request.offset)
+                call.respond(apiResponse = apiResponse)
+            }
+        }
+
+        get<PointsRoute.Raw> { request ->
+            pointsResource.onAuthenticate(
+                routingContext = this,
+                checkAccessCondition = { userPrincipal -> ResourcePermission.PointsRoute.Raw.id in userPrincipal.permissions }
+            ) { userPrincipal ->
+                val apiResponse = pointsResource.getRawPointsWithinDateRange(userPrincipal = userPrincipal, start = request.start, end = request.end)
                 call.respond(apiResponse = apiResponse)
             }
         }

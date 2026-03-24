@@ -32,6 +32,12 @@ ktor {
     }
 }
 
+//kotlin {
+//    compilerOptions {
+//        freeCompilerArgs.add("-Xcontext-parameters")
+//    }
+//}
+
 dependencies {
 //    implementation(project(":core"))
 //    implementation(libs.ktor.server.task.scheduling.core)
@@ -68,6 +74,7 @@ dependencies {
     implementation(libs.ktor.server.cors)
     implementation(libs.ktor.server.conditional.headers)
     implementation(libs.ktor.server.compression)
+    implementation(libs.ktor.server.compression.zstd)
     implementation(libs.ktor.server.resources)
     implementation(libs.ktor.server.request.validation)
     implementation(libs.ktor.server.swagger)
@@ -119,6 +126,10 @@ dependencies {
 
 //    Gpx
     implementation(libs.jenetics.jpx)
+    implementation(libs.spatialk.geojson)
+    implementation(libs.spatialk.turf)
+//    implementation(libs.geojson4j)
+
     implementation(libs.clikt.parser)
 
 //    Image manipulation

@@ -4,7 +4,7 @@ exposed-version = "1.0.0"
 h2-version = "2.4.240"
 koin-version = "4.1.1"
 #kotlin-version = "2.1.10"
-kotlin-version = "2.3.20-Beta2"
+kotlin-version = "2.3.20"
 #kotlin = "2.2.20-RC"
 kotlinx-rpc = "0.10.2"
 ktor-version = "3.4.0"
@@ -28,6 +28,8 @@ jobrunr-kotlin-version = "3.1.2"
 apache-email-version = "2.0.0-M1"
 
 jpx-version = "3.2.1"
+spatialk-geojson-version = "0.6.1"
+geojson4j-version = "1.0.9"
 
 clikt-version = "5.1.0"
 
@@ -69,6 +71,7 @@ ktor-server-forwarded-headers = { module = "io.ktor:ktor-server-forwarded-header
 ktor-server-cors = { module = "io.ktor:ktor-server-cors", version.ref = "ktor-version" }
 ktor-server-conditional-headers = { module = "io.ktor:ktor-server-conditional-headers", version.ref = "ktor-version" }
 ktor-server-compression = { module = "io.ktor:ktor-server-compression", version.ref = "ktor-version" }
+ktor-server-compression-zstd = { module = "io.ktor:ktor-server-compression-zstd", version.ref = "ktor-version" }
 ktor-server-config-yaml = { module = "io.ktor:ktor-server-config-yaml", version.ref = "ktor-version" }
 ktor-server-test-host = { module = "io.ktor:ktor-server-test-host", version.ref = "ktor-version" }
 ktor-server-resources = { module = "io.ktor:ktor-server-resources", version.ref = "ktor-version" }
@@ -123,6 +126,11 @@ apache-email-javax = { group = "org.apache.commons", name = "commons-email2-java
 
 #   Gpx
 jenetics-jpx = { group = "io.jenetics", name = "jpx", version.ref = "jpx-version" }
+spatialk-geojson = { group = "org.maplibre.spatialk", name = "geojson", version.ref = "spatialk-geojson-version" }
+spatialk-turf = { group = "org.maplibre.spatialk", name = "turf", version.ref = "spatialk-geojson-version" }
+spatialk-units = { group = "org.maplibre.spatialk", name = "units", version.ref = "spatialk-geojson-version" }
+geojson4j = { group = "io.github.nramc", name = "geojson4j", version.ref = "geojson4j-version" }
+
 
 clikt-parser = { group = "com.github.ajalt.clikt", name = "clikt", version.ref = "clikt-version" }
 
