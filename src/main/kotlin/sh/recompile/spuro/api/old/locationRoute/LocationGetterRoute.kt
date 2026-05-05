@@ -9,7 +9,6 @@ import kotlinx.serialization.json.Json
 import org.koin.ktor.ext.inject
 import sh.recompile.spuro.api.old.routeData.LocationRoute
 import sh.recompile.spuro.authenticator.SpuroAuthenticator
-import sh.recompile.spuro.authenticator.UserPrincipal
 import sh.recompile.spuro.dataStructure.repository.location.LocationRepository
 import java.time.OffsetDateTime
 import kotlin.uuid.ExperimentalUuidApi

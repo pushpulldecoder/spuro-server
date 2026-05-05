@@ -2,12 +2,19 @@ package sh.recompile.spuro.repository.pointsRepository
 
 import io.klogging.noCoLogger
 import kotlinx.datetime.LocalDate
+import org.jetbrains.exposed.v1.core.ColumnSet
+import org.jetbrains.exposed.v1.core.JoinType
+import org.jetbrains.exposed.v1.core.SortOrder
 import org.jetbrains.exposed.v1.core.alias
 import org.jetbrains.exposed.v1.core.and
 import org.jetbrains.exposed.v1.core.count
 import org.jetbrains.exposed.v1.core.eq
 import org.jetbrains.exposed.v1.core.greaterEq
+import org.jetbrains.exposed.v1.core.inList
+import org.jetbrains.exposed.v1.core.innerJoin
+import org.jetbrains.exposed.v1.core.joinQuery
 import org.jetbrains.exposed.v1.core.less
+import org.jetbrains.exposed.v1.core.max
 import org.jetbrains.exposed.v1.exceptions.ExposedSQLException
 import org.jetbrains.exposed.v1.jdbc.Database
 import org.jetbrains.exposed.v1.jdbc.select
@@ -21,6 +28,7 @@ import sh.recompile.spuro.database.table.UserEntity
 import sh.recompile.spuro.extensions.postgis.dateTimeToDateChar2
 import sh.recompile.spuro.extensions.time.TimeRange
 import sh.recompile.spuro.extensions.time.toPrettyString
+import sh.recompile.spuro.structure.gpx.WayPointType
 import java.time.OffsetDateTime
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
@@ -37,23 +45,22 @@ class LocalPointsRepository(private val database: Database) : IPointsRepository 
             dbTransactionBlocking(db = database) {
                 PointStagingEntity.new {
                     this.user = user
-//                    provider = pointStageable.provider
-//                    device = pointStageable.device
-                    coordinate = pointStageable.coordinate
-                    altitude = pointStageable.altitude
-                    speed = pointStageable.speed
-                    direction = pointStageable.direction
-                    accuracy = pointStageable.accuracy
-                    timestamp = pointStageable.timestamp
-                    batteryPercent = pointStageable.batteryPercent
-                    isCharging = pointStageable.isCharging
+                    this.beacon = pointStageable.beacon
+                    this.coordinate = pointStageable.coordinate
+                    this.altitude = pointStageable.altitude
+                    this.speed = pointStageable.speed
+                    this.direction = pointStageable.direction
+                    this.accuracy = pointStageable.accuracy
+                    this.timestamp = pointStageable.timestamp
+                    this.batteryPercent = pointStageable.batteryPercent
+                    this.isCharging = pointStageable.isCharging
                 }
             }
         } catch (e: ExposedSQLException) {
             logger.debug(e)
             val constraint = (e.cause as? PSQLException)?.serverErrorMessage?.constraint
             when (constraint) {
-                "unique_points_staging__user_beacon_timestamp" -> throw UniqueBeaconTimestampException(pointStageable.timestamp.toPrettyString(), pointStageable.device, pointStageable.provider)
+                "unique_points_staging__user_beacon_timestamp" -> throw UniqueBeaconTimestampException(pointStageable.timestamp.toPrettyString(), pointStageable.beacon)
                 else -> throw e
             }
         } catch (e: Exception) {
@@ -97,6 +104,21 @@ class LocalPointsRepository(private val database: Database) : IPointsRepository 
                 .groupBy { it.beacon }
 
             return@dbTransactionBlocking beaconPointsList
+        }
+    }
+
+    override fun getLatestPointsPerBeacon(userId: Uuid): List<PointStagingEntity> {
+        return dbTransactionBlocking(db = database, readOnly = true) {
+
+            val points = PointsStagingTable
+                .selectAll()
+                .withDistinctOn(PointsStagingTable.beacon)
+                .orderBy(PointsStagingTable.beacon)
+                .orderBy(PointsStagingTable.timestamp, SortOrder.DESC)
+                .map { PointStagingEntity.wrapRow(it) }
+
+
+            return@dbTransactionBlocking points
         }
     }
 }

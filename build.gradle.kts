@@ -82,6 +82,9 @@ dependencies {
     implementation(libs.ktor.server.routing.openapi)
     implementation(libs.ktor.server.swagger.codegen.generators)
 
+    implementation(libs.ktor.client)
+    implementation(libs.ktor.client.content.negotiation)
+
 //    Koin
     implementation(libs.koin.ktor)
 //    implementation(libs.koin.logger.slf4j)
@@ -137,6 +140,7 @@ dependencies {
     implementation(libs.image.ashampoo)
 
 
+
     implementation(libs.kotlinx.rpc.krpc.ktor.client)
     implementation(libs.kotlinx.rpc.krpc.ktor.server)
 
@@ -155,5 +159,9 @@ tasks.named<com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar>("shadowJ
     manifest {
         // Optionally, set the main class for the shadowed JAR.
         attributes["Main-Class"] = "sh.recompile.spuro.application.ApplicationKt"
+        mergeServiceFiles {
+            include("META-INF/services/**")
+            duplicatesStrategy = DuplicatesStrategy.INCLUDE
+        }
     }
 }

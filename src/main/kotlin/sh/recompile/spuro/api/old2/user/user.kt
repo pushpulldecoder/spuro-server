@@ -9,7 +9,6 @@ import kotlinx.serialization.json.Json
 import org.koin.ktor.ext.inject
 import sh.recompile.spuro.api.old2.setup.SetupStr
 import sh.recompile.spuro.authenticator.SpuroAuthenticator
-import sh.recompile.spuro.authenticator.UserPrincipal
 import sh.recompile.spuro.application.AppConfig
 import sh.recompile.spuro.module.export.ExportManager
 import java.time.OffsetDateTime

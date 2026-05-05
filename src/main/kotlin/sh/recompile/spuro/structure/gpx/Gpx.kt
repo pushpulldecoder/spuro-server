@@ -2,17 +2,19 @@ package sh.recompile.spuro.structure.gpx
 
 import io.jenetics.jpx.GPX
 import io.jenetics.jpx.Track
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 
 @Serializable
 data class Gpx(
-    val version: String,
-    val creator: String,
-    val metadata: Metadata?,
-    val extensions: Map<String, String>?,
-    val wayPoints: List<WayPointType>?,
-    val tracks: List<TrackType>?
+    @SerialName(value = "version") val version: String,
+    @SerialName(value = "creator") val creator: String,
+    @SerialName(value = "metadata") val metadata: Metadata?,
+    @SerialName(value = "extensions") val extensions: Map<String, String>?,
+    @SerialName(value = "wpt") val wayPoints: List<WayPointType>?,
+//    @SerialName(value = "rte") val routes: List<TrackType>?,
+    @SerialName(value = "trk") val tracks: List<TrackType>?,
 ) {
     class Builder {
         var version: String? = "1.1"

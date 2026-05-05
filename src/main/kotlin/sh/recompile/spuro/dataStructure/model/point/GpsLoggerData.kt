@@ -11,8 +11,7 @@ import kotlin.uuid.Uuid
 
 @Serializable
 data class GpsLoggerData(
-    @SerialName(value = "provider") val provider: String? = null,
-    @SerialName(value = "device") val device: String? = null,
+    @SerialName(value = "beacon") val beacon: String? = null,
     @SerialName(value = "lat") val latitude: Double,
     @SerialName(value = "lon") val longitude: Double,
     @SerialName(value = "alt") val altitude: Float? = null,
@@ -43,8 +42,7 @@ data class GpsLoggerData(
             speed = speed,
             direction = direction,
             accuracy = accuracy,
-            provider = provider,
-            device = device,
+            beacon = beacon,
             batteryPercent = batteryPercent,
             isCharging = isCharging
         )

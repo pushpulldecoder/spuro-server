@@ -9,7 +9,7 @@ import kotlin.test.assertEquals
 
 class ApplicationTest {
 
-    val BASE_URL = "https://spuro.tailnet.absurd.cafe"
+    val BASE_URL = "https://spuro.birdnet.absurd.cafe"
 
     @Test
     fun testRoot() = testApplication {

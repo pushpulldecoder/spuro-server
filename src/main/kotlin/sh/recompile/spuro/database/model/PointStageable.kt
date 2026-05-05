@@ -18,8 +18,7 @@ data class PointStageable (
     val speed: Float?,
     val direction: Float?,
     val accuracy: Float?,
-    val provider: String?,
-    val device: String?,
+    val beacon: String?,
     val batteryPercent: Float?,
     val isCharging: Boolean?,
 )

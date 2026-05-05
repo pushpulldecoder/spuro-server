@@ -45,6 +45,7 @@ import sh.recompile.spuro.extensions.plugins.RequestLoggingPlugin
 import sh.recompile.spuro.manager.ApiKeyManager
 import sh.recompile.spuro.manager.PointsManager
 import sh.recompile.spuro.manager.UserManager
+import sh.recompile.spuro.module.notinatim.NominatimApi
 import sh.recompile.spuro.module.serverMonitor.ServerMonitor
 import sh.recompile.spuro.repository.apiKeyRepository.IApiKeyRepository
 import sh.recompile.spuro.repository.apiKeyRepository.LocalApiKeyRepository
@@ -54,11 +55,12 @@ import sh.recompile.spuro.repository.pointsRepository.IPointsRepository
 import sh.recompile.spuro.repository.pointsRepository.LocalPointsRepository
 import sh.recompile.spuro.repository.userRepository.IUserRepository
 import sh.recompile.spuro.repository.userRepository.LocalUserRepository
+import sh.recompile.spuro.service.geocoder.GeocoderService
 import java.io.File
 import java.net.BindException
 
 
-fun main(args: Array<String>) = Spuro().main(args)
+fun main(args: Array<String>): Unit = Spuro().main(args)
 
 class Spuro : CliktCommand() {
 
@@ -134,8 +136,15 @@ class Spuro : CliktCommand() {
         val apiKeyManager = ApiKeyManager()
         val pointsManager = PointsManager()
 
+        val nominatimApi = NominatimApi()
+        val geocoderService = GeocoderService()
+
         val koinModules = module {
             single { appConfig }
+
+            single<NominatimApi>{ nominatimApi }
+            single<GeocoderService> { geocoderService }
+
             single<IUserRepository> { userRepository }
             single<IApiKeyRepository> { apiKeyRepository }
             single<IFileRepository> { fileRepository }
@@ -149,6 +158,7 @@ class Spuro : CliktCommand() {
             single<UserManager> { userManager }
             single<ApiKeyManager> { apiKeyManager }
             single<PointsManager> { pointsManager }
+
         }
 
         install(Koin) {

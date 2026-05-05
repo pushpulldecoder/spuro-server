@@ -9,7 +9,6 @@ import kotlinx.serialization.json.Json
 import org.koin.ktor.ext.inject
 import sh.recompile.spuro.api.old.routeData.TrackRoute
 import sh.recompile.spuro.authenticator.SpuroAuthenticator
-import sh.recompile.spuro.authenticator.UserPrincipal
 import sh.recompile.spuro.dataStructure.model.point.GpsLoggerData
 import sh.recompile.spuro.dataStructure.model.point.OwnTracksData
 import sh.recompile.spuro.dataStructure.model.point.OwnTracksLocationData

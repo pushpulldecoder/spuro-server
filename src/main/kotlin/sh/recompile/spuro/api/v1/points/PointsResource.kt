@@ -6,12 +6,12 @@ import io.ktor.server.auth.*
 import io.ktor.server.resources.*
 import io.ktor.server.routing.*
 import io.ktor.utils.io.InternalAPI
-import kotlinx.serialization.json.Json
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 import org.koin.ktor.ext.inject
 import sh.recompile.spuro.api.v1.ApiResponse
 import sh.recompile.spuro.api.v1.ApiV1
+import sh.recompile.spuro.api.v1.points.pointsResponse.LivePointsResponse
 import sh.recompile.spuro.api.v1.respond
 import sh.recompile.spuro.authenticator.SpuroAuthenticator
 import sh.recompile.spuro.authenticator.UserPrincipal1
@@ -22,7 +22,9 @@ import sh.recompile.spuro.extensions.time.TimeError
 import sh.recompile.spuro.extensions.time.TimeRange
 import sh.recompile.spuro.extensions.time.timesToRange
 import sh.recompile.spuro.manager.PointsManager
+import sh.recompile.spuro.service.geocoder.GeocoderService
 import sh.recompile.spuro.structure.gpx.Gpx
+import sh.recompile.spuro.structure.gpx.WayPointType
 import java.time.LocalDate
 import java.time.ZoneOffset
 import kotlin.uuid.ExperimentalUuidApi
@@ -32,6 +34,7 @@ import kotlin.uuid.ExperimentalUuidApi
 class PointsResource : ApiV1(), KoinComponent {
     val logger = noCoLogger<PointsResource>()
     val pointsManager: PointsManager by inject()
+    val geocoderService: GeocoderService by inject()
 
     fun countPointsByDate(userPrincipal: UserPrincipal1.Authorized, start: String, end: String, offset: String): ApiResponse<PointsRouteResponse.PointsCountByDate> {
         val startTimestamp = try {
@@ -82,6 +85,24 @@ class PointsResource : ApiV1(), KoinComponent {
             return ApiResponse.Error(status = HttpStatusCode.UnprocessableEntity, errorMessage = timeRangeResult.error.message)
         }
     }
+
+    suspend fun getLiveLocation(userPrincipal: UserPrincipal1.Authorized): ApiResponse<List<LivePointsResponse>> {
+        try {
+            val waypoints = pointsManager.getLatestLocationPerBeacon(userId = userPrincipal.userId)
+
+            return if (waypoints.isEmpty()) ApiResponse.NoData
+            else {
+                val livePointsResponse = waypoints.map {
+                    LivePointsResponse(wayPointType = it).copy(address = geocoderService.getAddress(it.latitude.value, it.longitude.value))
+                }
+                println(livePointsResponse)
+                ApiResponse.Ok(status = HttpStatusCode.OK, data = livePointsResponse)
+            }
+        } catch (e: Exception) {
+            logger.error(e)
+            return ApiResponse.Error(status = HttpStatusCode.BadRequest, errorMessage = "Unable to process request")
+        }
+    }
 }
 
 @OptIn(InternalAPI::class)
@@ -107,6 +128,16 @@ fun Route.pointsResource() {
             ) { userPrincipal ->
                 val apiResponse = pointsResource.getRawPointsWithinDateRange(userPrincipal = userPrincipal, start = request.start, end = request.end)
                 call.respond(apiResponse = apiResponse)
+            }
+        }
+
+        get<PointsRoute.Live> { request ->
+            pointsResource.onAuthenticate(
+                routingContext = this,
+                checkAccessCondition = { userPrincipal -> ResourcePermission.PointsRoute.PointsRouteLive.id in userPrincipal.permissions }
+            ) { userPrincipal ->
+                val apiResponse = pointsResource.getLiveLocation(userPrincipal = userPrincipal)
+                call.respond(apiResponse)
             }
         }
     }

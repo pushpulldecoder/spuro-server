@@ -14,6 +14,9 @@ class PointsRoute(val path: ApiV1Route = ApiV1Route()) {
 
     @Resource(path = "count")
     data class PointsCountDate(val path: PointsRoute = PointsRoute(), val start: String, val end: String, val offset: String)
+
+    @Resource(path = "live")
+    data class Live(val path: PointsRoute = PointsRoute())
 }
 
 object PointsRouteResponse {

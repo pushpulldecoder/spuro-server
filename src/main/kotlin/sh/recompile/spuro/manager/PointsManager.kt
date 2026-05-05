@@ -60,4 +60,24 @@ class PointsManager : KoinComponent {
             }
         }
     }
+
+    fun getLatestLocationPerBeacon(userId: Uuid): List<WayPointType> {
+        val pointsList = pointsRepository.getLatestPointsPerBeacon(userId)
+
+        return pointsList.map { pointStagingEntity ->
+            buildWayPointType {
+                addIdExtension(pointStagingEntity.id.value)
+                latitude = buildLatitudeType { value = pointStagingEntity.coordinate.y }
+                longitude = buildLongitudeType { value = pointStagingEntity.coordinate.x }
+                elevation = pointStagingEntity.altitude?.toDouble()
+                magneticVariation = pointStagingEntity.direction?.toDouble()?.let { buildDegreesType { value = it } }
+                time = pointStagingEntity.timestamp
+                pointStagingEntity.speed?.toDouble()?.let { addSpeedExtension(it) }
+                pointStagingEntity.accuracy?.toDouble()?.let { addAccuracyExtension(it) }
+                pointStagingEntity.batteryPercent?.toDouble()?.let { addBatteryExtension(it) }
+                pointStagingEntity.isCharging?.let { addIsChargingExtension(it) }
+                source = pointStagingEntity.beacon
+            }
+        }
+    }
 }

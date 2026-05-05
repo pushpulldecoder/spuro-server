@@ -6,22 +6,6 @@ import kotlin.uuid.Uuid
 
 
 @OptIn(ExperimentalUuidApi::class)
-sealed class UserPrincipal {
-
-    abstract val userId: Uuid?
-
-    data class TokenAuth(val token: String, override val userId: Uuid?) : UserPrincipal()
-
-    data class BasicAuth(val email: String, override val userId: Uuid?) : UserPrincipal()
-
-    data class JwtAuth(val email: String, override val userId: Uuid?) : UserPrincipal()
-
-    data object Unauthorized : UserPrincipal() {
-        override val userId: Uuid? = null
-    }
-}
-
-@OptIn(ExperimentalUuidApi::class)
 sealed class UserPrincipal1 {
     sealed class Authorized : UserPrincipal1() {
         abstract val userId: Uuid

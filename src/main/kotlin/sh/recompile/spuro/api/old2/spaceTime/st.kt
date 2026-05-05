@@ -8,7 +8,6 @@ import io.ktor.server.routing.*
 import kotlinx.serialization.json.Json
 import org.koin.ktor.ext.inject
 import sh.recompile.spuro.authenticator.SpuroAuthenticator
-import sh.recompile.spuro.authenticator.UserPrincipal
 import sh.recompile.spuro.dataStructure.repository.location.LocationRepository
 import java.time.LocalDate
 import java.time.OffsetDateTime

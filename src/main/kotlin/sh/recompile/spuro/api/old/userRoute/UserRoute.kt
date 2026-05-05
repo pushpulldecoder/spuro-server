@@ -13,7 +13,6 @@ import sh.recompile.spuro.api.old.routeData.RootPingRes
 import sh.recompile.spuro.api.old.routeData.RootRegisterRes
 import sh.recompile.spuro.api.old.routeData.RootRegisterRes.Companion.RootRegisterRequest
 import sh.recompile.spuro.authenticator.SpuroAuthenticator
-import sh.recompile.spuro.authenticator.UserPrincipal
 import sh.recompile.spuro.application.AppConfig
 import java.security.KeyFactory
 import java.security.interfaces.RSAPrivateKey

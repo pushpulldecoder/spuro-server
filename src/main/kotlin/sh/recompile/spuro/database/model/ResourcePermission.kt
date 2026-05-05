@@ -34,11 +34,16 @@ sealed class ResourcePermission {
     }
 
     sealed class PointsRoute : ResourcePermission() {
-        object Raw: PointsRoute() {
+        object Raw : PointsRoute() {
             override val id: Int = 5
         }
+
         object PointsRouteCountDateGet : PointsRoute() {
             override val id: Int = 6
+        }
+
+        object PointsRouteLive: PointsRoute() {
+            override val id: Int = 7
         }
     }
 }
