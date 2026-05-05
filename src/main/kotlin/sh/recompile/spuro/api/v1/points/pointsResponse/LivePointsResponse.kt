@@ -7,7 +7,6 @@ import sh.recompile.spuro.extensions.serializer.OffsetDateTimeSerializer
 import sh.recompile.spuro.structure.gpx.WayPointType
 import java.time.OffsetDateTime
 import kotlin.math.abs
-import kotlin.random.Random
 
 
 @Serializable
