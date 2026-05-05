@@ -20,6 +20,7 @@ suspend inline fun <reified T : Any> RoutingCall.respond(apiResponse: ApiRespons
     when {
         apiResponse is ApiResponse.Ok<T> && apiResponse.data is Unit -> this.respond(status = apiResponse.status, message = "Ok")
         apiResponse is ApiResponse.Ok<T> && apiResponse.data !is Unit -> this.respond(status = apiResponse.status, message = apiResponse.data)
+        apiResponse is ApiResponse.NoData -> this.respond(status = HttpStatusCode.NoContent, message = Unit)
         apiResponse is ApiResponse.Error -> this.respond(status = apiResponse.status, message = apiResponse.errorMessage)
     }
 }
