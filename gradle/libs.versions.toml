@@ -36,6 +36,8 @@ clikt-version = "5.1.0"
 scrimage-version = "4.3.10"
 ashampoo-version = "0.26.2"
 
+ksoup-version = "0.2.6"
+
 colormath-version = "3.6.1"
 
 kverifyVersion = "2.0.0-rc-2"
@@ -141,6 +143,7 @@ clikt-parser = { group = "com.github.ajalt.clikt", name = "clikt", version.ref =
 image-scrimage = { group = "com.sksamuel.scrimage", name = "scrimage-core", version.ref = "scrimage-version" }
 image-ashampoo = { group = "com.ashampoo", name = "kim", version.ref = "ashampoo-version" }
 
+parser-ksoup = { group = "com.fleeksoft.ksoup", name = "ksoup", version.ref = "ksoup-version" }
 # Color library
 
 ktor-server-task-scheduling-core = { module = "io.github.flaxoos:ktor-server-task-scheduling-core", version = "2.2.1" }

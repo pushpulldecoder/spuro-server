@@ -30,10 +30,10 @@ class SpuroAuthenticator() : KoinComponent {
                 val user = userManager.validateAndGetUser(email = credentials.name, password = credentials.password)
                 if (user == null) {
                     logger.warn("{auth} Credentials validation failed", AUTH_BASIC)
-                    UserPrincipal1.Unauthorized
+                    UserPrincipal.Unauthorized
                 } else {
                     logger.info("{auth} Valid user", AUTH_BASIC)
-                    UserPrincipal1.Authorized.BasicAuth(userId = user.id.value, email = user.email)
+                    UserPrincipal.Authorized.BasicAuth(userId = user.id.value, email = user.email)
                 }
             }
         }
@@ -51,15 +51,15 @@ class SpuroAuthenticator() : KoinComponent {
                 val email = credentials.payload.getClaim("email").asString()
                 if (email == "") {
                     logger.warn("{auth} Token validation failed", AUTH_JWT)
-                    UserPrincipal1.Unauthorized
+                    UserPrincipal.Unauthorized
                 } else {
                     val user = userManager.getUser(email = email)
                     if (user == null) {
                         logger.warn("{auth} Token validation failed", AUTH_JWT)
-                        UserPrincipal1.Unauthorized
+                        UserPrincipal.Unauthorized
                     } else {
                         logger.info("{auth} Valid user", AUTH_JWT)
-                        UserPrincipal1.Authorized.JwtAuth(userId = user.id.value, email = user.email)
+                        UserPrincipal.Authorized.JwtAuth(userId = user.id.value, email = user.email)
                     }
                 }
             }
@@ -78,17 +78,17 @@ class SpuroAuthenticator() : KoinComponent {
                 val apiKeyEntity = apiKeyManager.validateApiKey(apiKey = apiKeyString)
                 if (apiKeyEntity == null) {
                     logger.warn("{auth} Api validation failed", AUTH_API_KEY)
-                    UserPrincipal1.Unauthorized
+                    UserPrincipal.Unauthorized
                 } else {
                     try {
                         val userEntity = apiKeyManager.getUser(apiKeyEntity = apiKeyEntity)
                         logger.info("{auth} Valid user", AUTH_API_KEY)
 //                        val permissions = apiKeyView.permissions.mapNotNull { ResourcePermissionIdMap[it] }
-                        UserPrincipal1.Authorized.ApiKeyAuth(userId = userEntity.id.value, email = userEntity.email, permissions = apiKeyEntity.permissions)
+                        UserPrincipal.Authorized.ApiKeyAuth(userId = userEntity.id.value, email = userEntity.email, permissions = apiKeyEntity.permissions)
                     } catch (e: Exception) {
                         logger.error(e)
                         logger.warn("{auth} Api validation failed", AUTH_API_KEY)
-                        UserPrincipal1.Unauthorized
+                        UserPrincipal.Unauthorized
                     }
                 }
             }

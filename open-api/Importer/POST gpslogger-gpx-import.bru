@@ -1,0 +1,24 @@
+meta {
+  name: POST gpslogger-gpx-import
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrlV1}}/import/gpslogger?beacon=
+  body: file
+  auth: inherit
+}
+
+params:query {
+  beacon: 
+}
+
+body:file {
+  file: @file(/home/pushpull/Downloads/20260505.gpx) @contentType(application/gpx+xml)
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

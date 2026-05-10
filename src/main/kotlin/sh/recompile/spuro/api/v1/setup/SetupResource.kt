@@ -14,7 +14,7 @@ import sh.recompile.spuro.api.v1.ApiResponse
 import sh.recompile.spuro.api.v1.ApiV1
 import sh.recompile.spuro.api.v1.respond
 import sh.recompile.spuro.authenticator.SpuroAuthenticator
-import sh.recompile.spuro.authenticator.UserPrincipal1
+import sh.recompile.spuro.authenticator.UserPrincipal
 import sh.recompile.spuro.application.AppConfig
 import sh.recompile.spuro.manager.UserManager
 import sh.recompile.spuro.repository.userRepository.UserEmailAlreadyExistsException
@@ -53,7 +53,7 @@ class SetupResource : ApiV1(), KoinComponent {
         }
     }
 
-    fun login(userPrincipal: UserPrincipal1.Authorized): ApiResponse<String> {
+    fun login(userPrincipal: UserPrincipal.Authorized): ApiResponse<String> {
         val publicKey = appConfig.jwkProvider.get("018d415b-23de-48af-bb19-ed0bc48a8d12").publicKey
         val keySpecPKCS8 = PKCS8EncodedKeySpec(Base64.getDecoder().decode(appConfig.jwtPrivateKey))
         val privateKey = KeyFactory.getInstance("RSA").generatePrivate(keySpecPKCS8)

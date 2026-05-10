@@ -13,6 +13,7 @@ import kotlin.uuid.Uuid
 @OptIn(ExperimentalUuidApi::class)
 interface IPointsRepository {
     fun putPointStageable(pointStageable: PointStageable)
+    fun putPointStageable(pointStageableList: List<PointStageable>): Result<Unit>
     fun getPointsCountByDate(userId: Uuid, startTimestamp: OffsetDateTime, endTimestamp: OffsetDateTime): Map<LocalDate, Long>
     fun getRawPointsInTimeRange(userId: Uuid, timeRange: TimeRange): Map<String?, List<PointStagingEntity>>
     fun getLatestPointsPerBeacon(userId: Uuid): List<PointStagingEntity>

@@ -2,6 +2,7 @@ package sh.recompile.spuro.dataStructure.model.point
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import sh.recompile.spuro.dataStructure.model.point.pointStageAdaptable.PointStageAdaptable
 import sh.recompile.spuro.database.model.PointStageable
 import sh.recompile.spuro.extensions.postgis.PointData
 import java.time.OffsetDateTime
@@ -24,17 +25,16 @@ data class GpsLoggerData(
     @SerialName(value = "batt_chrg") val isCharging: Boolean? = null
 ) : PointStageAdaptable {
     @OptIn(ExperimentalUuidApi::class)
-    override fun adapt(userId: Uuid): PointStageable {
+    override fun adapt(userId: Uuid): Result<PointStageable> {
         val offsetDateTime = try {
             OffsetDateTime.parse(this.localTime!!)
         } catch (e: Exception) {
-            e.toString()
-            OffsetDateTime.now()
+            return Result.failure(e)
         }
 
         val coordinate = PointData(x = longitude, y = latitude)
 
-        return PointStageable(
+        val pointStageable = PointStageable(
             userId = userId,
             coordinate = coordinate,
             timestamp = offsetDateTime,
@@ -46,6 +46,8 @@ data class GpsLoggerData(
             batteryPercent = batteryPercent,
             isCharging = isCharging
         )
+
+        return Result.success(pointStageable)
     }
 }
 

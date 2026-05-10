@@ -46,6 +46,12 @@ sealed class ResourcePermission {
             override val id: Int = 7
         }
     }
+
+    sealed class ImporterResource : ResourcePermission() {
+        object GpsLoggerGpx: ImporterResource() {
+            override val id: Int = 8
+        }
+    }
 }
 
 val ResourcePermissionIdMap = mutableMapOf(

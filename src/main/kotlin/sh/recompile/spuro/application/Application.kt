@@ -31,6 +31,8 @@ import org.koin.ktor.plugin.Koin
 import org.slf4j.event.Level
 import sh.recompile.spuro.api.v1.beacon.BeaconResource
 import sh.recompile.spuro.api.v1.beacon.beaconResource
+import sh.recompile.spuro.api.v1.importer.ImporterResource
+import sh.recompile.spuro.api.v1.importer.importerResource
 import sh.recompile.spuro.api.v1.points.PointsResource
 import sh.recompile.spuro.api.v1.points.pointsResource
 import sh.recompile.spuro.api.v1.setup.SetupResource
@@ -43,6 +45,7 @@ import sh.recompile.spuro.database.databaseFactory.DbConfig
 import sh.recompile.spuro.database.databaseFactory.PostGisDatabaseFactory
 import sh.recompile.spuro.extensions.plugins.RequestLoggingPlugin
 import sh.recompile.spuro.manager.ApiKeyManager
+import sh.recompile.spuro.manager.ImportManager
 import sh.recompile.spuro.manager.PointsManager
 import sh.recompile.spuro.manager.UserManager
 import sh.recompile.spuro.module.notinatim.NominatimApi
@@ -126,15 +129,16 @@ class Spuro : CliktCommand() {
         val pointsRepository: IPointsRepository = LocalPointsRepository(database)
         val fileRepository: IFileRepository = LocalFileRepository(appConfig)
 
-
         val setupResource = SetupResource()
         val userResource = UserResource()
         val beaconResource = BeaconResource()
         val pointsResource = PointsResource()
+        val importerResource = ImporterResource()
 
         val userManager = UserManager()
         val apiKeyManager = ApiKeyManager()
         val pointsManager = PointsManager()
+        val importManager = ImportManager()
 
         val nominatimApi = NominatimApi()
         val geocoderService = GeocoderService()
@@ -154,11 +158,12 @@ class Spuro : CliktCommand() {
             single { userResource }
             single { beaconResource }
             single { pointsResource }
+            single { importerResource }
 
             single<UserManager> { userManager }
             single<ApiKeyManager> { apiKeyManager }
             single<PointsManager> { pointsManager }
-
+            single<ImportManager> { importManager }
         }
 
         install(Koin) {
@@ -239,6 +244,7 @@ class Spuro : CliktCommand() {
             userResource()
             beaconResource()
             pointsResource()
+            importerResource()
         }
     }
 

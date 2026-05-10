@@ -139,7 +139,8 @@ dependencies {
     implementation(libs.image.scrimage)
     implementation(libs.image.ashampoo)
 
-
+//    Xml parser
+    implementation(libs.parser.ksoup)
 
     implementation(libs.kotlinx.rpc.krpc.ktor.client)
     implementation(libs.kotlinx.rpc.krpc.ktor.server)

@@ -5,6 +5,7 @@ import kotlinx.datetime.LocalDate
 import org.jetbrains.exposed.v1.core.ColumnSet
 import org.jetbrains.exposed.v1.core.JoinType
 import org.jetbrains.exposed.v1.core.SortOrder
+import org.jetbrains.exposed.v1.core.StdOutSqlLogger
 import org.jetbrains.exposed.v1.core.alias
 import org.jetbrains.exposed.v1.core.and
 import org.jetbrains.exposed.v1.core.count
@@ -17,6 +18,7 @@ import org.jetbrains.exposed.v1.core.less
 import org.jetbrains.exposed.v1.core.max
 import org.jetbrains.exposed.v1.exceptions.ExposedSQLException
 import org.jetbrains.exposed.v1.jdbc.Database
+import org.jetbrains.exposed.v1.jdbc.batchInsert
 import org.jetbrains.exposed.v1.jdbc.select
 import org.jetbrains.exposed.v1.jdbc.selectAll
 import org.postgresql.util.PSQLException
@@ -25,11 +27,13 @@ import sh.recompile.spuro.database.model.PointStageable
 import sh.recompile.spuro.database.table.PointStagingEntity
 import sh.recompile.spuro.database.table.PointsStagingTable
 import sh.recompile.spuro.database.table.UserEntity
+import sh.recompile.spuro.database.table.UsersTable
 import sh.recompile.spuro.extensions.postgis.dateTimeToDateChar2
 import sh.recompile.spuro.extensions.time.TimeRange
 import sh.recompile.spuro.extensions.time.toPrettyString
 import sh.recompile.spuro.structure.gpx.WayPointType
 import java.time.OffsetDateTime
+import kotlin.time.measureTime
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
@@ -66,6 +70,33 @@ class LocalPointsRepository(private val database: Database) : IPointsRepository 
         } catch (e: Exception) {
             logger.error(e)
             throw PointsRepositoryException(message = "Unknown error")
+        }
+    }
+
+    override fun putPointStageable(pointStageableList: List<PointStageable>): Result<Unit> {
+        try {
+            dbTransactionBlocking(db = database) {
+                val insertResponse = PointsStagingTable.batchInsert(
+                    data = pointStageableList,
+                    ignore = true,
+                    shouldReturnGeneratedValues = false
+                ) { row ->
+                    this[PointsStagingTable.userId] = row.userId
+                    this[PointsStagingTable.beacon] = row.beacon
+                    this[PointsStagingTable.coordinate] = row.coordinate
+                    this[PointsStagingTable.altitude] = row.altitude
+                    this[PointsStagingTable.speed] = row.speed
+                    this[PointsStagingTable.direction] = row.direction
+                    this[PointsStagingTable.accuracy] = row.accuracy
+                    this[PointsStagingTable.timestamp] = row.timestamp
+                    this[PointsStagingTable.batteryPercent] = row.batteryPercent
+                    this[PointsStagingTable.isCharging] = row.isCharging
+                }
+            }
+            return Result.success(Unit)
+        } catch (e: Exception) {
+            logger.error(e)
+            return Result.failure(e)
         }
     }
 

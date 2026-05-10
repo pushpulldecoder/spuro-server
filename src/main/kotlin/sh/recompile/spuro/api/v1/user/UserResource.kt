@@ -12,7 +12,7 @@ import sh.recompile.spuro.api.v1.ApiResponse
 import sh.recompile.spuro.api.v1.ApiV1
 import sh.recompile.spuro.api.v1.respond
 import sh.recompile.spuro.authenticator.SpuroAuthenticator
-import sh.recompile.spuro.authenticator.UserPrincipal1
+import sh.recompile.spuro.authenticator.UserPrincipal
 import sh.recompile.spuro.application.AppConfig
 import sh.recompile.spuro.database.model.ResourcePermission
 import sh.recompile.spuro.manager.ApiKeyManager
@@ -38,7 +38,7 @@ class UserResource : ApiV1(), KoinComponent {
         return ApiResponse.Ok(status = HttpStatusCode.OK, data = "pong")
     }
 
-    fun getProfile(userPrincipal: UserPrincipal1.Authorized): ApiResponse<UserResponse.Profile> {
+    fun getProfile(userPrincipal: UserPrincipal.Authorized): ApiResponse<UserResponse.Profile> {
         val userView = userManager.getUser(id = userPrincipal.userId)
         return if (userView == null) ApiResponse.Error(status = HttpStatusCode.NotFound, errorMessage = "User not found")
         else {
@@ -52,7 +52,7 @@ class UserResource : ApiV1(), KoinComponent {
         }
     }
 
-    fun updateAvatar(userPrincipal: UserPrincipal1.Authorized, data: ByteArray): ApiResponse<Unit> {
+    fun updateAvatar(userPrincipal: UserPrincipal.Authorized, data: ByteArray): ApiResponse<Unit> {
         try {
             val userView = userManager.updateUserAvatar(userPrincipal.userId, data)
             return ApiResponse.Ok(status = HttpStatusCode.OK, data = Unit)
@@ -64,7 +64,7 @@ class UserResource : ApiV1(), KoinComponent {
         }
     }
 
-    fun createApiKey(userPrincipal: UserPrincipal1.Authorized, keyPermissions: UserResponse.ApiKeyPermissions): ApiResponse<String> {
+    fun createApiKey(userPrincipal: UserPrincipal.Authorized, keyPermissions: UserResponse.ApiKeyPermissions): ApiResponse<String> {
         try {
             val apiKey = apiKeyManager.generateNewApiKey(userId = userPrincipal.userId, keyName = keyPermissions.keyName, permissions = keyPermissions.permissions)
             return ApiResponse.Ok(status = HttpStatusCode.Created, data = apiKey)
@@ -78,7 +78,7 @@ class UserResource : ApiV1(), KoinComponent {
         }
     }
 
-    fun deleteApiKey(userPrincipal: UserPrincipal1.Authorized, keyName: String): ApiResponse<Unit> {
+    fun deleteApiKey(userPrincipal: UserPrincipal.Authorized, keyName: String): ApiResponse<Unit> {
         try {
             val isDeleted = apiKeyManager.deleteApiKey(userId = userPrincipal.userId, keyName = keyName)
             return if (isDeleted) ApiResponse.Ok(status = HttpStatusCode.OK, data = Unit)

@@ -6,11 +6,11 @@
       <list>
         <CustomTag>
           <option name="color" value="#FF2D00" />
-          <option name="type" value="!" />
+          <option name="type" value="!!!" />
         </CustomTag>
         <CustomTag>
           <option name="color" value="#3498DB" />
-          <option name="type" value="?" />
+          <option name="type" value="???" />
         </CustomTag>
         <CustomTag>
           <option name="color" value="#474747" />
@@ -23,7 +23,7 @@
         </CustomTag>
         <CustomTag>
           <option name="color" value="#98C379" />
-          <option name="type" value="*" />
+          <option name="type" value="***" />
         </CustomTag>
       </list>
     </option>

@@ -14,7 +14,7 @@ import sh.recompile.spuro.api.v1.ApiV1
 import sh.recompile.spuro.api.v1.points.pointsResponse.LivePointsResponse
 import sh.recompile.spuro.api.v1.respond
 import sh.recompile.spuro.authenticator.SpuroAuthenticator
-import sh.recompile.spuro.authenticator.UserPrincipal1
+import sh.recompile.spuro.authenticator.UserPrincipal
 import sh.recompile.spuro.database.model.ResourcePermission
 import sh.recompile.spuro.extensions.result.Result
 import sh.recompile.spuro.extensions.result.isSuccess
@@ -24,7 +24,6 @@ import sh.recompile.spuro.extensions.time.timesToRange
 import sh.recompile.spuro.manager.PointsManager
 import sh.recompile.spuro.service.geocoder.GeocoderService
 import sh.recompile.spuro.structure.gpx.Gpx
-import sh.recompile.spuro.structure.gpx.WayPointType
 import java.time.LocalDate
 import java.time.ZoneOffset
 import kotlin.uuid.ExperimentalUuidApi
@@ -36,7 +35,7 @@ class PointsResource : ApiV1(), KoinComponent {
     val pointsManager: PointsManager by inject()
     val geocoderService: GeocoderService by inject()
 
-    fun countPointsByDate(userPrincipal: UserPrincipal1.Authorized, start: String, end: String, offset: String): ApiResponse<PointsRouteResponse.PointsCountByDate> {
+    fun countPointsByDate(userPrincipal: UserPrincipal.Authorized, start: String, end: String, offset: String): ApiResponse<PointsRouteResponse.PointsCountByDate> {
         val startTimestamp = try {
             LocalDate.parse(start).atStartOfDay().atOffset(ZoneOffset.of(offset))
         } catch (e: Exception) {
@@ -67,7 +66,7 @@ class PointsResource : ApiV1(), KoinComponent {
         }
     }
 
-    fun getRawPointsWithinDateRange(userPrincipal: UserPrincipal1.Authorized, start: String?, end: String?): ApiResponse<Gpx> {
+    fun getRawPointsWithinDateRange(userPrincipal: UserPrincipal.Authorized, start: String?, end: String?): ApiResponse<Gpx> {
         if (start == null) return ApiResponse.Error(status = HttpStatusCode.BadRequest, errorMessage = "Invalid start timestamp")
         if (end == null) return ApiResponse.Error(status = HttpStatusCode.BadRequest, errorMessage = "Invalid end timestamp")
 
@@ -86,7 +85,7 @@ class PointsResource : ApiV1(), KoinComponent {
         }
     }
 
-    suspend fun getLiveLocation(userPrincipal: UserPrincipal1.Authorized): ApiResponse<List<LivePointsResponse>> {
+    suspend fun getLiveLocation(userPrincipal: UserPrincipal.Authorized): ApiResponse<List<LivePointsResponse>> {
         try {
             val waypoints = pointsManager.getLatestLocationPerBeacon(userId = userPrincipal.userId)
 
