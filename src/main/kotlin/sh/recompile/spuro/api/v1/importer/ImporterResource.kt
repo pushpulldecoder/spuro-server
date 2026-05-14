@@ -16,7 +16,7 @@ import sh.recompile.spuro.api.v1.ApiV1
 import sh.recompile.spuro.api.v1.respond
 import sh.recompile.spuro.authenticator.SpuroAuthenticator
 import sh.recompile.spuro.authenticator.UserPrincipal
-import sh.recompile.spuro.database.model.ResourcePermission
+import sh.recompile.spuro.api.v1.ResourcePermission
 import sh.recompile.spuro.manager.ImportManager
 import kotlin.getValue
 import kotlin.uuid.ExperimentalUuidApi

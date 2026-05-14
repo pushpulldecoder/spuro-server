@@ -14,7 +14,7 @@ import sh.recompile.spuro.api.v1.respond
 import sh.recompile.spuro.authenticator.SpuroAuthenticator
 import sh.recompile.spuro.authenticator.UserPrincipal
 import sh.recompile.spuro.application.AppConfig
-import sh.recompile.spuro.database.model.ResourcePermission
+import sh.recompile.spuro.api.v1.ResourcePermission
 import sh.recompile.spuro.manager.ApiKeyManager
 import sh.recompile.spuro.manager.UserManager
 import sh.recompile.spuro.repository.apiKeyRepository.ApiKeyInvalidNameException

@@ -2,7 +2,7 @@ package sh.recompile.spuro.manager
 
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
-import sh.recompile.spuro.database.table.UserEntity
+import sh.recompile.spuro.model.dbModel.UserEntity
 import sh.recompile.spuro.repository.fileRepository.IFileRepository
 import sh.recompile.spuro.repository.userRepository.IUserRepository
 import kotlin.uuid.ExperimentalUuidApi

@@ -3,8 +3,8 @@ package sh.recompile.spuro.manager
 import io.klogging.noCoLogger
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
-import sh.recompile.spuro.database.table.ApiKeyEntity
-import sh.recompile.spuro.database.table.UserEntity
+import sh.recompile.spuro.model.dbModel.ApiKeyEntity
+import sh.recompile.spuro.model.dbModel.UserEntity
 import sh.recompile.spuro.extensions.Alice
 import sh.recompile.spuro.repository.apiKeyRepository.*
 import kotlin.uuid.ExperimentalUuidApi

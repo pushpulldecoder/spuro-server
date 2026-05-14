@@ -4,7 +4,7 @@ import com.github.ajalt.colormath.model.RGB
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import sh.recompile.spuro.extensions.serializer.OffsetDateTimeSerializer
-import sh.recompile.spuro.structure.gpx.WayPointType
+import sh.recompile.spuro.model.gpxModel.WayPointType
 import java.time.OffsetDateTime
 import kotlin.math.abs
 
@@ -28,7 +28,7 @@ data class LivePointsResponse(
         magneticVariation = wayPointType.magneticVariation?.value,
         source = wayPointType.source,
         address = null,
-        color = RGB((abs(wayPointType.source?.hashCode() ?: 0)%256).toFloat() / 256, (abs(wayPointType.source?.drop(1)?.hashCode() ?: 0)%256).toFloat() / 256, (abs(wayPointType.source?.drop(2)?.hashCode() ?: 0)%256).toFloat() / 256).toHex(),
+        color = RGB((abs(wayPointType.source?.drop(3)?.hashCode() ?: 0).plus(rand)%256).toFloat() / 256, (abs(wayPointType.source?.drop(1)?.hashCode() ?: 0).plus(rand)%256).toFloat() / 256, (abs(wayPointType.source?.drop(2)?.hashCode() ?: 0).plus(rand)%256).toFloat() / 256).toHex(),
     )
 
 }

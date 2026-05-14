@@ -13,9 +13,9 @@ import sh.recompile.spuro.api.v1.ApiV1
 import sh.recompile.spuro.api.v1.respond
 import sh.recompile.spuro.authenticator.SpuroAuthenticator
 import sh.recompile.spuro.authenticator.UserPrincipal
-import sh.recompile.spuro.dataStructure.model.point.GpsLoggerData
-import sh.recompile.spuro.dataStructure.model.point.pointStageAdaptable.PointStageAdaptable
-import sh.recompile.spuro.database.model.ResourcePermission
+import sh.recompile.spuro.model.beaconModel.GpsLoggerData
+import sh.recompile.spuro.model.pointStageable.PointStageAdaptable
+import sh.recompile.spuro.api.v1.ResourcePermission
 import sh.recompile.spuro.manager.PointsManager
 import sh.recompile.spuro.repository.pointsRepository.UniqueBeaconTimestampException
 import kotlin.getValue

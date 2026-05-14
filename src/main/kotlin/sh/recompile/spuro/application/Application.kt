@@ -17,7 +17,6 @@ import io.ktor.server.http.content.*
 import io.ktor.server.netty.*
 import io.ktor.server.plugins.cachingheaders.*
 import io.ktor.server.plugins.calllogging.*
-import io.ktor.server.plugins.compression.*
 import io.ktor.server.plugins.contentnegotiation.*
 import io.ktor.server.plugins.cors.routing.*
 import io.ktor.server.plugins.forwardedheaders.*
@@ -40,9 +39,9 @@ import sh.recompile.spuro.api.v1.setup.setupResource
 import sh.recompile.spuro.api.v1.user.UserResource
 import sh.recompile.spuro.api.v1.user.userResource
 import sh.recompile.spuro.authenticator.SpuroAuthenticator
-import sh.recompile.spuro.database.databaseFactory.DatabaseFactory
-import sh.recompile.spuro.database.databaseFactory.DbConfig
-import sh.recompile.spuro.database.databaseFactory.PostGisDatabaseFactory
+import sh.recompile.spuro.database.factory.DatabaseFactory
+import sh.recompile.spuro.database.factory.DbConfig
+import sh.recompile.spuro.database.factory.PostGisDatabaseFactory
 import sh.recompile.spuro.extensions.plugins.RequestLoggingPlugin
 import sh.recompile.spuro.manager.ApiKeyManager
 import sh.recompile.spuro.manager.ImportManager

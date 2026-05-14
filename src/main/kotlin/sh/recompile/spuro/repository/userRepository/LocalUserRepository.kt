@@ -5,9 +5,9 @@ import org.jetbrains.exposed.v1.core.eq
 import org.jetbrains.exposed.v1.exceptions.ExposedSQLException
 import org.jetbrains.exposed.v1.jdbc.Database
 import org.postgresql.util.PSQLException
-import sh.recompile.spuro.database.databaseFactory.DatabaseFactory.Companion.dbTransactionBlocking
-import sh.recompile.spuro.database.table.UserEntity
-import sh.recompile.spuro.database.table.UsersTable
+import sh.recompile.spuro.database.factory.DatabaseFactory.Companion.dbTransactionBlocking
+import sh.recompile.spuro.model.dbModel.UserEntity
+import sh.recompile.spuro.model.dbModel.UsersTable
 import sh.recompile.spuro.extensions.Alice
 import sh.recompile.spuro.extensions.Alice.calculateHash
 import kotlin.uuid.ExperimentalUuidApi

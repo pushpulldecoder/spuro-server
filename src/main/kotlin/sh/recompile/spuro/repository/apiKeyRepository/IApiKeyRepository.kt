@@ -1,8 +1,8 @@
 package sh.recompile.spuro.repository.apiKeyRepository
 
-import sh.recompile.spuro.dataStructure.table.dbTransactionBlocking
-import sh.recompile.spuro.database.table.ApiKeyEntity
-import sh.recompile.spuro.database.table.UserEntity
+import sh.recompile.spuro.extensions.postgis.utils.dbTransactionBlocking
+import sh.recompile.spuro.model.dbModel.ApiKeyEntity
+import sh.recompile.spuro.model.dbModel.UserEntity
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 

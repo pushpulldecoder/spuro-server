@@ -7,7 +7,6 @@ import io.ktor.server.response.*
 import io.ktor.server.routing.*
 import sh.recompile.spuro.authenticator.SpuroAuthenticator.Companion.AUTH_API_KEY
 import sh.recompile.spuro.authenticator.UserPrincipal
-import sh.recompile.spuro.database.model.ResourcePermission
 import kotlin.uuid.ExperimentalUuidApi
 
 

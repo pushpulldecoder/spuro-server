@@ -1,6 +1,6 @@
 package sh.recompile.spuro.authenticator
 
-import sh.recompile.spuro.database.model.ResourcePermission
+import sh.recompile.spuro.api.v1.ResourcePermission
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 

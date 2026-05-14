@@ -6,11 +6,11 @@ import org.jetbrains.exposed.v1.core.eq
 import org.jetbrains.exposed.v1.exceptions.ExposedSQLException
 import org.jetbrains.exposed.v1.jdbc.*
 import org.postgresql.util.PSQLException
-import sh.recompile.spuro.dataStructure.table.dbTransactionBlocking
-import sh.recompile.spuro.database.model.ResourcePermissionIdMap
-import sh.recompile.spuro.database.table.ApiKeyEntity
-import sh.recompile.spuro.database.table.ApiKeysTable
-import sh.recompile.spuro.database.table.UserEntity
+import sh.recompile.spuro.extensions.postgis.utils.dbTransactionBlocking
+import sh.recompile.spuro.api.v1.ResourcePermissionIdMap
+import sh.recompile.spuro.model.dbModel.ApiKeyEntity
+import sh.recompile.spuro.model.dbModel.ApiKeysTable
+import sh.recompile.spuro.model.dbModel.UserEntity
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 

@@ -23,13 +23,13 @@ class JobScheduler() : KoinComponent {
     }
 
     fun stagingToSTTransfer() {
-        val job: JobDetail = JobBuilder.newJob(LocationStagingToSTJob::class.java)
-            .withIdentity(LocationStagingToSTJob.JOB_KEY)
+        val job: JobDetail = JobBuilder.newJob(TestJob::class.java)
+            .withIdentity(TestJob.JOB_KEY)
             .build()
 
         val trigger = TriggerBuilder
             .newTrigger()
-            .withIdentity(LocationStagingToSTJob.TRIGGER_KEY)
+            .withIdentity(TestJob.TRIGGER_KEY)
             .withSchedule(dailyAtHourAndMinute(15, 0))
 //            .startNow()
 //            .withSchedule(schedule5second)
@@ -39,6 +39,6 @@ class JobScheduler() : KoinComponent {
     }
 
     fun stagingToSTTransferTest() {
-        scheduler?.triggerJob(LocationStagingToSTJob.JOB_KEY) // simplest form
+        scheduler?.triggerJob(TestJob.JOB_KEY) // simplest form
     }
 }

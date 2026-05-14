@@ -1,6 +1,6 @@
 package sh.recompile.spuro.repository.userRepository
 
-import sh.recompile.spuro.database.table.UserEntity
+import sh.recompile.spuro.model.dbModel.UserEntity
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
