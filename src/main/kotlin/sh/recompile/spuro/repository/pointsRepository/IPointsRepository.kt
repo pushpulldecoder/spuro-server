@@ -1,8 +1,8 @@
 package sh.recompile.spuro.repository.pointsRepository
 
 import kotlinx.datetime.LocalDate
-import sh.recompile.spuro.model.pointStageable.PointStageable
-import sh.recompile.spuro.model.dbModel.PointStagingEntity
+import sh.recompile.spuro.model.rawPointAdaptable.RawPointData
+import sh.recompile.spuro.model.dbModel.RawPointEntity
 import sh.recompile.spuro.extensions.time.TimeRange
 import java.time.OffsetDateTime
 import kotlin.uuid.ExperimentalUuidApi
@@ -11,9 +11,9 @@ import kotlin.uuid.Uuid
 
 @OptIn(ExperimentalUuidApi::class)
 interface IPointsRepository {
-    fun putPointStageable(pointStageable: PointStageable)
-    fun putPointStageable(pointStageableList: List<PointStageable>): Result<Unit>
+    fun putPointStageable(rawPointData: RawPointData)
+    fun putPointStageable(rawPointDataList: List<RawPointData>): Result<Unit>
     fun getPointsCountByDate(userId: Uuid, startTimestamp: OffsetDateTime, endTimestamp: OffsetDateTime): Map<LocalDate, Long>
-    fun getRawPointsInTimeRange(userId: Uuid, timeRange: TimeRange): Map<String?, List<PointStagingEntity>>
-    fun getLatestPointsPerBeacon(userId: Uuid): List<PointStagingEntity>
+    fun getRawPointsInTimeRange(userId: Uuid, timeRange: TimeRange): Map<String?, List<RawPointEntity>>
+    fun getLatestPointsPerBeacon(userId: Uuid): List<RawPointEntity>
 }

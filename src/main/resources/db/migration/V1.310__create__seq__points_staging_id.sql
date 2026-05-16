@@ -1,12 +1,12 @@
--- create sequence if not exists "public"."spuro_points_staging__seq__id"
+-- create sequence if not exists "public"."spuro_raw_points__seq__id"
 --     increment 1
 --     start 1
 --     minvalue 1
 --     maxvalue 9223372036854775807
 --     cache 1;
 --
--- alter sequence "public"."spuro_points_staging__seq__id"
---     owned by "public"."spuro_points_staging"."id";
+-- alter sequence "public"."spuro_raw_points__seq__id"
+--     owned by "public"."spuro_raw_points"."id";
 --
--- alter sequence "public"."spuro_points_staging__seq__id"
+-- alter sequence "public"."spuro_raw_points"
 --     owner to spuro;

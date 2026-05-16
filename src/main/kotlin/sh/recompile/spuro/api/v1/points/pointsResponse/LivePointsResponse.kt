@@ -7,7 +7,9 @@ import sh.recompile.spuro.extensions.serializer.OffsetDateTimeSerializer
 import sh.recompile.spuro.model.gpxModel.WayPointType
 import java.time.OffsetDateTime
 import kotlin.math.abs
+import kotlin.random.Random
 
+val rand = Random.nextInt()
 
 @Serializable
 data class LivePointsResponse(
@@ -30,5 +32,4 @@ data class LivePointsResponse(
         address = null,
         color = RGB((abs(wayPointType.source?.drop(3)?.hashCode() ?: 0).plus(rand)%256).toFloat() / 256, (abs(wayPointType.source?.drop(1)?.hashCode() ?: 0).plus(rand)%256).toFloat() / 256, (abs(wayPointType.source?.drop(2)?.hashCode() ?: 0).plus(rand)%256).toFloat() / 256).toHex(),
     )
-
 }

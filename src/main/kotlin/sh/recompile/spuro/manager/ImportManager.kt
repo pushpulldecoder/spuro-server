@@ -6,7 +6,7 @@ import com.fleeksoft.ksoup.parser.Parser
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 import sh.recompile.spuro.api.v1.UnprocessableEntity
-import sh.recompile.spuro.model.importModel.GpxTrackPoint
+import sh.recompile.spuro.model.importModel.GpxTrackRawPoint
 import sh.recompile.spuro.repository.pointsRepository.IPointsRepository
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
@@ -25,7 +25,7 @@ class ImportManager : KoinComponent {
             val pointStageableList = trackSegments.flatMap { trackSegment ->
                 val trackPoints = trackSegment.getElementsByTag("trkpt")
                 trackPoints.map { trackPoint ->
-                    val gpxTrackPoint = GpxTrackPoint(trackPoint, beacon)
+                    val gpxTrackPoint = GpxTrackRawPoint(trackPoint, beacon)
                     val pointStageableResult = gpxTrackPoint.adapt(userId)
                     pointStageableResult.getOrNull()
                 }

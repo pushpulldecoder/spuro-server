@@ -16,9 +16,9 @@ import org.jetbrains.exposed.v1.jdbc.select
 import org.jetbrains.exposed.v1.jdbc.selectAll
 import org.postgresql.util.PSQLException
 import sh.recompile.spuro.extensions.postgis.utils.dbTransactionBlocking
-import sh.recompile.spuro.model.pointStageable.PointStageable
-import sh.recompile.spuro.model.dbModel.PointStagingEntity
-import sh.recompile.spuro.model.dbModel.PointsStagingTable
+import sh.recompile.spuro.model.rawPointAdaptable.RawPointData
+import sh.recompile.spuro.model.dbModel.RawPointEntity
+import sh.recompile.spuro.model.dbModel.RawPointsTable
 import sh.recompile.spuro.model.dbModel.UserEntity
 import sh.recompile.spuro.extensions.postgis.dateTimeToDateChar2
 import sh.recompile.spuro.extensions.time.TimeRange
@@ -32,29 +32,29 @@ import kotlin.uuid.Uuid
 class LocalPointsRepository(private val database: Database) : IPointsRepository {
     private val logger = noCoLogger<LocalPointsRepository>()
 
-    override fun putPointStageable(pointStageable: PointStageable) {
+    override fun putPointStageable(rawPointData: RawPointData) {
         try {
-            val user = dbTransactionBlocking(db = database) { UserEntity.findById(pointStageable.userId) }
+            val user = dbTransactionBlocking(db = database) { UserEntity.findById(rawPointData.userId) }
             if (user == null) throw PointsRepositoryException(message = "Unknown error")
             dbTransactionBlocking(db = database) {
-                PointStagingEntity.new {
+                RawPointEntity.new {
                     this.user = user
-                    this.beacon = pointStageable.beacon
-                    this.coordinate = pointStageable.coordinate
-                    this.altitude = pointStageable.altitude
-                    this.speed = pointStageable.speed
-                    this.direction = pointStageable.direction
-                    this.accuracy = pointStageable.accuracy
-                    this.timestamp = pointStageable.timestamp
-                    this.batteryPercent = pointStageable.batteryPercent
-                    this.isCharging = pointStageable.isCharging
+                    this.beacon = rawPointData.beacon
+                    this.coordinate = rawPointData.coordinate
+                    this.altitude = rawPointData.altitude
+                    this.speed = rawPointData.speed
+                    this.direction = rawPointData.direction
+                    this.accuracy = rawPointData.accuracy
+                    this.timestamp = rawPointData.timestamp
+                    this.batteryPercent = rawPointData.batteryPercent
+                    this.isCharging = rawPointData.isCharging
                 }
             }
         } catch (e: ExposedSQLException) {
             logger.debug(e)
             val constraint = (e.cause as? PSQLException)?.serverErrorMessage?.constraint
             when (constraint) {
-                "unique_points_staging__user_beacon_timestamp" -> throw UniqueBeaconTimestampException(pointStageable.timestamp.toPrettyString(), pointStageable.beacon)
+                "unique_points_staging__user_beacon_timestamp" -> throw UniqueBeaconTimestampException(rawPointData.timestamp.toPrettyString(), rawPointData.beacon)
                 else -> throw e
             }
         } catch (e: Exception) {
@@ -63,24 +63,24 @@ class LocalPointsRepository(private val database: Database) : IPointsRepository 
         }
     }
 
-    override fun putPointStageable(pointStageableList: List<PointStageable>): Result<Unit> {
+    override fun putPointStageable(rawPointDataList: List<RawPointData>): Result<Unit> {
         try {
             dbTransactionBlocking(db = database) {
-                val insertResponse = PointsStagingTable.batchInsert(
-                    data = pointStageableList,
+                val insertResponse = RawPointsTable.batchInsert(
+                    data = rawPointDataList,
                     ignore = true,
                     shouldReturnGeneratedValues = false
                 ) { row ->
-                    this[PointsStagingTable.userId] = row.userId
-                    this[PointsStagingTable.beacon] = row.beacon
-                    this[PointsStagingTable.coordinate] = row.coordinate
-                    this[PointsStagingTable.altitude] = row.altitude
-                    this[PointsStagingTable.speed] = row.speed
-                    this[PointsStagingTable.direction] = row.direction
-                    this[PointsStagingTable.accuracy] = row.accuracy
-                    this[PointsStagingTable.timestamp] = row.timestamp
-                    this[PointsStagingTable.batteryPercent] = row.batteryPercent
-                    this[PointsStagingTable.isCharging] = row.isCharging
+                    this[RawPointsTable.userId] = row.userId
+                    this[RawPointsTable.beacon] = row.beacon
+                    this[RawPointsTable.coordinate] = row.coordinate
+                    this[RawPointsTable.altitude] = row.altitude
+                    this[RawPointsTable.speed] = row.speed
+                    this[RawPointsTable.direction] = row.direction
+                    this[RawPointsTable.accuracy] = row.accuracy
+                    this[RawPointsTable.timestamp] = row.timestamp
+                    this[RawPointsTable.batteryPercent] = row.batteryPercent
+                    this[RawPointsTable.isCharging] = row.isCharging
                 }
             }
             return Result.success(Unit)
@@ -94,15 +94,15 @@ class LocalPointsRepository(private val database: Database) : IPointsRepository 
 //        ***   Adjust by timezone
         try {
             return dbTransactionBlocking(db = database) {
-                val dbDate = dateTimeToDateChar2(PointsStagingTable.timestamp).alias("std_date")
+                val dbDate = dateTimeToDateChar2(RawPointsTable.timestamp).alias("std_date")
 
-                val dataPointCountMap = PointsStagingTable
-                    .select(dbDate, PointsStagingTable.id.count())
-                    .where { PointsStagingTable.userId eq userId }
+                val dataPointCountMap = RawPointsTable
+                    .select(dbDate, RawPointsTable.id.count())
+                    .where { RawPointsTable.userId eq userId }
                     .groupBy(dbDate)
                     .associate { resultRow ->
-                        val date = LocalDate.parse(resultRow[dateTimeToDateChar2(PointsStagingTable.timestamp)]!!)
-                        Pair(date, resultRow[PointsStagingTable.id.count()])
+                        val date = LocalDate.parse(resultRow[dateTimeToDateChar2(RawPointsTable.timestamp)]!!)
+                        Pair(date, resultRow[RawPointsTable.id.count()])
                     }
 
                 return@dbTransactionBlocking dataPointCountMap
@@ -113,30 +113,30 @@ class LocalPointsRepository(private val database: Database) : IPointsRepository 
         }
     }
 
-    override fun getRawPointsInTimeRange(userId: Uuid, timeRange: TimeRange): Map<String?, List<PointStagingEntity>> {
+    override fun getRawPointsInTimeRange(userId: Uuid, timeRange: TimeRange): Map<String?, List<RawPointEntity>> {
         return dbTransactionBlocking(db = database, readOnly = true) {
-            val dbDate = dateTimeToDateChar2(PointsStagingTable.timestamp).alias("std_date")
+            val dbDate = dateTimeToDateChar2(RawPointsTable.timestamp).alias("std_date")
 
-            val beaconPointsList = PointsStagingTable
+            val beaconPointsList = RawPointsTable
                 .selectAll()
-                .where { (PointsStagingTable.userId eq userId) and (PointsStagingTable.timestamp greaterEq timeRange.startTimestamp) and (PointsStagingTable.timestamp less timeRange.endTimestamp) }
-                .sortedBy { it[PointsStagingTable.timestamp] }
-                .map { PointStagingEntity.wrapRow(it) }
+                .where { (RawPointsTable.userId eq userId) and (RawPointsTable.timestamp greaterEq timeRange.startTimestamp) and (RawPointsTable.timestamp less timeRange.endTimestamp) }
+                .sortedBy { it[RawPointsTable.timestamp] }
+                .map { RawPointEntity.wrapRow(it) }
                 .groupBy { it.beacon }
 
             return@dbTransactionBlocking beaconPointsList
         }
     }
 
-    override fun getLatestPointsPerBeacon(userId: Uuid): List<PointStagingEntity> {
+    override fun getLatestPointsPerBeacon(userId: Uuid): List<RawPointEntity> {
         return dbTransactionBlocking(db = database, readOnly = true) {
 
-            val points = PointsStagingTable
+            val points = RawPointsTable
                 .selectAll()
-                .withDistinctOn(PointsStagingTable.beacon)
-                .orderBy(PointsStagingTable.beacon)
-                .orderBy(PointsStagingTable.timestamp, SortOrder.DESC)
-                .map { PointStagingEntity.wrapRow(it) }
+                .withDistinctOn(RawPointsTable.beacon)
+                .orderBy(RawPointsTable.beacon)
+                .orderBy(RawPointsTable.timestamp, SortOrder.DESC)
+                .map { RawPointEntity.wrapRow(it) }
 
 
             return@dbTransactionBlocking points

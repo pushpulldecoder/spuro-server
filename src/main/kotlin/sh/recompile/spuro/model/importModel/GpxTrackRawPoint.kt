@@ -1,19 +1,19 @@
 package sh.recompile.spuro.model.importModel
 
 import com.fleeksoft.ksoup.nodes.Element
-import sh.recompile.spuro.model.pointStageable.PointStageAdaptable
-import sh.recompile.spuro.model.pointStageable.PointStageAdaptableException
-import sh.recompile.spuro.model.pointStageable.PointStageable
+import sh.recompile.spuro.model.rawPointAdaptable.RawPointAdaptable
+import sh.recompile.spuro.model.rawPointAdaptable.RawPointAdaptationException
+import sh.recompile.spuro.model.rawPointAdaptable.RawPointData
 import sh.recompile.spuro.extensions.postgis.PointData
 import java.time.OffsetDateTime
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
 @OptIn(ExperimentalUuidApi::class)
-class GpxTrackPoint(
+class GpxTrackRawPoint(
     private val xmlElement: Element,
     private val beacon: String?,
-): PointStageAdaptable {
+): RawPointAdaptable {
     val lat = xmlElement.attr("lat").toDoubleOrNull()
     val lon = xmlElement.attr("lon").toDoubleOrNull()
     val altitude = xmlElement.getElementsByTag("ele").firstOrNull()?.childNodes()?.firstOrNull()?.nodeValue()?.toFloatOrNull()
@@ -21,12 +21,12 @@ class GpxTrackPoint(
     val dir = xmlElement.getElementsByTag("gpxtpx:bearing").firstOrNull()?.childNodes()?.firstOrNull()?.nodeValue()?.toFloatOrNull()
     val speed = xmlElement.getElementsByTag("gpxtpx:speed").firstOrNull()?.childNodes()?.firstOrNull()?.nodeValue()?.toFloatOrNull()
 
-    override fun adapt(userId: Uuid): Result<PointStageable> {
-        if (lat == null) return Result.failure(PointStageAdaptableException(message = "Unable to parse latitude"))
-        if (lon == null) return Result.failure(PointStageAdaptableException(message = "Unable to parse longitude"))
-        if (time == null) return Result.failure(PointStageAdaptableException(message = "Unable to parse time"))
+    override fun adapt(userId: Uuid): Result<RawPointData> {
+        if (lat == null) return Result.failure(RawPointAdaptationException(message = "Unable to parse latitude"))
+        if (lon == null) return Result.failure(RawPointAdaptationException(message = "Unable to parse longitude"))
+        if (time == null) return Result.failure(RawPointAdaptationException(message = "Unable to parse time"))
 
-        val pointStageable = PointStageable(
+        val rawPointData = RawPointData(
             userId = userId,
             coordinate = PointData(x = lon, y = lat),
             timestamp = time,
@@ -39,6 +39,6 @@ class GpxTrackPoint(
             isCharging = null
         )
 
-        return Result.success(value = pointStageable)
+        return Result.success(value = rawPointData)
     }
 }

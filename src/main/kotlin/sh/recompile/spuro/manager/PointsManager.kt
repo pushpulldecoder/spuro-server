@@ -3,7 +3,7 @@ package sh.recompile.spuro.manager
 import kotlinx.datetime.LocalDate
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
-import sh.recompile.spuro.model.pointStageable.PointStageable
+import sh.recompile.spuro.model.rawPointAdaptable.RawPointData
 import sh.recompile.spuro.extensions.time.TimeRange
 import sh.recompile.spuro.model.gpxModel.Gpx
 import sh.recompile.spuro.model.gpxModel.WayPointType
@@ -26,8 +26,8 @@ class PointsManager : KoinComponent {
     val userRepository: IUserRepository by inject()
     val pointsRepository: IPointsRepository by inject()
 
-    fun putPointStageable(pointStageable: PointStageable) {
-        pointsRepository.putPointStageable(pointStageable)
+    fun putPointStageable(rawPointData: RawPointData) {
+        pointsRepository.putPointStageable(rawPointData)
     }
 
     fun getPointsCountByDate(userId: Uuid, startTimestamp: OffsetDateTime, endTimestamp: OffsetDateTime): Map<LocalDate, Long> {
@@ -48,19 +48,19 @@ class PointsManager : KoinComponent {
 
                         this.addTrackPointsCountExtension(points.size)
 
-                        points.forEach { pointStagingEntity ->
+                        points.forEach { rawPointEntity ->
 
                             +buildWayPointType {
-                                addIdExtension(pointStagingEntity.id.value)
-                                latitude = buildLatitudeType { value = pointStagingEntity.coordinate.y }
-                                longitude = buildLongitudeType { value = pointStagingEntity.coordinate.x }
-                                elevation = pointStagingEntity.altitude?.toDouble()
-                                magneticVariation = pointStagingEntity.direction?.toDouble()?.let { buildDegreesType { value = it } }
-                                time = pointStagingEntity.timestamp
-                                pointStagingEntity.speed?.toDouble()?.let { addSpeedExtension(it) }
-                                pointStagingEntity.accuracy?.toDouble()?.let { addAccuracyExtension(it) }
-                                pointStagingEntity.batteryPercent?.toDouble()?.let { addBatteryExtension(it) }
-                                pointStagingEntity.isCharging?.let { addIsChargingExtension(it) }
+                                addIdExtension(rawPointEntity.id.value)
+                                latitude = buildLatitudeType { value = rawPointEntity.coordinate.y }
+                                longitude = buildLongitudeType { value = rawPointEntity.coordinate.x }
+                                elevation = rawPointEntity.altitude?.toDouble()
+                                magneticVariation = rawPointEntity.direction?.toDouble()?.let { buildDegreesType { value = it } }
+                                time = rawPointEntity.timestamp
+                                rawPointEntity.speed?.toDouble()?.let { addSpeedExtension(it) }
+                                rawPointEntity.accuracy?.toDouble()?.let { addAccuracyExtension(it) }
+                                rawPointEntity.batteryPercent?.toDouble()?.let { addBatteryExtension(it) }
+                                rawPointEntity.isCharging?.let { addIsChargingExtension(it) }
                             }
                         }
                     }
@@ -72,19 +72,19 @@ class PointsManager : KoinComponent {
     fun getLatestLocationPerBeacon(userId: Uuid): List<WayPointType> {
         val pointsList = pointsRepository.getLatestPointsPerBeacon(userId)
 
-        return pointsList.map { pointStagingEntity ->
+        return pointsList.map { rawPointEntity ->
             buildWayPointType {
-                addIdExtension(pointStagingEntity.id.value)
-                latitude = buildLatitudeType { value = pointStagingEntity.coordinate.y }
-                longitude = buildLongitudeType { value = pointStagingEntity.coordinate.x }
-                elevation = pointStagingEntity.altitude?.toDouble()
-                magneticVariation = pointStagingEntity.direction?.toDouble()?.let { buildDegreesType { value = it } }
-                time = pointStagingEntity.timestamp
-                pointStagingEntity.speed?.toDouble()?.let { addSpeedExtension(it) }
-                pointStagingEntity.accuracy?.toDouble()?.let { addAccuracyExtension(it) }
-                pointStagingEntity.batteryPercent?.toDouble()?.let { addBatteryExtension(it) }
-                pointStagingEntity.isCharging?.let { addIsChargingExtension(it) }
-                source = pointStagingEntity.beacon
+                addIdExtension(rawPointEntity.id.value)
+                latitude = buildLatitudeType { value = rawPointEntity.coordinate.y }
+                longitude = buildLongitudeType { value = rawPointEntity.coordinate.x }
+                elevation = rawPointEntity.altitude?.toDouble()
+                magneticVariation = rawPointEntity.direction?.toDouble()?.let { buildDegreesType { value = it } }
+                time = rawPointEntity.timestamp
+                rawPointEntity.speed?.toDouble()?.let { addSpeedExtension(it) }
+                rawPointEntity.accuracy?.toDouble()?.let { addAccuracyExtension(it) }
+                rawPointEntity.batteryPercent?.toDouble()?.let { addBatteryExtension(it) }
+                rawPointEntity.isCharging?.let { addIsChargingExtension(it) }
+                source = rawPointEntity.beacon
             }
         }
     }

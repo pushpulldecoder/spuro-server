@@ -1,4 +1,4 @@
-package sh.recompile.spuro.model.pointStageable
+package sh.recompile.spuro.model.rawPointAdaptable
 
 import kotlinx.serialization.Serializable
 import sh.recompile.spuro.extensions.postgis.PointData
@@ -9,7 +9,7 @@ import kotlin.uuid.Uuid
 
 @OptIn(ExperimentalUuidApi::class)
 @Serializable
-data class PointStageable (
+data class RawPointData (
     val userId: Uuid,
     val coordinate: PointData,
     @Serializable(with = OffsetDateTimeSerializer::class) val timestamp: OffsetDateTime,

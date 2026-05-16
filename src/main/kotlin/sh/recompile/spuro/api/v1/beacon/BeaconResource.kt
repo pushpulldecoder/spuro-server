@@ -14,7 +14,7 @@ import sh.recompile.spuro.api.v1.respond
 import sh.recompile.spuro.authenticator.SpuroAuthenticator
 import sh.recompile.spuro.authenticator.UserPrincipal
 import sh.recompile.spuro.model.beaconModel.GpsLoggerData
-import sh.recompile.spuro.model.pointStageable.PointStageAdaptable
+import sh.recompile.spuro.model.rawPointAdaptable.RawPointAdaptable
 import sh.recompile.spuro.api.v1.ResourcePermission
 import sh.recompile.spuro.manager.PointsManager
 import sh.recompile.spuro.repository.pointsRepository.UniqueBeaconTimestampException
@@ -27,7 +27,7 @@ class BeaconResource : ApiV1(), KoinComponent {
     val logger = noCoLogger<BeaconResource>()
     val pointsManager: PointsManager by inject()
 
-    fun uploadStagingPoint(userPrincipal: UserPrincipal.Authorized, point: PointStageAdaptable): ApiResponse<Unit> {
+    fun uploadRawPointPoint(userPrincipal: UserPrincipal.Authorized, point: RawPointAdaptable): ApiResponse<Unit> {
         val pointStageableResult = point.adapt(userPrincipal.userId)
         if (pointStageableResult.isFailure) return ApiResponse.Error(status = HttpStatusCode.UnprocessableEntity, errorMessage = "Unable to upload point")
         val pointStageable = pointStageableResult.getOrNull() ?: return ApiResponse.Error(status = HttpStatusCode.UnprocessableEntity, errorMessage = "Unable to upload point")
@@ -55,7 +55,7 @@ fun Route.beaconResource() {
                 routingContext = this,
                 checkAccessCondition = { userPrincipal -> ResourcePermission.BeaconRoute.GpsLoggerPost.id in userPrincipal.permissions }
             ) { userPrincipal ->
-                val apiResponse = beaconResource.uploadStagingPoint(userPrincipal, data)
+                val apiResponse = beaconResource.uploadRawPointPoint(userPrincipal, data)
                 call.respond(apiResponse = apiResponse)
             }
         }
