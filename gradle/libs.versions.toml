@@ -34,7 +34,7 @@ geojson4j-version = "1.0.9"
 clikt-version = "5.1.0"
 
 scrimage-version = "4.3.10"
-ashampoo-version = "0.26.2"
+kim-version = "0.31.0"
 
 ksoup-version = "0.2.6"
 
@@ -141,7 +141,7 @@ clikt-parser = { group = "com.github.ajalt.clikt", name = "clikt", version.ref =
 
 #   Image manipulation
 image-scrimage = { group = "com.sksamuel.scrimage", name = "scrimage-core", version.ref = "scrimage-version" }
-image-ashampoo = { group = "com.ashampoo", name = "kim", version.ref = "ashampoo-version" }
+image-kim = { group = "de.stefan-oltmann", name = "kim", version.ref = "kim-version" }
 
 parser-ksoup = { group = "com.fleeksoft.ksoup", name = "ksoup", version.ref = "ksoup-version" }
 # Color library
@@ -155,7 +155,9 @@ kotlinx-rpc-core = { module = "org.jetbrains.kotlinx:kotlinx-rpc-core", version.
 kotlinx-rpc-krpc-ktor-server = { module = "org.jetbrains.kotlinx:kotlinx-rpc-krpc-ktor-server", version.ref = "kotlinx-rpc" }
 kotlinx-rpc-krpc-ktor-client = { module = "org.jetbrains.kotlinx:kotlinx-rpc-krpc-ktor-client", version.ref = "kotlinx-rpc" }
 logback-classic = { module = "ch.qos.logback:logback-classic", version.ref = "logback-classic-version" }
+
 kotlin-test-junit = { module = "org.jetbrains.kotlin:kotlin-test-junit", version.ref = "kotlin-version" }
+kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin-version" }
 junit-jupiter = { group = "org.junit.jupiter", name = "junit-jupiter", version.ref = "junit-jupiter-version" }
 
 [plugins]

@@ -8,7 +8,12 @@ import sh.recompile.spuro.api.v1.ApiV1Route
 
 
 @Resource(path = "points")
-class PointsRoute(val path: ApiV1Route = ApiV1Route()) {
+class PointsRoute(
+    val path: ApiV1Route = ApiV1Route(),
+    val start: String? = null,
+    val end: String? = null,
+    val type: String? = null,
+) {
     @Resource(path = "raw")
     data class Raw(val path: PointsRoute = PointsRoute(), val start: String? = null, val end: String? = null)
 

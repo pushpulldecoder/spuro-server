@@ -1,4 +1,4 @@
-package sh.recompile.spuro.api.v1.points.pointsResponse
+package sh.recompile.spuro.api.v1.points.dto
 
 import com.github.ajalt.colormath.model.RGB
 import kotlinx.serialization.SerialName
@@ -23,11 +23,11 @@ data class LivePointsResponse(
     @SerialName(value = "color") val color: String,
 ) {
     constructor(wayPointType: WayPointType) : this(
-        latitude = wayPointType.latitude.value,
-        longitude = wayPointType.longitude.value,
+        latitude = wayPointType.latitude,
+        longitude = wayPointType.longitude,
         timestamp = wayPointType.time!!,
         elevation = wayPointType.elevation,
-        magneticVariation = wayPointType.magneticVariation?.value,
+        magneticVariation = wayPointType.magneticVariation,
         source = wayPointType.source,
         address = null,
         color = RGB((abs(wayPointType.source?.drop(3)?.hashCode() ?: 0).plus(rand)%256).toFloat() / 256, (abs(wayPointType.source?.drop(1)?.hashCode() ?: 0).plus(rand)%256).toFloat() / 256, (abs(wayPointType.source?.drop(2)?.hashCode() ?: 0).plus(rand)%256).toFloat() / 256).toHex(),

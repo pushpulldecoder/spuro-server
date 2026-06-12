@@ -3,8 +3,10 @@ package sh.recompile.spuro.manager
 import kotlinx.datetime.LocalDate
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
+import sh.recompile.spuro.api.v1.points.dto.PointsDto
 import sh.recompile.spuro.extensions.time.TimeRange
-import sh.recompile.spuro.model.gpxModel.*
+import sh.recompile.spuro.model.gpxModel.WayPointType
+import sh.recompile.spuro.model.gpxModel.buildWayPointType
 import sh.recompile.spuro.model.rawPointAdaptable.RawPointData
 import sh.recompile.spuro.repository.pointsRepository.IPointsRepository
 import sh.recompile.spuro.repository.userRepository.IUserRepository
@@ -26,39 +28,40 @@ class PointsManager : KoinComponent {
         return pointsRepository.getPointsCountByDate(userId, startTimestamp, endTimestamp)
     }
 
-    fun getRawPointsInTimeRange(userId: Uuid, timeRange: TimeRange): Gpx? {
+    fun getRawPointsInTimeRange(userId: Uuid, timeRange: TimeRange): PointsDto? {
         val beaconPoints = pointsRepository.getRawPointsInTimeRange(userId, timeRange).toList()
         if (beaconPoints.isEmpty()) return null
-        return buildGpx {
-            creator = "Spuro"
-            beaconPoints.forEachIndexed { index, (beacon, points) ->
-                +buildTrack {
-                    this.source = beacon
-                    this.trackNumber = index
-
-                    +buildTrackSegmentType {
-
-                        this.addTrackPointsCountExtension(points.size)
-
-                        points.forEach { rawPointEntity ->
-
-                            +buildWayPointType {
-                                addIdExtension(rawPointEntity.id.value)
-                                latitude = buildLatitudeType { value = rawPointEntity.coordinate.y }
-                                longitude = buildLongitudeType { value = rawPointEntity.coordinate.x }
-                                elevation = rawPointEntity.altitude?.toDouble()
-                                magneticVariation = rawPointEntity.direction?.toDouble()?.let { buildDegreesType { value = it } }
-                                time = rawPointEntity.timestamp
-                                rawPointEntity.speed?.toDouble()?.let { addSpeedExtension(it) }
-                                rawPointEntity.accuracy?.toDouble()?.let { addAccuracyExtension(it) }
-                                rawPointEntity.batteryPercent?.toDouble()?.let { addBatteryExtension(it) }
-                                rawPointEntity.isCharging?.let { addIsChargingExtension(it) }
-                            }
-                        }
-                    }
-                }
-            }
-        }
+        TODO()
+//        return buildGpx {
+//            creator = "Spuro"
+//            beaconPoints.forEachIndexed { index, (beacon, points) ->
+//                +buildTrack {
+//                    this.source = beacon
+//                    this.trackNumber = index
+//
+//                    +buildTrackSegmentType {
+//
+//                        this.addTrackPointsCountExtension(points.size)
+//
+//                        points.forEach { rawPointEntity ->
+//
+//                            +buildWayPointType {
+//                                addIdExtension(rawPointEntity.id.value)
+//                                latitude = rawPointEntity.coordinate.y
+//                                longitude = rawPointEntity.coordinate.x
+//                                elevation = rawPointEntity.altitude?.toDouble()
+//                                magneticVariation = rawPointEntity.direction?.toDouble()
+//                                time = rawPointEntity.timestamp
+//                                rawPointEntity.speed?.toDouble()?.let { addSpeedExtension(it) }
+//                                rawPointEntity.accuracy?.toDouble()?.let { addAccuracyExtension(it) }
+//                                rawPointEntity.batteryPercent?.toDouble()?.let { addBatteryExtension(it) }
+//                                rawPointEntity.isCharging?.let { addIsChargingExtension(it) }
+//                            }
+//                        }
+//                    }
+//                }
+//            }
+//        }
     }
 
     fun getLatestLocationPerBeacon(userId: Uuid): List<WayPointType> {
@@ -67,10 +70,10 @@ class PointsManager : KoinComponent {
         return pointsList.map { rawPointEntity ->
             buildWayPointType {
                 addIdExtension(rawPointEntity.id.value)
-                latitude = buildLatitudeType { value = rawPointEntity.coordinate.y }
-                longitude = buildLongitudeType { value = rawPointEntity.coordinate.x }
+                latitude = rawPointEntity.coordinate.y
+                longitude = rawPointEntity.coordinate.x
                 elevation = rawPointEntity.altitude?.toDouble()
-                magneticVariation = rawPointEntity.direction?.toDouble()?.let { buildDegreesType { value = it } }
+                magneticVariation = rawPointEntity.direction?.toDouble()
                 time = rawPointEntity.timestamp
                 rawPointEntity.speed?.toDouble()?.let { addSpeedExtension(it) }
                 rawPointEntity.accuracy?.toDouble()?.let { addAccuracyExtension(it) }

@@ -4,17 +4,16 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import sh.recompile.spuro.extensions.serializer.OffsetDateTimeSerializer
 import java.time.OffsetDateTime
-import kotlin.collections.set
 import kotlin.uuid.ExperimentalUuidApi
 
 
 @Serializable
 data class WayPointType(
-    @SerialName(value = "lat") val latitude: LatitudeType,
-    @SerialName(value = "lng") val longitude: LongitudeType,
+    @SerialName(value = "lat") val latitude: Double,
+    @SerialName(value = "lng") val longitude: Double,
     @SerialName(value = "ele") val elevation: Double? = null,
     @Serializable(OffsetDateTimeSerializer::class) @SerialName(value = "time") val time: OffsetDateTime? = null,
-    @SerialName(value = "magvar") val magneticVariation: DegreesType? = null,
+    @SerialName(value = "magvar") val magneticVariation: Double? = null,
     @SerialName(value = "geoidheight") val geoIdHeight: Double? = null,
     @SerialName(value = "name") val name: String? = null,
     @SerialName(value = "cmt") val comment: String? = null,
@@ -34,11 +33,11 @@ data class WayPointType(
 ) {
     @OptIn(ExperimentalUuidApi::class)
     class Builder {
-        var latitude: LatitudeType? = null
-        var longitude: LongitudeType? = null
+        var latitude: Double? = null
+        var longitude: Double? = null
         var elevation: Double? = 0.0
         var time: OffsetDateTime? = null
-        var magneticVariation: DegreesType? = null
+        var magneticVariation: Double? = null
         var geoIdHeight: Double? = null
         var name: String? = null
         var comment: String? = null

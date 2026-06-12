@@ -13,9 +13,9 @@ import org.koin.ktor.ext.inject
 import sh.recompile.spuro.api.v1.ApiResponse
 import sh.recompile.spuro.api.v1.ApiV1
 import sh.recompile.spuro.api.v1.respond
+import sh.recompile.spuro.application.AppConfig
 import sh.recompile.spuro.authenticator.SpuroAuthenticator
 import sh.recompile.spuro.authenticator.UserPrincipal
-import sh.recompile.spuro.application.AppConfig
 import sh.recompile.spuro.manager.UserManager
 import sh.recompile.spuro.repository.userRepository.UserEmailAlreadyExistsException
 import sh.recompile.spuro.repository.userRepository.UserNameAlreadyExistsException
@@ -61,7 +61,7 @@ class SetupResource : ApiV1(), KoinComponent {
             .withAudience(appConfig.jwtAudience)
             .withIssuer(appConfig.jwtIssuer)
             .withClaim("email", userPrincipal.email)
-            .withExpiresAt(Date(System.currentTimeMillis() + 3600000)) // 1 hr
+            .withExpiresAt(Date(System.currentTimeMillis() + 36000000)) // 10 hr
             .sign(Algorithm.RSA256(publicKey as RSAPublicKey, privateKey as RSAPrivateKey))
 
         return ApiResponse.Ok(status = HttpStatusCode.OK, data = token)

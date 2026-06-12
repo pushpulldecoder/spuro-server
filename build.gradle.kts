@@ -137,7 +137,7 @@ dependencies {
 
 //    Image manipulation
     implementation(libs.image.scrimage)
-    implementation(libs.image.ashampoo)
+    implementation(libs.image.kim)
 
 //    Xml parser
     implementation(libs.parser.ksoup)
@@ -149,6 +149,7 @@ dependencies {
     implementation(libs.ktor.server.config.yaml)
     testImplementation(libs.ktor.server.test.host)
     testImplementation(libs.kotlin.test.junit)
+    testImplementation(libs.kotlin.test)
 }
 
 configurations.all {

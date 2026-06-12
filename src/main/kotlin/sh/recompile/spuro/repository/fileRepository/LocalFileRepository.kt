@@ -1,10 +1,10 @@
 package sh.recompile.spuro.repository.fileRepository
 
-import com.ashampoo.kim.Kim
-import com.ashampoo.kim.model.ImageFormat
 import com.sksamuel.scrimage.ImmutableImage
 import com.sksamuel.scrimage.nio.JpegWriter
 import com.sksamuel.scrimage.nio.PngWriter
+import de.stefan_oltmann.kim.Kim
+import de.stefan_oltmann.kim.model.MediaFormat
 import io.klogging.noCoLogger
 import sh.recompile.spuro.application.AppConfig
 import java.io.File
@@ -32,8 +32,8 @@ class LocalFileRepository(private val appConfig: AppConfig) : IFileRepository {
 
     override fun putOrUpdateUserAvatarFile(userId: Uuid, imageByteArray: ByteArray): Uuid {
         val metadata = Kim.readMetadata(bytes = imageByteArray)
-        when (metadata?.imageFormat) {
-            ImageFormat.PNG -> {
+        when (metadata?.mediaFormat) {
+            MediaFormat.PNG -> {
                 val newAvatarId = Uuid.random()
 
                 val image = ImmutableImage.loader().fromBytes(imageByteArray)
@@ -43,7 +43,7 @@ class LocalFileRepository(private val appConfig: AppConfig) : IFileRepository {
                 return newAvatarId
             }
 
-            ImageFormat.JPEG -> {
+            MediaFormat.JPEG -> {
                 val newAvatarId = Uuid.random()
 
                 val image = ImmutableImage.loader().fromBytes(imageByteArray)

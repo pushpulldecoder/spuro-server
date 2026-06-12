@@ -17,6 +17,7 @@ class PostGisDatabaseFactory : DatabaseFactory() {
             .dataSource(dbConfig.jdbcUrl, dbConfig.username, dbConfig.password)
             .baselineOnMigrate(true)
             .validateMigrationNaming(true)
+            .loggers("auto")
             .load()
             .migrate()
     }

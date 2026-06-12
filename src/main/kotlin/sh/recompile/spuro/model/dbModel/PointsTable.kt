@@ -36,24 +36,24 @@ object PointsTable : LongIdTable(
     val timestamp = timestampWithTimeZone(name = "timestamp")
 
     init {
-        uniqueIndex(userId, beacon, timestamp)
+        uniqueIndex(userId, timestamp)
     }
 }
 
 @OptIn(ExperimentalUuidApi::class)
 class PointEntity(id: EntityID<Long>) : LongEntity(id) {
-    companion object : LongEntityClass<RawPointEntity>(RawPointsTable)
+    companion object : LongEntityClass<PointStagingEntity>(PointsStagingTable)
 
-    var user by UserEntity referencedOn RawPointsTable.userId
-    var beacon by RawPointsTable.beacon
+    var user by UserEntity referencedOn PointsStagingTable.userId
+    var beacon by PointsStagingTable.beacon
 
-    var coordinate by RawPointsTable.coordinate
-    var altitude by RawPointsTable.altitude
+    var coordinate by PointsStagingTable.coordinate
+    var altitude by PointsStagingTable.altitude
 
-    var speed by RawPointsTable.speed
-    var direction by RawPointsTable.direction
+    var speed by PointsStagingTable.speed
+    var direction by PointsStagingTable.direction
 
-    var accuracy by RawPointsTable.accuracy
+    var accuracy by PointsStagingTable.accuracy
 
-    var timestamp by RawPointsTable.timestamp
+    var timestamp by PointsStagingTable.timestamp
 }

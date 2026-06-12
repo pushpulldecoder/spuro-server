@@ -17,8 +17,8 @@ import kotlin.uuid.ExperimentalUuidApi
  * Unprocessed raw points. Union of variables available from various sources. (GpsLogger)
  */
 @OptIn(ExperimentalUuidApi::class)
-object RawPointsTable : LongIdTable(
-    name = "spuro_raw_points",
+object PointsStagingTable : LongIdTable(
+    name = "spuro_points_staging",
     columnName = "id"
 ) {
     //    val userId = uuid(name = "user_id").references(ref = UserTable.id, onDelete = ReferenceOption.CASCADE)
@@ -42,27 +42,27 @@ object RawPointsTable : LongIdTable(
     val isCharging: Column<Boolean?> = bool(name = "is_charging").nullable()
 
     init {
-        uniqueIndex(userId, beacon, timestamp)
+        uniqueIndex(userId, timestamp)
     }
 }
 
 @OptIn(ExperimentalUuidApi::class)
-class RawPointEntity(id: EntityID<Long>) : LongEntity(id) {
-    companion object: LongEntityClass<RawPointEntity>(RawPointsTable)
+class PointStagingEntity(id: EntityID<Long>) : LongEntity(id) {
+    companion object : LongEntityClass<PointStagingEntity>(PointsStagingTable)
 
-    var user by UserEntity referencedOn RawPointsTable.userId
-    var beacon by RawPointsTable.beacon
+    var user by UserEntity referencedOn PointsStagingTable.userId
+    var beacon by PointsStagingTable.beacon
 
-    var coordinate by RawPointsTable.coordinate
-    var altitude by RawPointsTable.altitude
+    var coordinate by PointsStagingTable.coordinate
+    var altitude by PointsStagingTable.altitude
 
-    var speed by RawPointsTable.speed
-    var direction by RawPointsTable.direction
+    var speed by PointsStagingTable.speed
+    var direction by PointsStagingTable.direction
 
-    var accuracy by RawPointsTable.accuracy
+    var accuracy by PointsStagingTable.accuracy
 
-    var timestamp by RawPointsTable.timestamp
+    var timestamp by PointsStagingTable.timestamp
 
-    var batteryPercent by RawPointsTable.batteryPercent
-    var isCharging by RawPointsTable.isCharging
+    var batteryPercent by PointsStagingTable.batteryPercent
+    var isCharging by PointsStagingTable.isCharging
 }
