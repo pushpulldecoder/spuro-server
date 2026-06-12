@@ -1,4 +1,4 @@
-create table if not exists "public"."spuro_raw_points"
+create table if not exists "public".spuro_raw_points
 (
     "id"          bigserial
         constraint "spuro_raw_points__not_null__id" not null,
@@ -29,5 +29,5 @@ create table if not exists "public"."spuro_raw_points"
         on delete cascade
 );
 
-alter table "public"."spuro_raw_points"
+alter table "public".spuro_raw_points
     owner to spuro;

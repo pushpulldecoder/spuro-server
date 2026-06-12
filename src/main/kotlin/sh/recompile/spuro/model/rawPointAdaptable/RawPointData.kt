@@ -7,6 +7,9 @@ import java.time.OffsetDateTime
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
+/**
+ * Unprocessed raw point
+ */
 @OptIn(ExperimentalUuidApi::class)
 @Serializable
 data class RawPointData (

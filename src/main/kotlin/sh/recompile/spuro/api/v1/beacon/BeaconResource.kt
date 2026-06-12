@@ -1,24 +1,23 @@
 package sh.recompile.spuro.api.v1.beacon
 
 import io.klogging.noCoLogger
-import io.ktor.http.HttpStatusCode
-import io.ktor.server.auth.authenticate
-import io.ktor.server.resources.post
-import io.ktor.server.routing.Route
-import io.ktor.utils.io.InternalAPI
+import io.ktor.http.*
+import io.ktor.server.auth.*
+import io.ktor.server.resources.*
+import io.ktor.server.routing.*
+import io.ktor.utils.io.*
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 import sh.recompile.spuro.api.v1.ApiResponse
 import sh.recompile.spuro.api.v1.ApiV1
+import sh.recompile.spuro.api.v1.ResourcePermission
 import sh.recompile.spuro.api.v1.respond
 import sh.recompile.spuro.authenticator.SpuroAuthenticator
 import sh.recompile.spuro.authenticator.UserPrincipal
+import sh.recompile.spuro.manager.PointsManager
 import sh.recompile.spuro.model.beaconModel.GpsLoggerData
 import sh.recompile.spuro.model.rawPointAdaptable.RawPointAdaptable
-import sh.recompile.spuro.api.v1.ResourcePermission
-import sh.recompile.spuro.manager.PointsManager
 import sh.recompile.spuro.repository.pointsRepository.UniqueBeaconTimestampException
-import kotlin.getValue
 import kotlin.uuid.ExperimentalUuidApi
 
 
@@ -33,7 +32,7 @@ class BeaconResource : ApiV1(), KoinComponent {
         val pointStageable = pointStageableResult.getOrNull() ?: return ApiResponse.Error(status = HttpStatusCode.UnprocessableEntity, errorMessage = "Unable to upload point")
 
         try {
-            pointsManager.putPointStageable(pointStageable)
+            pointsManager.putPointUnprocessed(pointStageable)
         } catch (e: UniqueBeaconTimestampException) {
             return ApiResponse.Error(status = HttpStatusCode.Conflict, errorMessage = e.message)
         } catch (e: Exception) {

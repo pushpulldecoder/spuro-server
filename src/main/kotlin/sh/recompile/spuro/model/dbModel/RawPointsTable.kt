@@ -13,6 +13,9 @@ import kotlin.time.ExperimentalTime
 import kotlin.uuid.ExperimentalUuidApi
 
 
+/**
+ * Unprocessed raw points. Union of variables available from various sources. (GpsLogger)
+ */
 @OptIn(ExperimentalUuidApi::class)
 object RawPointsTable : LongIdTable(
     name = "spuro_raw_points",

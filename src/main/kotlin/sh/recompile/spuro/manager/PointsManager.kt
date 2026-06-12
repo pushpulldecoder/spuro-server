@@ -3,17 +3,9 @@ package sh.recompile.spuro.manager
 import kotlinx.datetime.LocalDate
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
-import sh.recompile.spuro.model.rawPointAdaptable.RawPointData
 import sh.recompile.spuro.extensions.time.TimeRange
-import sh.recompile.spuro.model.gpxModel.Gpx
-import sh.recompile.spuro.model.gpxModel.WayPointType
-import sh.recompile.spuro.model.gpxModel.buildDegreesType
-import sh.recompile.spuro.model.gpxModel.buildGpx
-import sh.recompile.spuro.model.gpxModel.buildLatitudeType
-import sh.recompile.spuro.model.gpxModel.buildLongitudeType
-import sh.recompile.spuro.model.gpxModel.buildTrack
-import sh.recompile.spuro.model.gpxModel.buildTrackSegmentType
-import sh.recompile.spuro.model.gpxModel.buildWayPointType
+import sh.recompile.spuro.model.gpxModel.*
+import sh.recompile.spuro.model.rawPointAdaptable.RawPointData
 import sh.recompile.spuro.repository.pointsRepository.IPointsRepository
 import sh.recompile.spuro.repository.userRepository.IUserRepository
 import java.time.OffsetDateTime
@@ -26,7 +18,7 @@ class PointsManager : KoinComponent {
     val userRepository: IUserRepository by inject()
     val pointsRepository: IPointsRepository by inject()
 
-    fun putPointStageable(rawPointData: RawPointData) {
+    fun putPointUnprocessed(rawPointData: RawPointData) {
         pointsRepository.putPointStageable(rawPointData)
     }
 
