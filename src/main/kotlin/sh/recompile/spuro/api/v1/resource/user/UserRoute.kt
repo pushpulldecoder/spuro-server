@@ -1,4 +1,4 @@
-package sh.recompile.spuro.api.v1.user
+package sh.recompile.spuro.api.v1.resource.user
 
 import io.ktor.resources.*
 import kotlinx.serialization.SerialName

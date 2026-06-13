@@ -1,4 +1,4 @@
-package sh.recompile.spuro.api.v1.points.dto
+package sh.recompile.spuro.api.v1.resource.points.dto
 
 import com.github.ajalt.colormath.model.RGB
 import kotlinx.serialization.SerialName

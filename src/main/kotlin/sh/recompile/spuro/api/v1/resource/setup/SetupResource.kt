@@ -1,4 +1,4 @@
-package sh.recompile.spuro.api.v1.setup
+package sh.recompile.spuro.api.v1.resource.setup
 
 import com.auth0.jwt.JWT
 import com.auth0.jwt.algorithms.Algorithm

@@ -2,9 +2,9 @@ package sh.recompile.spuro.model.beaconModel
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-import sh.recompile.spuro.model.rawPointAdaptable.RawPointAdaptable
-import sh.recompile.spuro.model.rawPointAdaptable.RawPointData
 import sh.recompile.spuro.extensions.postgis.PointData
+import sh.recompile.spuro.model.extendedPointAdaptable.ExtendedPointAdaptable
+import sh.recompile.spuro.model.extendedPointAdaptable.ExtendedPointData
 import java.time.OffsetDateTime
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
@@ -22,9 +22,9 @@ data class GpsLoggerData(
     @SerialName(value = "local_time") val localTime: String?,
     @SerialName(value = "batt") val batteryPercent: Float? = null,
     @SerialName(value = "batt_chrg") val isCharging: Boolean? = null
-) : RawPointAdaptable {
+) : ExtendedPointAdaptable {
     @OptIn(ExperimentalUuidApi::class)
-    override fun adapt(userId: Uuid): Result<RawPointData> {
+    override fun adaptToExtendedPoint(userId: Uuid): Result<ExtendedPointData> {
         val offsetDateTime = try {
             OffsetDateTime.parse(this.localTime!!)
         } catch (e: Exception) {
@@ -33,7 +33,7 @@ data class GpsLoggerData(
 
         val coordinate = PointData(x = longitude, y = latitude)
 
-        val rawPointData = RawPointData(
+        val extendedPointData = ExtendedPointData(
             userId = userId,
             coordinate = coordinate,
             timestamp = offsetDateTime,
@@ -46,6 +46,6 @@ data class GpsLoggerData(
             isCharging = isCharging
         )
 
-        return Result.success(rawPointData)
+        return Result.success(extendedPointData)
     }
 }

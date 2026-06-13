@@ -1,4 +1,4 @@
-package sh.recompile.spuro.api.v1.importer
+package sh.recompile.spuro.api.v1.resource.importer
 
 import io.ktor.resources.*
 import sh.recompile.spuro.api.v1.ApiV1Route

@@ -1,24 +1,21 @@
-package sh.recompile.spuro.api.v1.importer
+package sh.recompile.spuro.api.v1.resource.importer
 
 import io.klogging.noCoLogger
-import io.ktor.http.HttpStatusCode
-import io.ktor.server.auth.authenticate
-import io.ktor.server.resources.post
-import io.ktor.server.routing.Route
-import io.ktor.utils.io.ByteReadChannel
-import io.ktor.utils.io.InternalAPI
-import io.ktor.utils.io.toByteArray
+import io.ktor.http.*
+import io.ktor.server.auth.*
+import io.ktor.server.resources.*
+import io.ktor.server.routing.*
+import io.ktor.utils.io.*
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 import org.koin.ktor.ext.inject
 import sh.recompile.spuro.api.v1.ApiResponse
 import sh.recompile.spuro.api.v1.ApiV1
+import sh.recompile.spuro.api.v1.ResourcePermission
 import sh.recompile.spuro.api.v1.respond
 import sh.recompile.spuro.authenticator.SpuroAuthenticator
 import sh.recompile.spuro.authenticator.UserPrincipal
-import sh.recompile.spuro.api.v1.ResourcePermission
 import sh.recompile.spuro.manager.ImportManager
-import kotlin.getValue
 import kotlin.uuid.ExperimentalUuidApi
 
 

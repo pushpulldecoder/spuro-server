@@ -1,19 +1,19 @@
 package sh.recompile.spuro.model.importModel
 
 import com.fleeksoft.ksoup.nodes.Element
-import sh.recompile.spuro.model.rawPointAdaptable.RawPointAdaptable
-import sh.recompile.spuro.model.rawPointAdaptable.RawPointAdaptationException
-import sh.recompile.spuro.model.rawPointAdaptable.RawPointData
 import sh.recompile.spuro.extensions.postgis.PointData
+import sh.recompile.spuro.model.extendedPointAdaptable.ExtendedPointAdaptable
+import sh.recompile.spuro.model.extendedPointAdaptable.ExtendedPointAdaptationException
+import sh.recompile.spuro.model.extendedPointAdaptable.ExtendedPointData
 import java.time.OffsetDateTime
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
 @OptIn(ExperimentalUuidApi::class)
-class GpxTrackRawPoint(
+class GpxTrackExtendedPoint(
     private val xmlElement: Element,
     private val beacon: String?,
-): RawPointAdaptable {
+) : ExtendedPointAdaptable {
     val lat = xmlElement.attr("lat").toDoubleOrNull()
     val lon = xmlElement.attr("lon").toDoubleOrNull()
     val altitude = xmlElement.getElementsByTag("ele").firstOrNull()?.childNodes()?.firstOrNull()?.nodeValue()?.toFloatOrNull()
@@ -21,12 +21,12 @@ class GpxTrackRawPoint(
     val dir = xmlElement.getElementsByTag("gpxtpx:bearing").firstOrNull()?.childNodes()?.firstOrNull()?.nodeValue()?.toFloatOrNull()
     val speed = xmlElement.getElementsByTag("gpxtpx:speed").firstOrNull()?.childNodes()?.firstOrNull()?.nodeValue()?.toFloatOrNull()
 
-    override fun adapt(userId: Uuid): Result<RawPointData> {
-        if (lat == null) return Result.failure(RawPointAdaptationException(message = "Unable to parse latitude"))
-        if (lon == null) return Result.failure(RawPointAdaptationException(message = "Unable to parse longitude"))
-        if (time == null) return Result.failure(RawPointAdaptationException(message = "Unable to parse time"))
+    override fun adaptToExtendedPoint(userId: Uuid): Result<ExtendedPointData> {
+        if (lat == null) return Result.failure(ExtendedPointAdaptationException(message = "Unable to parse latitude"))
+        if (lon == null) return Result.failure(ExtendedPointAdaptationException(message = "Unable to parse longitude"))
+        if (time == null) return Result.failure(ExtendedPointAdaptationException(message = "Unable to parse time"))
 
-        val rawPointData = RawPointData(
+        val extendedPointData = ExtendedPointData(
             userId = userId,
             coordinate = PointData(x = lon, y = lat),
             timestamp = time,
@@ -39,6 +39,6 @@ class GpxTrackRawPoint(
             isCharging = null
         )
 
-        return Result.success(value = rawPointData)
+        return Result.success(value = extendedPointData)
     }
 }

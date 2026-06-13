@@ -1,4 +1,4 @@
-package sh.recompile.spuro.api.v1.points
+package sh.recompile.spuro.api.v1.resource.points
 
 import io.ktor.resources.*
 import kotlinx.datetime.LocalDate
@@ -13,6 +13,8 @@ class PointsRoute(
     val start: String? = null,
     val end: String? = null,
     val type: String? = null,
+    val page: Int? = null,
+    val pageSize: Int? = null,
 ) {
     @Resource(path = "raw")
     data class Raw(val path: PointsRoute = PointsRoute(), val start: String? = null, val end: String? = null)

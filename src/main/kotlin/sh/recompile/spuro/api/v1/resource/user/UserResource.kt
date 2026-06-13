@@ -1,4 +1,4 @@
-package sh.recompile.spuro.api.v1.user
+package sh.recompile.spuro.api.v1.resource.user
 
 import io.klogging.noCoLogger
 import io.ktor.http.*
@@ -10,18 +10,14 @@ import org.koin.core.component.inject
 import org.koin.ktor.ext.inject
 import sh.recompile.spuro.api.v1.ApiResponse
 import sh.recompile.spuro.api.v1.ApiV1
+import sh.recompile.spuro.api.v1.ResourcePermission
 import sh.recompile.spuro.api.v1.respond
+import sh.recompile.spuro.application.AppConfig
 import sh.recompile.spuro.authenticator.SpuroAuthenticator
 import sh.recompile.spuro.authenticator.UserPrincipal
-import sh.recompile.spuro.application.AppConfig
-import sh.recompile.spuro.api.v1.ResourcePermission
 import sh.recompile.spuro.manager.ApiKeyManager
 import sh.recompile.spuro.manager.UserManager
-import sh.recompile.spuro.repository.apiKeyRepository.ApiKeyInvalidNameException
-import sh.recompile.spuro.repository.apiKeyRepository.ApiKeyNameConflictException
-import sh.recompile.spuro.repository.apiKeyRepository.ApiKeyNotFoundException
-import sh.recompile.spuro.repository.apiKeyRepository.ApiKeyRepositoryException
-import sh.recompile.spuro.repository.apiKeyRepository.ApiKeyUnknownPermissionException
+import sh.recompile.spuro.repository.apiKeyRepository.*
 import sh.recompile.spuro.repository.fileRepository.UnknownFileTypeException
 import kotlin.uuid.ExperimentalUuidApi
 

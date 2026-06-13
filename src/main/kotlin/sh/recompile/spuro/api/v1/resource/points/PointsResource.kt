@@ -1,4 +1,4 @@
-package sh.recompile.spuro.api.v1.points
+package sh.recompile.spuro.api.v1.resource.points
 
 import io.klogging.noCoLogger
 import io.ktor.http.*
@@ -12,7 +12,9 @@ import org.koin.ktor.ext.inject
 import sh.recompile.spuro.api.v1.ApiResponse
 import sh.recompile.spuro.api.v1.ApiV1
 import sh.recompile.spuro.api.v1.ResourcePermission
-import sh.recompile.spuro.api.v1.points.dto.LivePointsResponse
+import sh.recompile.spuro.api.v1.resource.points.dto.LivePointsResponse
+import sh.recompile.spuro.api.v1.resource.points.model.EmptyPointsPageModel
+import sh.recompile.spuro.api.v1.resource.points.model.PointsPageModel
 import sh.recompile.spuro.api.v1.respond
 import sh.recompile.spuro.authenticator.SpuroAuthenticator
 import sh.recompile.spuro.authenticator.UserPrincipal
@@ -22,7 +24,6 @@ import sh.recompile.spuro.extensions.time.TimeError
 import sh.recompile.spuro.extensions.time.TimeRange
 import sh.recompile.spuro.extensions.time.timesToRange
 import sh.recompile.spuro.manager.PointsManager
-import sh.recompile.spuro.model.gpxModel.Gpx
 import sh.recompile.spuro.service.geocoder.GeocoderService
 import java.time.LocalDate
 import java.time.ZoneOffset
@@ -35,19 +36,33 @@ class PointsResource : ApiV1(), KoinComponent {
     val pointsManager: PointsManager by inject()
     val geocoderService: GeocoderService by inject()
 
-    fun getRawPointsWithinDateRange(userPrincipal: UserPrincipal.Authorized, start: String?, end: String?, type: String?): ApiResponse<Gpx> {
-        if (start == null) return ApiResponse.Error(status = HttpStatusCode.BadRequest, errorMessage = "Invalid start timestamp")
-        if (end == null) return ApiResponse.Error(status = HttpStatusCode.BadRequest, errorMessage = "Invalid end timestamp")
+    fun getRawPointsWithinDateRange(
+        userPrincipal: UserPrincipal.Authorized,
+        start: String?,
+        end: String?,
+        type: String?,
+        page: Int?,
+        pageSize: Int?
+    ): ApiResponse<PointsPageModel> {
+        if (start == null) return ApiResponse.Error(status = HttpStatusCode.BadRequest, errorMessage = "Invalid format start timestamp")
+        if (end == null) return ApiResponse.Error(status = HttpStatusCode.BadRequest, errorMessage = "Invalid format end timestamp")
         if (type == null) return ApiResponse.Error(status = HttpStatusCode.BadRequest, errorMessage = "Invalid format type")
+        if (page == null) return ApiResponse.Error(status = HttpStatusCode.BadRequest, errorMessage = "Invalid format offset")
+        if (pageSize == null) return ApiResponse.Error(status = HttpStatusCode.BadRequest, errorMessage = "Invalid format limit")
 
         val timeRangeResult: Result<TimeRange, TimeError> = timesToRange(start, end)
         println(timeRangeResult)
         if (timeRangeResult.isSuccess()) {
             try {
-                val gpx = pointsManager.getRawPointsInTimeRange(userId = userPrincipal.userId, timeRange = timeRangeResult.value)
-                TODO()
-//                return if (gpx == null) ApiResponse.NoData
-//                else ApiResponse.Ok(status = HttpStatusCode.OK, data = gpx)
+                val pointsPage = pointsManager.getRawPointsInTimeRange(
+                    userId = userPrincipal.userId,
+                    timeRange = timeRangeResult.value,
+                    page = page,
+                    pageSize = pageSize
+                )
+
+                return if (pointsPage == EmptyPointsPageModel) ApiResponse.NoData
+                else ApiResponse.Ok(status = HttpStatusCode.OK, data = pointsPage)
             } catch (e: Exception) {
                 logger.error(e)
                 return ApiResponse.Error(status = HttpStatusCode.BadRequest, errorMessage = "Unable to process request")
@@ -118,7 +133,16 @@ fun Route.pointsResource() {
                 routingContext = this,
                 checkAccessCondition = { userPrincipal -> ResourcePermission.PointsRoute.Raw.id in userPrincipal.permissions }
             ) { userPrincipal ->
-                val apiResponse = pointsResource.getRawPointsWithinDateRange(userPrincipal = userPrincipal, start = request.start, end = request.end, type = request.type)
+                val apiResponse = pointsResource.getRawPointsWithinDateRange(
+                    userPrincipal = userPrincipal,
+                    start = request.start,
+                    end = request.end,
+                    type = request.type,
+//                    page = request.page,
+                    page = 0,
+//                    pageSize = request.pageSize,
+                    pageSize = 10000,
+                )
                 call.respond(apiResponse = apiResponse)
             }
         }

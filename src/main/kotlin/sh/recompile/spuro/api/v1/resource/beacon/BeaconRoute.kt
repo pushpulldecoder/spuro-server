@@ -1,6 +1,6 @@
-package sh.recompile.spuro.api.v1.beacon
+package sh.recompile.spuro.api.v1.resource.beacon
 
-import io.ktor.resources.Resource
+import io.ktor.resources.*
 import sh.recompile.spuro.api.v1.ApiV1
 
 
