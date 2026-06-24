@@ -9,13 +9,15 @@ import org.jetbrains.exposed.v1.jdbc.batchInsert
 import org.jetbrains.exposed.v1.jdbc.select
 import org.jetbrains.exposed.v1.jdbc.selectAll
 import org.postgresql.util.PSQLException
+import sh.recompile.spuro.database.model.*
 import sh.recompile.spuro.extensions.postgis.dateTimeToDateChar2
 import sh.recompile.spuro.extensions.postgis.utils.dbTransactionBlocking
 import sh.recompile.spuro.extensions.time.TimeRange
 import sh.recompile.spuro.extensions.time.toPrettyString
-import sh.recompile.spuro.model.dbModel.*
-import sh.recompile.spuro.model.extendedPointAdaptable.ExtendedPointData
-import sh.recompile.spuro.model.extendedPointAdaptable.adaptToExtendedPoint
+import sh.recompile.spuro.model.ingestable.IngestablePoint
+import sh.recompile.spuro.model.soloPoint.SoloPoint
+import sh.recompile.spuro.model.soloPoint.adaptor.PointModel2SoloPointAdapter
+import sh.recompile.spuro.model.soloPoint.adaptor.PointStagingModel2SoloPointAdapter
 import java.time.OffsetDateTime
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
@@ -25,29 +27,29 @@ import kotlin.uuid.Uuid
 class LocalPointsRepository(private val database: Database) : IPointsRepository {
     private val logger = noCoLogger<LocalPointsRepository>()
 
-    override fun putPointStageable(extendedPointData: ExtendedPointData) {
+    override fun stagePoint(ingestablePoint: IngestablePoint) {
         try {
-            val user = dbTransactionBlocking(db = database) { UserEntity.findById(extendedPointData.userId) }
+            val user = dbTransactionBlocking(db = database) { UserEntity.findById(ingestablePoint.userId) }
             if (user == null) throw PointsRepositoryException(message = "Unknown error")
             dbTransactionBlocking(db = database) {
                 PointStagingEntity.new {
                     this.user = user
-                    this.beacon = extendedPointData.beacon
-                    this.coordinate = extendedPointData.coordinate
-                    this.altitude = extendedPointData.altitude
-                    this.speed = extendedPointData.speed
-                    this.direction = extendedPointData.direction
-                    this.accuracy = extendedPointData.accuracy
-                    this.timestamp = extendedPointData.timestamp
-                    this.batteryPercent = extendedPointData.batteryPercent
-                    this.isCharging = extendedPointData.isCharging
+                    this.beacon = ingestablePoint.beacon
+                    this.coordinate = ingestablePoint.coordinate.toPoint()
+                    this.altitude = ingestablePoint.altitude
+                    this.speed = ingestablePoint.speed
+                    this.direction = ingestablePoint.direction
+                    this.accuracy = ingestablePoint.accuracy
+                    this.timestamp = ingestablePoint.timestamp
+                    this.batteryPercent = ingestablePoint.batteryPercent
+                    this.isCharging = ingestablePoint.isCharging
                 }
             }
         } catch (e: ExposedSQLException) {
             logger.debug(e)
             val constraint = (e.cause as? PSQLException)?.serverErrorMessage?.constraint
             when (constraint) {
-                "unique_points_staging__user_beacon_timestamp" -> throw UniqueBeaconTimestampException(extendedPointData.timestamp.toPrettyString(), extendedPointData.beacon)
+                "unique_points_staging__user_beacon_timestamp" -> throw UniqueBeaconTimestampException(ingestablePoint.timestamp.toPrettyString(), ingestablePoint.beacon)
                 else -> throw e
             }
         } catch (e: Exception) {
@@ -56,17 +58,17 @@ class LocalPointsRepository(private val database: Database) : IPointsRepository 
         }
     }
 
-    override fun putPointStageable(extendedPointDataList: List<ExtendedPointData>): Result<Unit> {
+    override fun putPointStageable(ingestablePointList: List<IngestablePoint>): Result<Unit> {
         try {
             dbTransactionBlocking(db = database) {
                 val insertResponse = PointsStagingTable.batchInsert(
-                    data = extendedPointDataList,
+                    data = ingestablePointList,
                     ignore = true,
                     shouldReturnGeneratedValues = false
                 ) { row ->
                     this[PointsStagingTable.userId] = row.userId
                     this[PointsStagingTable.beacon] = row.beacon
-                    this[PointsStagingTable.coordinate] = row.coordinate
+                    this[PointsStagingTable.coordinate] = row.coordinate.toPoint()
                     this[PointsStagingTable.altitude] = row.altitude
                     this[PointsStagingTable.speed] = row.speed
                     this[PointsStagingTable.direction] = row.direction
@@ -111,7 +113,7 @@ class LocalPointsRepository(private val database: Database) : IPointsRepository 
         timeRange: TimeRange,
         page: Int,
         pageSize: Int
-    ): List<ExtendedPointData> {
+    ): List<SoloPoint> {
         return dbTransactionBlocking(db = database, readOnly = true) {
             val dbDate = dateTimeToDateChar2(PointsStagingTable.timestamp).alias("std_date")
 
@@ -121,15 +123,15 @@ class LocalPointsRepository(private val database: Database) : IPointsRepository 
                 .selectAll()
                 .where { (PointsStagingTable.userId eq userId) and (PointsStagingTable.timestamp greaterEq timeRange.startTimestamp) and (PointsStagingTable.timestamp less timeRange.endTimestamp) }
                 .sortedBy { it[PointsStagingTable.timestamp] }
-                .map { PointStagingEntity.wrapRow(it) }
-                .adaptToExtendedPoint(userId = userId)
+                .map { PointStagingModel.fromResultRow(it, userId) }
+                .map { PointStagingModel2SoloPointAdapter(it).adapt() }
 
             val pointsList = PointsTable
                 .selectAll()
                 .where { (PointsTable.userId eq userId) and (PointsTable.timestamp greaterEq timeRange.startTimestamp) and (PointsTable.timestamp less timeRange.endTimestamp) }
                 .sortedBy { it[PointsTable.timestamp] }
-                .map { PointEntity.wrapRow(it) }
-                .adaptToExtendedPoint(userId)
+                .map { PointModel.fromResultRow(it, userId) }
+                .map { PointModel2SoloPointAdapter(it).adapt() }
 
             return@dbTransactionBlocking (pointsList + pointsStagingList).sortedBy { it.timestamp }
         }

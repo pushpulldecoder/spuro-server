@@ -199,6 +199,7 @@ class Spuro : CliktCommand() {
                     prettyPrint = false
                     isLenient = true
                     ignoreUnknownKeys = true
+                    explicitNulls = false
                 }
             )
         }

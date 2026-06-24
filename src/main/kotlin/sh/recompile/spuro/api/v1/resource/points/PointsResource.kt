@@ -13,7 +13,6 @@ import sh.recompile.spuro.api.v1.ApiResponse
 import sh.recompile.spuro.api.v1.ApiV1
 import sh.recompile.spuro.api.v1.ResourcePermission
 import sh.recompile.spuro.api.v1.resource.points.dto.LivePointsResponse
-import sh.recompile.spuro.api.v1.resource.points.model.EmptyPointsPageModel
 import sh.recompile.spuro.api.v1.resource.points.model.PointsPageModel
 import sh.recompile.spuro.api.v1.respond
 import sh.recompile.spuro.authenticator.SpuroAuthenticator
@@ -61,8 +60,7 @@ class PointsResource : ApiV1(), KoinComponent {
                     pageSize = pageSize
                 )
 
-                return if (pointsPage == EmptyPointsPageModel) ApiResponse.NoData
-                else ApiResponse.Ok(status = HttpStatusCode.OK, data = pointsPage)
+                return ApiResponse.Ok(status = HttpStatusCode.OK, data = pointsPage)
             } catch (e: Exception) {
                 logger.error(e)
                 return ApiResponse.Error(status = HttpStatusCode.BadRequest, errorMessage = "Unable to process request")
@@ -137,7 +135,7 @@ fun Route.pointsResource() {
                     userPrincipal = userPrincipal,
                     start = request.start,
                     end = request.end,
-                    type = request.type,
+                    type = "json",
 //                    page = request.page,
                     page = 0,
 //                    pageSize = request.pageSize,

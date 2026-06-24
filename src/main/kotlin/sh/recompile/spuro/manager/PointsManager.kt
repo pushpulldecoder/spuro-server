@@ -7,9 +7,9 @@ import sh.recompile.spuro.api.v1.pagination.PageModel
 import sh.recompile.spuro.api.v1.resource.points.model.EmptyPointsPageModel
 import sh.recompile.spuro.api.v1.resource.points.model.PointsPageModel
 import sh.recompile.spuro.extensions.time.TimeRange
-import sh.recompile.spuro.model.extendedPointAdaptable.ExtendedPointData
 import sh.recompile.spuro.model.gpxModel.WayPointType
 import sh.recompile.spuro.model.gpxModel.buildWayPointType
+import sh.recompile.spuro.model.ingestable.IngestablePoint
 import sh.recompile.spuro.repository.pointsRepository.IPointsRepository
 import sh.recompile.spuro.repository.userRepository.IUserRepository
 import java.time.OffsetDateTime
@@ -22,8 +22,8 @@ class PointsManager : KoinComponent {
     val userRepository: IUserRepository by inject()
     val pointsRepository: IPointsRepository by inject()
 
-    fun putPointUnprocessed(extendedPointData: ExtendedPointData) {
-        pointsRepository.putPointStageable(extendedPointData)
+    fun putPointUnprocessed(ingestablePoint: IngestablePoint) {
+        pointsRepository.stagePoint(ingestablePoint)
     }
 
     fun getPointsCountByDate(userId: Uuid, startTimestamp: OffsetDateTime, endTimestamp: OffsetDateTime): Map<LocalDate, Long> {

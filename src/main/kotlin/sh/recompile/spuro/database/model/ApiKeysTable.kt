@@ -1,4 +1,4 @@
-package sh.recompile.spuro.model.dbModel
+package sh.recompile.spuro.database.model
 
 import org.jetbrains.exposed.v1.core.Column
 import org.jetbrains.exposed.v1.core.ReferenceOption

@@ -1,3 +1,5 @@
+import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
+
 application {
     mainClass = "sh.recompile.spuro.ApplicationKt"
 }
@@ -34,7 +36,7 @@ ktor {
 
 //kotlin {
 //    compilerOptions {
-//        freeCompilerArgs.add("-Xcontext-parameters")
+//        freeCompilerArgs.add("-Xexplicit-context-arguments")
 //    }
 //}
 
@@ -166,4 +168,8 @@ tasks.named<com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar>("shadowJ
             duplicatesStrategy = DuplicatesStrategy.INCLUDE
         }
     }
+}
+val compileKotlin: KotlinCompile by tasks
+compileKotlin.compilerOptions {
+    freeCompilerArgs.set(listOf("-XXLanguage:+ContextParameters"))
 }

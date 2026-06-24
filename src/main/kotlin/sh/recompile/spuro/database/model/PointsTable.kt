@@ -1,16 +1,18 @@
-package sh.recompile.spuro.model.dbModel
+package sh.recompile.spuro.database.model
 
 import org.jetbrains.exposed.v1.core.Column
 import org.jetbrains.exposed.v1.core.ReferenceOption
+import org.jetbrains.exposed.v1.core.ResultRow
 import org.jetbrains.exposed.v1.core.dao.id.EntityID
 import org.jetbrains.exposed.v1.core.dao.id.LongIdTable
 import org.jetbrains.exposed.v1.dao.LongEntity
 import org.jetbrains.exposed.v1.dao.LongEntityClass
 import org.jetbrains.exposed.v1.datetime.timestampWithTimeZone
+import org.jetbrains.exposed.v1.jdbc.JdbcTransaction
 import sh.recompile.spuro.extensions.postgis.PointData
 import sh.recompile.spuro.extensions.postgis.pointData
-import sh.recompile.spuro.model.extendedPointAdaptable.ExtendedPointAdaptable
-import sh.recompile.spuro.model.extendedPointAdaptable.ExtendedPointData
+import sh.recompile.spuro.model.coordinate.Coordinate
+import java.time.OffsetDateTime
 import kotlin.time.ExperimentalTime
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
@@ -45,7 +47,7 @@ object PointsTable : LongIdTable(
 }
 
 @OptIn(ExperimentalUuidApi::class)
-class PointEntity(id: EntityID<Long>) : LongEntity(id), ExtendedPointAdaptable {
+class PointEntity(id: EntityID<Long>) : LongEntity(id) {
     companion object : LongEntityClass<PointStagingEntity>(PointsStagingTable)
 
     var user by UserEntity referencedOn PointsStagingTable.userId
@@ -61,20 +63,36 @@ class PointEntity(id: EntityID<Long>) : LongEntity(id), ExtendedPointAdaptable {
     var accuracy by PointsStagingTable.accuracy
 
     var beacon by PointsStagingTable.beacon
+}
 
-    override fun adaptToExtendedPoint(userId: Uuid): Result<ExtendedPointData> {
-        val extendedPointData = ExtendedPointData(
-            userId = userId,
-            timestamp = timestamp,
-            coordinate = coordinate,
-            altitude = altitude,
-            speed = speed,
-            direction = direction,
-            accuracy = accuracy,
-            beacon = beacon,
-            batteryPercent = null,
-            isCharging = null
-        )
-        return Result.success(extendedPointData)
+@OptIn(ExperimentalUuidApi::class)
+data class PointModel(
+    val id: Long,
+    val userId: Uuid,
+    val timestamp: OffsetDateTime,
+    val coordinate: Coordinate,
+    val altitude: Float?,
+    val speed: Float?,
+    val direction: Float?,
+    val accuracy: Float?,
+    val beacon: String?
+) {
+    companion object {
+        context(jdbcTransaction: JdbcTransaction)
+        fun fromResultRow(resultRow: ResultRow, userId: Uuid): PointModel {
+            return with(jdbcTransaction) {
+                PointModel(
+                    id = resultRow[PointsTable.id].value,
+                    userId = userId,
+                    timestamp = resultRow[PointsTable.timestamp],
+                    coordinate = resultRow[PointsTable.coordinate].let { Coordinate(it.x, it.y) },
+                    altitude = resultRow[PointsTable.altitude],
+                    speed = resultRow[PointsTable.speed],
+                    direction = resultRow[PointsTable.direction],
+                    accuracy = resultRow[PointsTable.accuracy],
+                    beacon = resultRow[PointsTable.beacon],
+                )
+            }
+        }
     }
 }

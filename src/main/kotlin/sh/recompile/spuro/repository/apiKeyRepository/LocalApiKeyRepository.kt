@@ -4,13 +4,13 @@ import io.klogging.noCoLogger
 import org.jetbrains.exposed.v1.core.and
 import org.jetbrains.exposed.v1.core.eq
 import org.jetbrains.exposed.v1.exceptions.ExposedSQLException
-import org.jetbrains.exposed.v1.jdbc.*
+import org.jetbrains.exposed.v1.jdbc.Database
 import org.postgresql.util.PSQLException
-import sh.recompile.spuro.extensions.postgis.utils.dbTransactionBlocking
 import sh.recompile.spuro.api.v1.ResourcePermissionIdMap
-import sh.recompile.spuro.model.dbModel.ApiKeyEntity
-import sh.recompile.spuro.model.dbModel.ApiKeysTable
-import sh.recompile.spuro.model.dbModel.UserEntity
+import sh.recompile.spuro.database.model.ApiKeyEntity
+import sh.recompile.spuro.database.model.ApiKeysTable
+import sh.recompile.spuro.database.model.UserEntity
+import sh.recompile.spuro.extensions.postgis.utils.dbTransactionBlocking
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
