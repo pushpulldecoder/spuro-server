@@ -30,7 +30,7 @@ class GpxTrackPoint2IngestablePointAdaptor(
 
         val extendedPointData = IngestablePoint(
             userId = userId,
-            coordinate = Coordinate(lat, lon),
+            coordinate = Coordinate(latitude = lat, longitude = lon),
             timestamp = time,
             altitude = altitude,
             speed = speed,

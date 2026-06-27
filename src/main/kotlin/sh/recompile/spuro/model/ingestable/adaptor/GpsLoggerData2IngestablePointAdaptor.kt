@@ -19,7 +19,7 @@ class GpsLoggerData2IngestablePointAdaptor(
             return Result.failure(e)
         }
 
-        val coordinate = Coordinate(gpsLoggerData.latitude, gpsLoggerData.longitude)
+        val coordinate = Coordinate(latitude = gpsLoggerData.latitude, longitude = gpsLoggerData.longitude)
 
         val ingestablePoint = IngestablePoint(
             userId = userId,

@@ -96,7 +96,7 @@ data class PointStagingModel(
                     id = resultRow[PointsStagingTable.id].value,
                     userId = userId,
                     timestamp = resultRow[PointsStagingTable.timestamp],
-                    coordinate = resultRow[PointsStagingTable.coordinate].let { Coordinate(it.x, it.y) },
+                    coordinate = resultRow[PointsStagingTable.coordinate].let { Coordinate(it.y, it.x) },
                     altitude = resultRow[PointsStagingTable.altitude],
                     speed = resultRow[PointsStagingTable.speed],
                     direction = resultRow[PointsStagingTable.direction],

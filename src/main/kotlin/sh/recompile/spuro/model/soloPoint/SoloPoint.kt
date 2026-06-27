@@ -13,7 +13,7 @@ import kotlin.uuid.Uuid
 @Serializable
 data class SoloPoint(
     @SerialName(value = "id") val id: Long,
-    @SerialName(value = "user_id") val userId: Uuid,
+    @SerialName(value = "userId") val userId: Uuid,
     @SerialName(value = "coor") val coordinate: Coordinate,
     @Serializable(with = OffsetDateTimeSerializer::class) @SerialName(value = "time") val timestamp: OffsetDateTime,
     @SerialName(value = "alt") val altitude: Float?,

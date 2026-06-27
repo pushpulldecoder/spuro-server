@@ -85,7 +85,7 @@ data class PointModel(
                     id = resultRow[PointsTable.id].value,
                     userId = userId,
                     timestamp = resultRow[PointsTable.timestamp],
-                    coordinate = resultRow[PointsTable.coordinate].let { Coordinate(it.x, it.y) },
+                    coordinate = resultRow[PointsTable.coordinate].let { Coordinate(it.y, it.x) },
                     altitude = resultRow[PointsTable.altitude],
                     speed = resultRow[PointsTable.speed],
                     direction = resultRow[PointsTable.direction],
