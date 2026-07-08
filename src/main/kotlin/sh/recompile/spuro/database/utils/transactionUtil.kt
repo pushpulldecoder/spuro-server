@@ -1,4 +1,4 @@
-package sh.recompile.spuro.extensions.postgis.utils
+package sh.recompile.spuro.database.utils
 
 import org.jetbrains.exposed.v1.jdbc.Database
 import org.jetbrains.exposed.v1.jdbc.JdbcTransaction

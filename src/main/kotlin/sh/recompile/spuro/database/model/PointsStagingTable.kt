@@ -1,5 +1,6 @@
 package sh.recompile.spuro.database.model
 
+import net.postgis.jdbc.geometry.Point
 import org.jetbrains.exposed.v1.core.Column
 import org.jetbrains.exposed.v1.core.ReferenceOption
 import org.jetbrains.exposed.v1.core.ResultRow
@@ -9,8 +10,7 @@ import org.jetbrains.exposed.v1.dao.LongEntity
 import org.jetbrains.exposed.v1.dao.LongEntityClass
 import org.jetbrains.exposed.v1.datetime.timestampWithTimeZone
 import org.jetbrains.exposed.v1.jdbc.JdbcTransaction
-import sh.recompile.spuro.extensions.postgis.PointData
-import sh.recompile.spuro.extensions.postgis.pointData
+import sh.recompile.spuro.database.postgis.stPoint.stPoint
 import sh.recompile.spuro.model.coordinate.Coordinate
 import java.time.OffsetDateTime
 import kotlin.time.ExperimentalTime
@@ -33,7 +33,7 @@ object PointsStagingTable : LongIdTable(
     @OptIn(ExperimentalTime::class)
     val timestamp = timestampWithTimeZone(name = "timestamp")
 
-    val coordinate: Column<PointData> = pointData(name = "coordinate", srid = 4326)
+    val coordinate: Column<Point> = stPoint(name = "coordinate", srid = 4326)
 
     val altitude: Column<Float?> = float(name = "altitude").nullable()
 

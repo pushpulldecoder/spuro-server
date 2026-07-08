@@ -4,7 +4,7 @@ create table if not exists "public".spuro_points_staging
         constraint "spuro_points_staging__not_null__id" not null,
     "user_id"     uuid
         constraint "spuro_points_staging__not_null__user_id" not null,
-    "coordinate"  geometry(Point, 4326)
+    "coordinate" geometry(point, 4326)
         constraint "spuro_points_staging__not_null__coordinate" not null,
     "altitude"    real,
     "accuracy"    real,

@@ -34,6 +34,8 @@ import sh.recompile.spuro.api.v1.resource.importer.ImporterResource
 import sh.recompile.spuro.api.v1.resource.importer.importerResource
 import sh.recompile.spuro.api.v1.resource.points.PointsResource
 import sh.recompile.spuro.api.v1.resource.points.pointsResource
+import sh.recompile.spuro.api.v1.resource.pois.PoiResource
+import sh.recompile.spuro.api.v1.resource.pois.poiResource
 import sh.recompile.spuro.api.v1.resource.setup.SetupResource
 import sh.recompile.spuro.api.v1.resource.setup.setupResource
 import sh.recompile.spuro.api.v1.resource.user.UserResource
@@ -43,16 +45,15 @@ import sh.recompile.spuro.database.factory.DatabaseFactory
 import sh.recompile.spuro.database.factory.DbConfig
 import sh.recompile.spuro.database.factory.PostGisDatabaseFactory
 import sh.recompile.spuro.extensions.plugins.RequestLoggingPlugin
-import sh.recompile.spuro.manager.ApiKeyManager
-import sh.recompile.spuro.manager.ImportManager
-import sh.recompile.spuro.manager.PointsManager
-import sh.recompile.spuro.manager.UserManager
+import sh.recompile.spuro.manager.*
 import sh.recompile.spuro.module.notinatim.NominatimApi
 import sh.recompile.spuro.module.serverMonitor.ServerMonitor
 import sh.recompile.spuro.repository.apiKeyRepository.IApiKeyRepository
 import sh.recompile.spuro.repository.apiKeyRepository.LocalApiKeyRepository
 import sh.recompile.spuro.repository.fileRepository.IFileRepository
 import sh.recompile.spuro.repository.fileRepository.LocalFileRepository
+import sh.recompile.spuro.repository.poiRepository.IPoiRepository
+import sh.recompile.spuro.repository.poiRepository.LocalPoiRepository
 import sh.recompile.spuro.repository.pointsRepository.IPointsRepository
 import sh.recompile.spuro.repository.pointsRepository.LocalPointsRepository
 import sh.recompile.spuro.repository.userRepository.IUserRepository
@@ -126,17 +127,20 @@ class Spuro : CliktCommand() {
         val userRepository: IUserRepository = LocalUserRepository(database)
         val apiKeyRepository: IApiKeyRepository = LocalApiKeyRepository(database)
         val pointsRepository: IPointsRepository = LocalPointsRepository(database)
+        val poiRepository: IPoiRepository = LocalPoiRepository(database)
         val fileRepository: IFileRepository = LocalFileRepository(appConfig)
 
         val setupResource = SetupResource()
         val userResource = UserResource()
         val beaconResource = BeaconResource()
         val pointsResource = PointsResource()
+        val poiResource = PoiResource()
         val importerResource = ImporterResource()
 
         val userManager = UserManager()
         val apiKeyManager = ApiKeyManager()
         val pointsManager = PointsManager()
+        val poiManager = PoiManager()
         val importManager = ImportManager()
 
         val nominatimApi = NominatimApi()
@@ -152,16 +156,19 @@ class Spuro : CliktCommand() {
             single<IApiKeyRepository> { apiKeyRepository }
             single<IFileRepository> { fileRepository }
             single<IPointsRepository> { pointsRepository }
+            single<IPoiRepository> { poiRepository }
 
             single { setupResource }
             single { userResource }
             single { beaconResource }
             single { pointsResource }
+            single { poiResource }
             single { importerResource }
 
             single<UserManager> { userManager }
             single<ApiKeyManager> { apiKeyManager }
             single<PointsManager> { pointsManager }
+            single<PoiManager> { poiManager }
             single<ImportManager> { importManager }
         }
 
@@ -215,6 +222,21 @@ class Spuro : CliktCommand() {
             }
         }
 
+//        install(Compression) {
+//            gzip {
+//                priority = 0.9
+//                matchContentType(
+//                    ContentType.Application.JavaScript
+//                )
+//            }
+//            deflate {
+//                priority = 1.0
+//                matchContentType(
+//                    ContentType.Text.Any
+//                )
+//            }
+//        }
+
 //        install(StatusPages) {
 //            exception<ContentTransformationException> { call, _ ->
 //                call.respond(HttpStatusCode.BadRequest, "Invalid request format")
@@ -244,6 +266,7 @@ class Spuro : CliktCommand() {
             userResource()
             beaconResource()
             pointsResource()
+            poiResource()
             importerResource()
         }
     }

@@ -10,8 +10,8 @@ import org.jetbrains.exposed.v1.jdbc.select
 import org.jetbrains.exposed.v1.jdbc.selectAll
 import org.postgresql.util.PSQLException
 import sh.recompile.spuro.database.model.*
+import sh.recompile.spuro.database.utils.dbTransactionBlocking
 import sh.recompile.spuro.extensions.postgis.dateTimeToDateChar2
-import sh.recompile.spuro.extensions.postgis.utils.dbTransactionBlocking
 import sh.recompile.spuro.extensions.time.TimeRange
 import sh.recompile.spuro.extensions.time.toPrettyString
 import sh.recompile.spuro.model.ingestable.IngestablePoint

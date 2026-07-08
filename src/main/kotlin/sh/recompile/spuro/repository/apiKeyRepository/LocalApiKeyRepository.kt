@@ -10,7 +10,7 @@ import sh.recompile.spuro.api.v1.ResourcePermissionIdMap
 import sh.recompile.spuro.database.model.ApiKeyEntity
 import sh.recompile.spuro.database.model.ApiKeysTable
 import sh.recompile.spuro.database.model.UserEntity
-import sh.recompile.spuro.extensions.postgis.utils.dbTransactionBlocking
+import sh.recompile.spuro.database.utils.dbTransactionBlocking
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
