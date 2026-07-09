@@ -8,7 +8,8 @@ import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
 
-data class IngestablePoint @OptIn(ExperimentalUuidApi::class) constructor(
+@OptIn(ExperimentalUuidApi::class)
+data class IngestablePoint(
     val userId: Uuid,
     val coordinate: Coordinate,
     @Serializable(with = OffsetDateTimeSerializer::class) val timestamp: OffsetDateTime,

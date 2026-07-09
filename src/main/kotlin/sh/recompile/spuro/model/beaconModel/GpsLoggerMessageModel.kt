@@ -7,7 +7,7 @@ import kotlin.uuid.ExperimentalUuidApi
 
 @OptIn(ExperimentalUuidApi::class)
 @Serializable
-data class GpsLoggerData(
+data class GpsLoggerMessageModel(
     @SerialName(value = "beacon") val beacon: String? = null,
     @SerialName(value = "lat") val latitude: Double,
     @SerialName(value = "lon") val longitude: Double,
