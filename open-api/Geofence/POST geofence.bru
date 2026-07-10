@@ -1,0 +1,45 @@
+meta {
+  name: POST geofence
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrlV1}}/geofences
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "name": "poi-1",
+    "center": {
+      "lat": 0.5,
+      "lon": 0.5
+    },
+    "geofence": [
+      {
+        "lat": 0.0,
+        "lon": 0.0
+      },
+      {
+        "lat": 1.0,
+        "lon": 0.0
+      },
+      {
+        "lat": 0.0,
+        "lon": 1.0
+      },
+      {
+        "lat": 0.0,
+        "lon": 0.0
+      }
+    ],
+    "magnetize": true
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

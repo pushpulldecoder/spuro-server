@@ -1,0 +1,686 @@
+<mxfile host="draw.birdnet.absurd.cafe">
+  <diagram name="Page-1" id="BhxXTDKJ6vCPENWSGVU8">
+    <mxGraphModel dx="2393" dy="1344" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="4320" pageHeight="4320" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="FeJkw880vfO0jsC9yvTI-155" parent="1" style="rounded=0;whiteSpace=wrap;html=1;sketch=1;hachureGap=4;jiggle=2;curveFitting=1;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;strokeColor=#B8B8B8;" value="" vertex="1">
+          <mxGeometry height="400" width="600" x="3480" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;strokeColor=light-dark(#000000,#434343);sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="" vertex="1">
+          <mxGeometry height="480" width="1120" x="280" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-51" parent="1" style="rounded=0;whiteSpace=wrap;html=1;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="" vertex="1">
+          <mxGeometry height="480" width="660" x="400" y="3320" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-31" parent="1" style="rounded=0;whiteSpace=wrap;html=1;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;strokeColor=light-dark(#000000,#434343);sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="" vertex="1">
+          <mxGeometry height="480" width="1120" x="280" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-41" edge="1" parent="1" source="diXvsaspQV7QTc1G8bu0-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" target="FeJkw880vfO0jsC9yvTI-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="diXvsaspQV7QTc1G8bu0-2" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#bac8d3;strokeColor=#23445d;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="Users&amp;nbsp;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;Entity&lt;/span&gt;" vertex="1">
+          <mxGeometry height="180" width="200" x="320" y="880" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-1" parent="diXvsaspQV7QTc1G8bu0-2" style="text;strokeColor=#0e8088;fillColor=#b0e3e6;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ id : Uuid" vertex="1">
+          <mxGeometry height="30" width="200" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="diXvsaspQV7QTc1G8bu0-3" parent="diXvsaspQV7QTc1G8bu0-2" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ username : String" vertex="1">
+          <mxGeometry height="30" width="200" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="diXvsaspQV7QTc1G8bu0-4" parent="diXvsaspQV7QTc1G8bu0-2" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ email : String" vertex="1">
+          <mxGeometry height="30" width="200" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="diXvsaspQV7QTc1G8bu0-5" parent="diXvsaspQV7QTc1G8bu0-2" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ passwordHash : String" vertex="1">
+          <mxGeometry height="30" width="200" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="SwxsN8ThQHGwNSEdlMst-15" parent="diXvsaspQV7QTc1G8bu0-2" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ avatarId : Uuid?" vertex="1">
+          <mxGeometry height="30" width="200" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-43" edge="1" parent="1" source="SwxsN8ThQHGwNSEdlMst-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" target="FeJkw880vfO0jsC9yvTI-8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="SwxsN8ThQHGwNSEdlMst-5" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#bac8d3;strokeColor=#23445d;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="PointsStaging Entity" vertex="1">
+          <mxGeometry height="360" width="200" x="880" y="880" as="geometry" />
+        </mxCell>
+        <mxCell id="SwxsN8ThQHGwNSEdlMst-6" parent="SwxsN8ThQHGwNSEdlMst-5" style="text;strokeColor=#0e8088;fillColor=#b0e3e6;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ id : Long" vertex="1">
+          <mxGeometry height="30" width="200" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-25" parent="SwxsN8ThQHGwNSEdlMst-5" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ userId : Uuid" vertex="1">
+          <mxGeometry height="30" width="200" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="SwxsN8ThQHGwNSEdlMst-7" parent="SwxsN8ThQHGwNSEdlMst-5" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ timestamp : OffsetDateTime" vertex="1">
+          <mxGeometry height="30" width="200" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="SwxsN8ThQHGwNSEdlMst-8" parent="SwxsN8ThQHGwNSEdlMst-5" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ coordinate : PointData" vertex="1">
+          <mxGeometry height="30" width="200" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-7" parent="SwxsN8ThQHGwNSEdlMst-5" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ altitude&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;: Float?" vertex="1">
+          <mxGeometry height="30" width="200" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-8" parent="SwxsN8ThQHGwNSEdlMst-5" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ speed : Float?" vertex="1">
+          <mxGeometry height="30" width="200" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-9" parent="SwxsN8ThQHGwNSEdlMst-5" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ direction : Float?" vertex="1">
+          <mxGeometry height="30" width="200" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-10" parent="SwxsN8ThQHGwNSEdlMst-5" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ accuracy : Float?" vertex="1">
+          <mxGeometry height="30" width="200" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-12" parent="SwxsN8ThQHGwNSEdlMst-5" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="&amp;nbsp;+ beacon : String?" vertex="1">
+          <mxGeometry height="30" width="200" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-11" parent="SwxsN8ThQHGwNSEdlMst-5" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ batteryPercent : Float?" vertex="1">
+          <mxGeometry height="30" width="200" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-13" parent="SwxsN8ThQHGwNSEdlMst-5" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ isCharging : Boolean?" vertex="1">
+          <mxGeometry height="30" width="200" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-42" edge="1" parent="1" source="SwxsN8ThQHGwNSEdlMst-9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" target="FeJkw880vfO0jsC9yvTI-20">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="SwxsN8ThQHGwNSEdlMst-9" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#bac8d3;strokeColor=#23445d;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="ApiKeys Entity" vertex="1">
+          <mxGeometry height="180" width="200" x="600" y="880" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-2" parent="SwxsN8ThQHGwNSEdlMst-9" style="text;strokeColor=#0e8088;fillColor=#b0e3e6;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ id : Long" vertex="1">
+          <mxGeometry height="30" width="200" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="SwxsN8ThQHGwNSEdlMst-10" parent="SwxsN8ThQHGwNSEdlMst-9" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ userId : Uuid" vertex="1">
+          <mxGeometry height="30" width="200" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="SwxsN8ThQHGwNSEdlMst-11" parent="SwxsN8ThQHGwNSEdlMst-9" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ keyName : String" vertex="1">
+          <mxGeometry height="30" width="200" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="SwxsN8ThQHGwNSEdlMst-16" parent="SwxsN8ThQHGwNSEdlMst-9" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ keyValue : String" vertex="1">
+          <mxGeometry height="30" width="200" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="SwxsN8ThQHGwNSEdlMst-12" parent="SwxsN8ThQHGwNSEdlMst-9" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ permissions : List&amp;lt;Int&amp;gt;" vertex="1">
+          <mxGeometry height="30" width="200" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-44" edge="1" parent="1" source="GhboDDsGc2rVl2ez1c_S-14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" target="FeJkw880vfO0jsC9yvTI-27">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-14" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#bac8d3;strokeColor=#23445d;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="Points Entity" vertex="1">
+          <mxGeometry height="300" width="200" x="1160" y="880" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-15" parent="GhboDDsGc2rVl2ez1c_S-14" style="text;strokeColor=#0e8088;fillColor=#b0e3e6;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ id : Long" vertex="1">
+          <mxGeometry height="30" width="200" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-26" parent="GhboDDsGc2rVl2ez1c_S-14" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ userId : Uuid" vertex="1">
+          <mxGeometry height="30" width="200" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-16" parent="GhboDDsGc2rVl2ez1c_S-14" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ timestamp : OffsetDateTime" vertex="1">
+          <mxGeometry height="30" width="200" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-17" parent="GhboDDsGc2rVl2ez1c_S-14" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ coordinate : PointData" vertex="1">
+          <mxGeometry height="30" width="200" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-18" parent="GhboDDsGc2rVl2ez1c_S-14" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ altitude&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;: Float?" vertex="1">
+          <mxGeometry height="30" width="200" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-19" parent="GhboDDsGc2rVl2ez1c_S-14" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ speed : Float?" vertex="1">
+          <mxGeometry height="30" width="200" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-20" parent="GhboDDsGc2rVl2ez1c_S-14" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ direction : Float?" vertex="1">
+          <mxGeometry height="30" width="200" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-21" parent="GhboDDsGc2rVl2ez1c_S-14" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ accuracy : Float?" vertex="1">
+          <mxGeometry height="30" width="200" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-22" parent="GhboDDsGc2rVl2ez1c_S-14" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ beacon : String?" vertex="1">
+          <mxGeometry height="30" width="200" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-33" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="GpsLogger Data" vertex="1">
+          <mxGeometry height="360" width="140" x="440" y="3390" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-34" parent="GhboDDsGc2rVl2ez1c_S-33" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="beacon" vertex="1">
+          <mxGeometry height="30" width="140" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-35" parent="GhboDDsGc2rVl2ez1c_S-33" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="latitude" vertex="1">
+          <mxGeometry height="30" width="140" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-36" parent="GhboDDsGc2rVl2ez1c_S-33" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="longitude" vertex="1">
+          <mxGeometry height="30" width="140" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-43" parent="GhboDDsGc2rVl2ez1c_S-33" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="altitude" vertex="1">
+          <mxGeometry height="30" width="140" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-42" parent="GhboDDsGc2rVl2ez1c_S-33" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="accuracy" vertex="1">
+          <mxGeometry height="30" width="140" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-44" parent="GhboDDsGc2rVl2ez1c_S-33" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="speed" vertex="1">
+          <mxGeometry height="30" width="140" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-45" parent="GhboDDsGc2rVl2ez1c_S-33" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="direction" vertex="1">
+          <mxGeometry height="30" width="140" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-47" parent="GhboDDsGc2rVl2ez1c_S-33" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="epoch" vertex="1">
+          <mxGeometry height="30" width="140" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-48" parent="GhboDDsGc2rVl2ez1c_S-33" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="localtime" vertex="1">
+          <mxGeometry height="30" width="140" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-49" parent="GhboDDsGc2rVl2ez1c_S-33" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="batteryPercent" vertex="1">
+          <mxGeometry height="30" width="140" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-46" parent="GhboDDsGc2rVl2ez1c_S-33" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="isCharging" vertex="1">
+          <mxGeometry height="30" width="140" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-37" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="Colota Data" vertex="1">
+          <mxGeometry height="120" width="140" x="640" y="3390" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-38" parent="GhboDDsGc2rVl2ez1c_S-37" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="Item 1" vertex="1">
+          <mxGeometry height="30" width="140" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-39" parent="GhboDDsGc2rVl2ez1c_S-37" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="Item 2" vertex="1">
+          <mxGeometry height="30" width="140" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-40" parent="GhboDDsGc2rVl2ez1c_S-37" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="Item 3" vertex="1">
+          <mxGeometry height="30" width="140" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-50" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="&lt;b&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;Database Entity&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="150" x="130" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-52" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="&lt;b&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;Ingestable&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="100" x="440" y="3342" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-54" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="Gpx Data" vertex="1">
+          <mxGeometry height="270" width="140" x="850" y="3390" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-55" parent="GhboDDsGc2rVl2ez1c_S-54" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="beacon" vertex="1">
+          <mxGeometry height="30" width="140" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-56" parent="GhboDDsGc2rVl2ez1c_S-54" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="latitude" vertex="1">
+          <mxGeometry height="30" width="140" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-57" parent="GhboDDsGc2rVl2ez1c_S-54" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="longitude" vertex="1">
+          <mxGeometry height="30" width="140" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-63" parent="GhboDDsGc2rVl2ez1c_S-54" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="timestamp" vertex="1">
+          <mxGeometry height="30" width="140" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-58" parent="GhboDDsGc2rVl2ez1c_S-54" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="altitude" vertex="1">
+          <mxGeometry height="30" width="140" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-59" parent="GhboDDsGc2rVl2ez1c_S-54" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="accuracy" vertex="1">
+          <mxGeometry height="30" width="140" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-60" parent="GhboDDsGc2rVl2ez1c_S-54" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="speed" vertex="1">
+          <mxGeometry height="30" width="140" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-61" parent="GhboDDsGc2rVl2ez1c_S-54" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="direction" vertex="1">
+          <mxGeometry height="30" width="140" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-75" edge="1" parent="1" source="GhboDDsGc2rVl2ez1c_S-73" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" target="GhboDDsGc2rVl2ez1c_S-51">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-73" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="&lt;b&gt;&lt;font style=&quot;font-size: 32px;&quot;&gt;Ingester&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="120" width="240" x="610" y="2960" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-80" parent="1" style="rounded=0;whiteSpace=wrap;html=1;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="" vertex="1">
+          <mxGeometry height="480" width="440" x="1710" y="3320" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-81" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="Point" vertex="1">
+          <mxGeometry height="330" width="140" x="1760" y="3390" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-82" parent="GhboDDsGc2rVl2ez1c_S-81" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="id" vertex="1">
+          <mxGeometry height="30" width="140" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-100" parent="GhboDDsGc2rVl2ez1c_S-81" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="beacon" vertex="1">
+          <mxGeometry height="30" width="140" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-83" parent="GhboDDsGc2rVl2ez1c_S-81" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="coordinate" vertex="1">
+          <mxGeometry height="30" width="140" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-90" parent="GhboDDsGc2rVl2ez1c_S-81" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="timestamp" vertex="1">
+          <mxGeometry height="30" width="140" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-85" parent="GhboDDsGc2rVl2ez1c_S-81" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="altitude" vertex="1">
+          <mxGeometry height="30" width="140" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-86" parent="GhboDDsGc2rVl2ez1c_S-81" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="accuracy" vertex="1">
+          <mxGeometry height="30" width="140" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-87" parent="GhboDDsGc2rVl2ez1c_S-81" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="speed" vertex="1">
+          <mxGeometry height="30" width="140" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-88" parent="GhboDDsGc2rVl2ez1c_S-81" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="direction" vertex="1">
+          <mxGeometry height="30" width="140" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-91" parent="GhboDDsGc2rVl2ez1c_S-81" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="batteryPercent" vertex="1">
+          <mxGeometry height="30" width="140" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-92" parent="GhboDDsGc2rVl2ez1c_S-81" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="isCharging" vertex="1">
+          <mxGeometry height="30" width="140" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-93" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="Colota Data" vertex="1">
+          <mxGeometry height="120" width="140" x="1960" y="3390" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-94" parent="GhboDDsGc2rVl2ez1c_S-93" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="Item 1" vertex="1">
+          <mxGeometry height="30" width="140" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-95" parent="GhboDDsGc2rVl2ez1c_S-93" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="Item 2" vertex="1">
+          <mxGeometry height="30" width="140" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-96" parent="GhboDDsGc2rVl2ez1c_S-93" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="Item 3" vertex="1">
+          <mxGeometry height="30" width="140" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-97" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="&lt;b&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;Retrievable&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="100" x="1760" y="3345" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-98" edge="1" parent="1" source="GhboDDsGc2rVl2ez1c_S-99" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" target="GhboDDsGc2rVl2ez1c_S-80">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="GhboDDsGc2rVl2ez1c_S-99" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="&lt;b&gt;&lt;font style=&quot;font-size: 32px;&quot;&gt;Retriver&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="120" width="240" x="1810" y="2980" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-2" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#bac8d3;strokeColor=#23445d;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="Users&amp;nbsp;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;Table&lt;/span&gt;" vertex="1">
+          <mxGeometry height="180" width="200" x="320" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-3" parent="FeJkw880vfO0jsC9yvTI-2" style="text;strokeColor=#0e8088;fillColor=#b0e3e6;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ id : Uuid" vertex="1">
+          <mxGeometry height="30" width="200" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-4" parent="FeJkw880vfO0jsC9yvTI-2" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ username : String" vertex="1">
+          <mxGeometry height="30" width="200" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-5" parent="FeJkw880vfO0jsC9yvTI-2" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ email : String" vertex="1">
+          <mxGeometry height="30" width="200" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-6" parent="FeJkw880vfO0jsC9yvTI-2" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ passwordHash : String" vertex="1">
+          <mxGeometry height="30" width="200" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-7" parent="FeJkw880vfO0jsC9yvTI-2" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ avatarId : Uuid?" vertex="1">
+          <mxGeometry height="30" width="200" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-8" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#bac8d3;strokeColor=#23445d;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="PointsStaging Table" vertex="1">
+          <mxGeometry height="360" width="200" x="880" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-9" parent="FeJkw880vfO0jsC9yvTI-8" style="text;strokeColor=#0e8088;fillColor=#b0e3e6;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ id : Long" vertex="1">
+          <mxGeometry height="30" width="200" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-10" parent="FeJkw880vfO0jsC9yvTI-8" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ userId : Uuid" vertex="1">
+          <mxGeometry height="30" width="200" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-11" parent="FeJkw880vfO0jsC9yvTI-8" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ timestamp : OffsetDateTime" vertex="1">
+          <mxGeometry height="30" width="200" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-12" parent="FeJkw880vfO0jsC9yvTI-8" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ coordinate : PointData" vertex="1">
+          <mxGeometry height="30" width="200" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-13" parent="FeJkw880vfO0jsC9yvTI-8" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ altitude&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;: Float?" vertex="1">
+          <mxGeometry height="30" width="200" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-14" parent="FeJkw880vfO0jsC9yvTI-8" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ speed : Float?" vertex="1">
+          <mxGeometry height="30" width="200" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-15" parent="FeJkw880vfO0jsC9yvTI-8" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ direction : Float?" vertex="1">
+          <mxGeometry height="30" width="200" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-16" parent="FeJkw880vfO0jsC9yvTI-8" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ accuracy : Float?" vertex="1">
+          <mxGeometry height="30" width="200" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-17" parent="FeJkw880vfO0jsC9yvTI-8" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="&amp;nbsp;+ beacon : String?" vertex="1">
+          <mxGeometry height="30" width="200" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-18" parent="FeJkw880vfO0jsC9yvTI-8" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ batteryPercent : Float?" vertex="1">
+          <mxGeometry height="30" width="200" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-19" parent="FeJkw880vfO0jsC9yvTI-8" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ isCharging : Boolean?" vertex="1">
+          <mxGeometry height="30" width="200" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-20" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#bac8d3;strokeColor=#23445d;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="ApiKeys Table" vertex="1">
+          <mxGeometry height="180" width="200" x="600" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-21" parent="FeJkw880vfO0jsC9yvTI-20" style="text;strokeColor=#0e8088;fillColor=#b0e3e6;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ id : Long" vertex="1">
+          <mxGeometry height="30" width="200" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-22" parent="FeJkw880vfO0jsC9yvTI-20" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ userId : Uuid" vertex="1">
+          <mxGeometry height="30" width="200" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-23" parent="FeJkw880vfO0jsC9yvTI-20" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ keyName : String" vertex="1">
+          <mxGeometry height="30" width="200" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-24" parent="FeJkw880vfO0jsC9yvTI-20" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ keyValue : String" vertex="1">
+          <mxGeometry height="30" width="200" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-25" parent="FeJkw880vfO0jsC9yvTI-20" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ permissions : List&amp;lt;Int&amp;gt;" vertex="1">
+          <mxGeometry height="30" width="200" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-26" edge="1" parent="1" source="FeJkw880vfO0jsC9yvTI-22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" target="FeJkw880vfO0jsC9yvTI-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-27" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#bac8d3;strokeColor=#23445d;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="Points Table" vertex="1">
+          <mxGeometry height="300" width="200" x="1160" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-28" parent="FeJkw880vfO0jsC9yvTI-27" style="text;strokeColor=#0e8088;fillColor=#b0e3e6;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ id : Long" vertex="1">
+          <mxGeometry height="30" width="200" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-29" parent="FeJkw880vfO0jsC9yvTI-27" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ userId : Uuid" vertex="1">
+          <mxGeometry height="30" width="200" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-30" parent="FeJkw880vfO0jsC9yvTI-27" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ timestamp : OffsetDateTime" vertex="1">
+          <mxGeometry height="30" width="200" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-31" parent="FeJkw880vfO0jsC9yvTI-27" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ coordinate : PointData" vertex="1">
+          <mxGeometry height="30" width="200" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-32" parent="FeJkw880vfO0jsC9yvTI-27" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ altitude&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;: Float?" vertex="1">
+          <mxGeometry height="30" width="200" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-33" parent="FeJkw880vfO0jsC9yvTI-27" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ speed : Float?" vertex="1">
+          <mxGeometry height="30" width="200" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-34" parent="FeJkw880vfO0jsC9yvTI-27" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ direction : Float?" vertex="1">
+          <mxGeometry height="30" width="200" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-35" parent="FeJkw880vfO0jsC9yvTI-27" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ accuracy : Float?" vertex="1">
+          <mxGeometry height="30" width="200" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-36" parent="FeJkw880vfO0jsC9yvTI-27" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ beacon : String?" vertex="1">
+          <mxGeometry height="30" width="200" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-37" edge="1" parent="1" source="FeJkw880vfO0jsC9yvTI-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" target="FeJkw880vfO0jsC9yvTI-3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="840" y="435" />
+              <mxPoint x="840" y="320" />
+              <mxPoint x="560" y="320" />
+              <mxPoint x="560" y="405" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-38" edge="1" parent="1" source="FeJkw880vfO0jsC9yvTI-29" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" target="FeJkw880vfO0jsC9yvTI-3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1120" y="435" />
+              <mxPoint x="1120" y="320" />
+              <mxPoint x="560" y="320" />
+              <mxPoint x="560" y="405" />
+            </Array>
+            <mxPoint x="1120" y="280" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-39" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="&lt;b&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;Database Table&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="150" x="130" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-45" parent="1" style="rounded=0;whiteSpace=wrap;html=1;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;strokeColor=light-dark(#000000,#434343);sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="" vertex="1">
+          <mxGeometry height="480" width="1120" x="280" y="1320" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-81" edge="1" parent="1" source="FeJkw880vfO0jsC9yvTI-46" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" target="diXvsaspQV7QTc1G8bu0-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-46" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#bac8d3;strokeColor=#23445d;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="Users Model" vertex="1">
+          <mxGeometry height="180" width="200" x="320" y="1400" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-47" parent="FeJkw880vfO0jsC9yvTI-46" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ id : Uuid" vertex="1">
+          <mxGeometry height="30" width="200" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-48" parent="FeJkw880vfO0jsC9yvTI-46" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ username : String" vertex="1">
+          <mxGeometry height="30" width="200" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-49" parent="FeJkw880vfO0jsC9yvTI-46" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ email : String" vertex="1">
+          <mxGeometry height="30" width="200" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-50" parent="FeJkw880vfO0jsC9yvTI-46" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ passwordHash : String" vertex="1">
+          <mxGeometry height="30" width="200" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-51" parent="FeJkw880vfO0jsC9yvTI-46" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ avatarId : Uuid?" vertex="1">
+          <mxGeometry height="30" width="200" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-83" edge="1" parent="1" source="FeJkw880vfO0jsC9yvTI-52" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" target="SwxsN8ThQHGwNSEdlMst-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-121" edge="1" parent="1" source="FeJkw880vfO0jsC9yvTI-52" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;sketch=1;curveFitting=1;jiggle=2;fillColor=#a0522d;strokeColor=#6D1F00;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" target="FeJkw880vfO0jsC9yvTI-107">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="980" y="1300" />
+              <mxPoint x="1520" y="1300" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-52" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#bac8d3;strokeColor=#23445d;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="PointsStaging Model" vertex="1">
+          <mxGeometry height="360" width="200" x="880" y="1400" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-53" parent="FeJkw880vfO0jsC9yvTI-52" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ id : Long" vertex="1">
+          <mxGeometry height="30" width="200" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-54" parent="FeJkw880vfO0jsC9yvTI-52" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ userId : Uuid" vertex="1">
+          <mxGeometry height="30" width="200" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-55" parent="FeJkw880vfO0jsC9yvTI-52" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ timestamp : OffsetDateTime" vertex="1">
+          <mxGeometry height="30" width="200" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-56" parent="FeJkw880vfO0jsC9yvTI-52" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ coordinate : Coordinate" vertex="1">
+          <mxGeometry height="30" width="200" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-57" parent="FeJkw880vfO0jsC9yvTI-52" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ altitude&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;: Float?" vertex="1">
+          <mxGeometry height="30" width="200" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-58" parent="FeJkw880vfO0jsC9yvTI-52" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ speed : Float?" vertex="1">
+          <mxGeometry height="30" width="200" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-59" parent="FeJkw880vfO0jsC9yvTI-52" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ direction : Float?" vertex="1">
+          <mxGeometry height="30" width="200" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-60" parent="FeJkw880vfO0jsC9yvTI-52" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ accuracy : Float?" vertex="1">
+          <mxGeometry height="30" width="200" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-61" parent="FeJkw880vfO0jsC9yvTI-52" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="&amp;nbsp;+ beacon : Boolean?" vertex="1">
+          <mxGeometry height="30" width="200" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-62" parent="FeJkw880vfO0jsC9yvTI-52" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ batteryPercent : Float?" vertex="1">
+          <mxGeometry height="30" width="200" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-63" parent="FeJkw880vfO0jsC9yvTI-52" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ isCharging : Boolean?" vertex="1">
+          <mxGeometry height="30" width="200" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-82" edge="1" parent="1" source="FeJkw880vfO0jsC9yvTI-64" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" target="SwxsN8ThQHGwNSEdlMst-9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-64" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#bac8d3;strokeColor=#23445d;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="ApiKeys Model" vertex="1">
+          <mxGeometry height="180" width="200" x="600" y="1400" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-65" parent="FeJkw880vfO0jsC9yvTI-64" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ id : Long" vertex="1">
+          <mxGeometry height="30" width="200" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-66" parent="FeJkw880vfO0jsC9yvTI-64" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ userId : Uuid" vertex="1">
+          <mxGeometry height="30" width="200" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-67" parent="FeJkw880vfO0jsC9yvTI-64" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ keyName : String" vertex="1">
+          <mxGeometry height="30" width="200" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-68" parent="FeJkw880vfO0jsC9yvTI-64" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ keyValue : String" vertex="1">
+          <mxGeometry height="30" width="200" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-69" parent="FeJkw880vfO0jsC9yvTI-64" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ permissions : List&amp;lt;Int&amp;gt;" vertex="1">
+          <mxGeometry height="30" width="200" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-84" edge="1" parent="1" source="FeJkw880vfO0jsC9yvTI-70" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" target="GhboDDsGc2rVl2ez1c_S-14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-122" edge="1" parent="1" source="FeJkw880vfO0jsC9yvTI-70" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;sketch=1;curveFitting=1;jiggle=2;fillColor=#a0522d;strokeColor=light-dark(#6D1F00,#8C6758);fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" target="FeJkw880vfO0jsC9yvTI-107">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1260" y="1300" />
+              <mxPoint x="1520" y="1300" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-70" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#bac8d3;strokeColor=#23445d;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="Points Model" vertex="1">
+          <mxGeometry height="300" width="200" x="1160" y="1400" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-71" parent="FeJkw880vfO0jsC9yvTI-70" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ id : Long" vertex="1">
+          <mxGeometry height="30" width="200" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-72" parent="FeJkw880vfO0jsC9yvTI-70" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ userId : Uuid" vertex="1">
+          <mxGeometry height="30" width="200" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-73" parent="FeJkw880vfO0jsC9yvTI-70" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ timestamp : OffsetDateTime" vertex="1">
+          <mxGeometry height="30" width="200" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-74" parent="FeJkw880vfO0jsC9yvTI-70" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ coordinate : Coordinate" vertex="1">
+          <mxGeometry height="30" width="200" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-75" parent="FeJkw880vfO0jsC9yvTI-70" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ altitude&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;: Float?" vertex="1">
+          <mxGeometry height="30" width="200" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-76" parent="FeJkw880vfO0jsC9yvTI-70" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ speed : Float?" vertex="1">
+          <mxGeometry height="30" width="200" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-77" parent="FeJkw880vfO0jsC9yvTI-70" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ direction : Float?" vertex="1">
+          <mxGeometry height="30" width="200" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-78" parent="FeJkw880vfO0jsC9yvTI-70" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ accuracy : Float?" vertex="1">
+          <mxGeometry height="30" width="200" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-79" parent="FeJkw880vfO0jsC9yvTI-70" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ beacon : String?" vertex="1">
+          <mxGeometry height="30" width="200" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-80" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="&lt;b&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;Entity Model&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="150" x="130" y="1320" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-95" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#bac8d3;strokeColor=#23445d;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="SoloPoint" vertex="1">
+          <mxGeometry height="360" width="280" x="1640" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-96" parent="FeJkw880vfO0jsC9yvTI-95" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ id : Long" vertex="1">
+          <mxGeometry height="30" width="280" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-97" parent="FeJkw880vfO0jsC9yvTI-95" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ userId : Uuid" vertex="1">
+          <mxGeometry height="30" width="280" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-98" parent="FeJkw880vfO0jsC9yvTI-95" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ timestamp : OffsetDateTime" vertex="1">
+          <mxGeometry height="30" width="280" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-99" parent="FeJkw880vfO0jsC9yvTI-95" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ coordinate : Coordinate" vertex="1">
+          <mxGeometry height="30" width="280" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-100" parent="FeJkw880vfO0jsC9yvTI-95" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ altitude&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;: Float?" vertex="1">
+          <mxGeometry height="30" width="280" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-101" parent="FeJkw880vfO0jsC9yvTI-95" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ speed : Float?" vertex="1">
+          <mxGeometry height="30" width="280" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-102" parent="FeJkw880vfO0jsC9yvTI-95" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ direction : Float?" vertex="1">
+          <mxGeometry height="30" width="280" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-103" parent="FeJkw880vfO0jsC9yvTI-95" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ accuracy : Float?" vertex="1">
+          <mxGeometry height="30" width="280" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-104" parent="FeJkw880vfO0jsC9yvTI-95" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ beacon : String?" vertex="1">
+          <mxGeometry height="30" width="280" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-105" parent="FeJkw880vfO0jsC9yvTI-95" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ batteryPercent : Float?" vertex="1">
+          <mxGeometry height="30" width="280" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-106" parent="FeJkw880vfO0jsC9yvTI-95" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ isCharging : Boolean?" vertex="1">
+          <mxGeometry height="30" width="280" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-107" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=light-dark(#A0522D,#463024);strokeColor=light-dark(#6D1F00,#8C6758);movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;fontColor=#ffffff;rounded=0;sketch=1;curveFitting=1;jiggle=2;swimlaneFillColor=none;gradientColor=none;glass=0;shadow=0;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="&lt;font style=&quot;color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;&lt;b&gt;«interface»&lt;/b&gt;&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;&lt;b&gt;SoloPointCreatinator&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="280" x="1640" y="1160" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-108" parent="FeJkw880vfO0jsC9yvTI-107" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;" value="+ toSoloPoint() : SoloPoint" vertex="1">
+          <mxGeometry height="30" width="280" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-138" parent="1" style="shape=step;perimeter=stepPerimeter;whiteSpace=wrap;html=1;fixedSize=1;sketch=1;hachureGap=4;jiggle=2;curveFitting=1;fontFamily=Syne Mono;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DSyne%2BMono;strokeColor=#6D6D6D;" value="&lt;font style=&quot;font-size: 21px;&quot;&gt;&lt;b&gt;&lt;font style=&quot;color: light-dark(rgb(0, 0, 0), rgb(102, 178, 255));&quot;&gt;POST&lt;/font&gt;&lt;font style=&quot;color: light-dark(rgb(0, 0, 0), rgb(102, 255, 102));&quot;&gt;&amp;nbsp;&lt;/font&gt;&lt;/b&gt;/api/v1/register&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="520" x="3520" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-153" parent="1" style="shape=step;perimeter=stepPerimeter;whiteSpace=wrap;html=1;fixedSize=1;sketch=1;hachureGap=4;jiggle=2;curveFitting=1;fontFamily=Syne Mono;fontSource=https://fonts.googleapis.com/css?family=Syne+Mono;strokeColor=#23445d;fillColor=#bac8d3;" value="&lt;font style=&quot;font-size: 21px;&quot;&gt;&lt;b&gt;&lt;font style=&quot;color: light-dark(rgb(0, 0, 0), rgb(102, 255, 102));&quot;&gt;GET&amp;nbsp;&lt;/font&gt;&lt;/b&gt;/api/v1/login&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="520" x="3520" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-154" parent="1" style="shape=step;perimeter=stepPerimeter;whiteSpace=wrap;html=1;fixedSize=1;sketch=1;hachureGap=4;jiggle=2;curveFitting=1;fontFamily=Syne Mono;fontSource=https://fonts.googleapis.com/css?family=Syne+Mono;strokeColor=light-dark(#6D6D6D,#8F8F8F);" value="&lt;font style=&quot;font-size: 21px;&quot;&gt;&lt;b&gt;&lt;font style=&quot;color: light-dark(rgb(0, 0, 0), rgb(102, 255, 102));&quot;&gt;GET&lt;/font&gt;&lt;/b&gt;/api/v1/ping&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="520" x="3520" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-156" parent="1" style="rounded=0;whiteSpace=wrap;html=1;sketch=1;hachureGap=4;jiggle=2;curveFitting=1;fontFamily=Architects Daughter;fontSource=https://fonts.googleapis.com/css?family=Architects+Daughter;strokeColor=#B8B8B8;" value="" vertex="1">
+          <mxGeometry height="640" width="600" x="3480" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-157" parent="1" style="shape=step;perimeter=stepPerimeter;whiteSpace=wrap;html=1;fixedSize=1;sketch=1;hachureGap=4;jiggle=2;curveFitting=1;fontFamily=Syne Mono;fontSource=https://fonts.googleapis.com/css?family=Syne+Mono;strokeColor=#23445d;fillColor=#bac8d3;" value="&lt;font style=&quot;font-size: 21px;&quot;&gt;&lt;b&gt;&lt;font style=&quot;color: light-dark(rgb(0, 0, 0), rgb(102, 255, 102));&quot;&gt;GET&amp;nbsp;&lt;/font&gt;&lt;/b&gt;/api/v1/user/ping&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="520" x="3520" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-158" parent="1" style="shape=step;perimeter=stepPerimeter;whiteSpace=wrap;html=1;fixedSize=1;sketch=1;hachureGap=4;jiggle=2;curveFitting=1;fontFamily=Syne Mono;fontSource=https://fonts.googleapis.com/css?family=Syne+Mono;strokeColor=#23445d;fillColor=#bac8d3;" value="&lt;b style=&quot;font-size: 21px;&quot;&gt;&lt;font style=&quot;color: light-dark(rgb(0, 0, 0), rgb(102, 255, 102));&quot;&gt;GET&amp;nbsp;&lt;/font&gt;&lt;/b&gt;&lt;span style=&quot;font-size: 21px;&quot;&gt;/api/v1/user/profile&lt;/span&gt;" vertex="1">
+          <mxGeometry height="80" width="520" x="3520" y="840" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-159" parent="1" style="shape=step;perimeter=stepPerimeter;whiteSpace=wrap;html=1;fixedSize=1;sketch=1;hachureGap=4;jiggle=2;curveFitting=1;fontFamily=Syne Mono;fontSource=https://fonts.googleapis.com/css?family=Syne+Mono;strokeColor=#23445d;fillColor=#bac8d3;" value="&lt;font style=&quot;font-size: 21px;&quot;&gt;&lt;b&gt;&lt;font style=&quot;color: light-dark(rgb(0, 0, 0), rgb(102, 178, 255));&quot;&gt;POST&lt;/font&gt;&lt;font style=&quot;color: light-dark(rgb(0, 0, 0), rgb(255, 102, 102));&quot;&gt;&amp;nbsp;&lt;/font&gt;&lt;/b&gt;/api/v1/user/avatar&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="520" x="3520" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-161" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https://fonts.googleapis.com/css?family=Syne+Mono;" value="&lt;span style=&quot;font-size: 18px;&quot;&gt;&lt;b&gt;setup&lt;/b&gt;&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="150" x="3330" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-162" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https://fonts.googleapis.com/css?family=Syne+Mono;" value="&lt;b&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;user&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="150" x="3330" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-163" parent="1" style="shape=step;perimeter=stepPerimeter;whiteSpace=wrap;html=1;fixedSize=1;sketch=1;hachureGap=4;jiggle=2;curveFitting=1;fontFamily=Syne Mono;fontSource=https://fonts.googleapis.com/css?family=Syne+Mono;strokeColor=#23445d;fillColor=#bac8d3;" value="&lt;font style=&quot;font-size: 21px;&quot;&gt;&lt;b&gt;&lt;font style=&quot;color: light-dark(rgb(0, 0, 0), rgb(102, 178, 255));&quot;&gt;POST&lt;/font&gt;&lt;font style=&quot;color: light-dark(rgb(0, 0, 0), rgb(255, 102, 102));&quot;&gt;&amp;nbsp;&lt;/font&gt;&lt;/b&gt;/api/v1/user/api&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="520" x="3520" y="1080" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-164" parent="1" style="shape=step;perimeter=stepPerimeter;whiteSpace=wrap;html=1;fixedSize=1;sketch=1;hachureGap=4;jiggle=2;curveFitting=1;fontFamily=Syne Mono;fontSource=https://fonts.googleapis.com/css?family=Syne+Mono;strokeColor=#23445d;fillColor=#bac8d3;" value="&lt;b style=&quot;font-size: 21px;&quot;&gt;&lt;font style=&quot;color: light-dark(rgb(0, 0, 0), rgb(255, 102, 102));&quot;&gt;DELETE&lt;/font&gt;&lt;font style=&quot;color: light-dark(rgb(0, 0, 0), rgb(255, 102, 102));&quot;&gt; &lt;/font&gt;&lt;/b&gt;&lt;span style=&quot;font-size: 21px;&quot;&gt;/api/v1/user/api/{name}&lt;/span&gt;" vertex="1">
+          <mxGeometry height="80" width="520" x="3520" y="1200" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-165" parent="1" style="rounded=0;whiteSpace=wrap;html=1;sketch=1;hachureGap=4;jiggle=2;curveFitting=1;fontFamily=Architects Daughter;fontSource=https://fonts.googleapis.com/css?family=Architects+Daughter;strokeColor=#B8B8B8;" value="" vertex="1">
+          <mxGeometry height="520" width="600" x="3480" y="1440" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-166" parent="1" style="shape=step;perimeter=stepPerimeter;whiteSpace=wrap;html=1;fixedSize=1;sketch=1;hachureGap=4;jiggle=2;curveFitting=1;fontFamily=Syne Mono;fontSource=https://fonts.googleapis.com/css?family=Syne+Mono;strokeColor=#23445d;fillColor=#bac8d3;" value="&lt;font style=&quot;font-size: 21px;&quot;&gt;&lt;b&gt;&lt;font style=&quot;color: light-dark(rgb(0, 0, 0), rgb(102, 178, 255));&quot;&gt;POST &lt;/font&gt;&lt;/b&gt;/api/v1/beacon/spuro&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="520" x="3520" y="1480" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-167" parent="1" style="shape=step;perimeter=stepPerimeter;whiteSpace=wrap;html=1;fixedSize=1;sketch=1;hachureGap=4;jiggle=2;curveFitting=1;fontFamily=Syne Mono;fontSource=https://fonts.googleapis.com/css?family=Syne+Mono;strokeColor=#23445d;fillColor=#bac8d3;" value="&lt;b style=&quot;font-size: 21px;&quot;&gt;&lt;font style=&quot;color: light-dark(rgb(0, 0, 0), rgb(102, 178, 255));&quot;&gt;POST &lt;/font&gt;&lt;/b&gt;&lt;span style=&quot;font-size: 21px;&quot;&gt;/api/v1/beacon/gpslogger&lt;/span&gt;" vertex="1">
+          <mxGeometry height="80" width="520" x="3520" y="1600" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-168" parent="1" style="shape=step;perimeter=stepPerimeter;whiteSpace=wrap;html=1;fixedSize=1;sketch=1;hachureGap=4;jiggle=2;curveFitting=1;fontFamily=Syne Mono;fontSource=https://fonts.googleapis.com/css?family=Syne+Mono;strokeColor=#23445d;fillColor=#bac8d3;" value="&lt;b style=&quot;font-size: 21px;&quot;&gt;&lt;font style=&quot;color: light-dark(rgb(0, 0, 0), rgb(102, 178, 255));&quot;&gt;POST &lt;/font&gt;&lt;/b&gt;&lt;span style=&quot;font-size: 21px;&quot;&gt;/api/v1/beacon/owntracks&lt;/span&gt;" vertex="1">
+          <mxGeometry height="80" width="520" x="3520" y="1720" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-169" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https://fonts.googleapis.com/css?family=Syne+Mono;" value="&lt;b&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;beacon&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="150" x="3330" y="1440" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-170" parent="1" style="shape=step;perimeter=stepPerimeter;whiteSpace=wrap;html=1;fixedSize=1;sketch=1;hachureGap=4;jiggle=2;curveFitting=1;fontFamily=Syne Mono;fontSource=https://fonts.googleapis.com/css?family=Syne+Mono;strokeColor=#23445d;fillColor=#bac8d3;" value="&lt;b style=&quot;font-size: 21px;&quot;&gt;&lt;font style=&quot;color: light-dark(rgb(0, 0, 0), rgb(102, 178, 255));&quot;&gt;POST &lt;/font&gt;&lt;/b&gt;&lt;span style=&quot;font-size: 21px;&quot;&gt;/api/v1/beacon/osmand&lt;/span&gt;" vertex="1">
+          <mxGeometry height="80" width="520" x="3520" y="1840" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-172" parent="1" style="rounded=0;whiteSpace=wrap;html=1;sketch=1;hachureGap=4;jiggle=2;curveFitting=1;fontFamily=Architects Daughter;fontSource=https://fonts.googleapis.com/css?family=Architects+Daughter;strokeColor=#B8B8B8;" value="" vertex="1">
+          <mxGeometry height="160" width="600" x="3480" y="2080" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-173" parent="1" style="shape=step;perimeter=stepPerimeter;whiteSpace=wrap;html=1;fixedSize=1;sketch=1;hachureGap=4;jiggle=2;curveFitting=1;fontFamily=Syne Mono;fontSource=https://fonts.googleapis.com/css?family=Syne+Mono;strokeColor=#23445d;fillColor=#bac8d3;" value="&lt;font style=&quot;font-size: 21px;&quot;&gt;&lt;b&gt;&lt;font style=&quot;color: light-dark(rgb(0, 0, 0), rgb(102, 255, 102));&quot;&gt;GET&lt;/font&gt;&lt;/b&gt;&lt;b&gt;&lt;font style=&quot;color: light-dark(rgb(0, 0, 0), rgb(102, 178, 255));&quot;&gt;&amp;nbsp;&lt;/font&gt;&lt;/b&gt;/api/v1/points&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="520" x="3520" y="2120" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-176" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https://fonts.googleapis.com/css?family=Syne+Mono;" value="&lt;b&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;points&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="30" width="150" x="3330" y="2080" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-178" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#bac8d3;strokeColor=#23445d;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https://fonts.googleapis.com/css?family=Syne+Mono;" value="IngestablePoint" vertex="1">
+          <mxGeometry height="340" width="280" x="2360" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-180" parent="FeJkw880vfO0jsC9yvTI-178" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https://fonts.googleapis.com/css?family=Syne+Mono;" value="+ userId : Uuid" vertex="1">
+          <mxGeometry height="30" width="280" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-181" parent="FeJkw880vfO0jsC9yvTI-178" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https://fonts.googleapis.com/css?family=Syne+Mono;" value="+ timestamp : OffsetDateTime" vertex="1">
+          <mxGeometry height="30" width="280" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-182" parent="FeJkw880vfO0jsC9yvTI-178" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https://fonts.googleapis.com/css?family=Syne+Mono;" value="+ coordinate : Coordinate" vertex="1">
+          <mxGeometry height="30" width="280" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-183" parent="FeJkw880vfO0jsC9yvTI-178" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https://fonts.googleapis.com/css?family=Syne+Mono;" value="+ altitude&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;: Float?" vertex="1">
+          <mxGeometry height="30" width="280" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-184" parent="FeJkw880vfO0jsC9yvTI-178" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https://fonts.googleapis.com/css?family=Syne+Mono;" value="+ speed : Float?" vertex="1">
+          <mxGeometry height="30" width="280" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-185" parent="FeJkw880vfO0jsC9yvTI-178" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https://fonts.googleapis.com/css?family=Syne+Mono;" value="+ direction : Float?" vertex="1">
+          <mxGeometry height="30" width="280" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-186" parent="FeJkw880vfO0jsC9yvTI-178" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https://fonts.googleapis.com/css?family=Syne+Mono;" value="+ accuracy : Float?" vertex="1">
+          <mxGeometry height="30" width="280" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-187" parent="FeJkw880vfO0jsC9yvTI-178" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https://fonts.googleapis.com/css?family=Syne+Mono;" value="+ beacon : String?" vertex="1">
+          <mxGeometry height="30" width="280" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-188" parent="FeJkw880vfO0jsC9yvTI-178" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https://fonts.googleapis.com/css?family=Syne+Mono;" value="+ batteryPercent : Float?" vertex="1">
+          <mxGeometry height="30" width="280" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-189" parent="FeJkw880vfO0jsC9yvTI-178" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https://fonts.googleapis.com/css?family=Syne+Mono;" value="+ isCharging : Boolean?" vertex="1">
+          <mxGeometry height="40" width="280" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-190" parent="1" style="swimlane;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=30;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=light-dark(#A0522D,#463024);strokeColor=light-dark(#6D1F00,#8C6758);movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;fontColor=#ffffff;rounded=0;sketch=1;curveFitting=1;jiggle=2;swimlaneFillColor=none;gradientColor=none;glass=0;shadow=0;fontFamily=Syne Mono;fontSource=https://fonts.googleapis.com/css?family=Syne+Mono;" value="&lt;font style=&quot;color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;&lt;b&gt;«interface»&lt;/b&gt;&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;&lt;b&gt;Ingestable&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="280" x="2360" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="FeJkw880vfO0jsC9yvTI-191" parent="FeJkw880vfO0jsC9yvTI-190" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;rotatable=1;whiteSpace=wrap;html=1;movable=1;resizable=1;deletable=1;editable=1;locked=0;connectable=1;rounded=0;sketch=1;curveFitting=1;jiggle=2;fontFamily=Syne Mono;fontSource=https://fonts.googleapis.com/css?family=Syne+Mono;" value="+ adaptToIngestablePoint() : SoloPoint" vertex="1">
+          <mxGeometry height="30" width="280" y="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
