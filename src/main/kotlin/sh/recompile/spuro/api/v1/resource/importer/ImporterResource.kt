@@ -15,17 +15,18 @@ import sh.recompile.spuro.api.v1.ResourcePermission
 import sh.recompile.spuro.api.v1.respond
 import sh.recompile.spuro.authenticator.SpuroAuthenticator
 import sh.recompile.spuro.authenticator.UserPrincipal
-import sh.recompile.spuro.manager.ImportManager
+import sh.recompile.spuro.manager.ImportsManager
 import kotlin.uuid.ExperimentalUuidApi
 
 
 class ImporterResource: ApiV1(), KoinComponent {
     val logger = noCoLogger<ImporterResource>()
-    val importManager: ImportManager by inject()
+    val importsManager: ImportsManager by inject()
 
     @OptIn(ExperimentalUuidApi::class)
-    fun importFromGpsLoggerGpx(userPrincipal: UserPrincipal.Authorized, dataByteArray: ByteArray, beacon: String?): ApiResponse<Unit> {
-        val importResult = importManager.importFromGpsLoggerGpx(userPrincipal.userId, dataByteArray, beacon)
+    context(userPrincipal: UserPrincipal.Authorized)
+    fun importFromGpsLoggerGpx4User(dataByteArray: ByteArray, beacon: String?): ApiResponse<Unit> {
+        val importResult = importsManager.importFromGpsLoggerGpx(userPrincipal.userId, dataByteArray, beacon)
         return if (importResult.isSuccess) ApiResponse.Ok(status = HttpStatusCode.OK, data = Unit)
         else ApiResponse.Error(status = HttpStatusCode.UnprocessableEntity, errorMessage = importResult.exceptionOrNull()?.message ?: "Unknown error")
     }
@@ -41,10 +42,9 @@ fun Route.importerResource() {
 //            !!! Limit body size
 
             importerResource.onAuthenticate(
-                routingContext = this@post,
                 checkAccessCondition = { userPrincipal -> ResourcePermission.ImporterResource.GpsLoggerGpx.id in userPrincipal.permissions },
-            ) { userPrincipal ->
-                val apiResponse = importerResource.importFromGpsLoggerGpx(userPrincipal = userPrincipal, dataByteArray = dataChannel.toByteArray(), beacon = request.beacon)
+            ) {
+                val apiResponse = importerResource.importFromGpsLoggerGpx4User(dataByteArray = dataChannel.toByteArray(), beacon = request.beacon)
                 call.respond(apiResponse)
             }
         }

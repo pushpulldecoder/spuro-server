@@ -15,8 +15,8 @@ import sh.recompile.spuro.api.v1.respond
 import sh.recompile.spuro.application.AppConfig
 import sh.recompile.spuro.authenticator.SpuroAuthenticator
 import sh.recompile.spuro.authenticator.UserPrincipal
-import sh.recompile.spuro.manager.ApiKeyManager
-import sh.recompile.spuro.manager.UserManager
+import sh.recompile.spuro.manager.ApiKeysManager
+import sh.recompile.spuro.manager.UsersManager
 import sh.recompile.spuro.repository.apiKeyRepository.*
 import sh.recompile.spuro.repository.fileRepository.UnknownFileTypeException
 import kotlin.uuid.ExperimentalUuidApi
@@ -27,15 +27,16 @@ class UserResource : ApiV1(), KoinComponent {
     private val logger = noCoLogger<UserResource>()
     val appConfig: AppConfig by inject()
 
-    val userManager: UserManager by inject()
-    val apiKeyManager: ApiKeyManager by inject()
+    val usersManager: UsersManager by inject()
+    val apiKeysManager: ApiKeysManager by inject()
 
     fun ping(): ApiResponse<String> {
         return ApiResponse.Ok(status = HttpStatusCode.OK, data = "pong")
     }
 
-    fun getProfile(userPrincipal: UserPrincipal.Authorized): ApiResponse<UserResponse.Profile> {
-        val userView = userManager.getUser(id = userPrincipal.userId)
+    context(userPrincipal: UserPrincipal.Authorized)
+    fun getProfile4User(): ApiResponse<UserResponse.Profile> {
+        val userView = usersManager.getUser(id = userPrincipal.userId)
         return if (userView == null) ApiResponse.Error(status = HttpStatusCode.NotFound, errorMessage = "User not found")
         else {
             val profile = UserResponse.Profile(
@@ -48,9 +49,10 @@ class UserResource : ApiV1(), KoinComponent {
         }
     }
 
-    fun updateAvatar(userPrincipal: UserPrincipal.Authorized, data: ByteArray): ApiResponse<Unit> {
+    context(userPrincipal: UserPrincipal.Authorized)
+    fun updateAvatar4User(data: ByteArray): ApiResponse<Unit> {
         try {
-            val userView = userManager.updateUserAvatar(userPrincipal.userId, data)
+            val userView = usersManager.updateUserAvatar(userPrincipal.userId, data)
             return ApiResponse.Ok(status = HttpStatusCode.OK, data = Unit)
         } catch (e: Exception) {
             return when(e) {
@@ -60,9 +62,10 @@ class UserResource : ApiV1(), KoinComponent {
         }
     }
 
-    fun createApiKey(userPrincipal: UserPrincipal.Authorized, keyPermissions: UserResponse.ApiKeyPermissions): ApiResponse<String> {
+    context(userPrincipal: UserPrincipal.Authorized)
+    fun createApiKey4User(keyPermissions: UserResponse.ApiKeyPermissions): ApiResponse<String> {
         try {
-            val apiKey = apiKeyManager.generateNewApiKey(userId = userPrincipal.userId, keyName = keyPermissions.keyName, permissions = keyPermissions.permissions)
+            val apiKey = apiKeysManager.generateNewApiKey(userId = userPrincipal.userId, keyName = keyPermissions.keyName, permissions = keyPermissions.permissions)
             return ApiResponse.Ok(status = HttpStatusCode.Created, data = apiKey)
         } catch (e: ApiKeyRepositoryException) {
            return when(e) {
@@ -74,9 +77,10 @@ class UserResource : ApiV1(), KoinComponent {
         }
     }
 
-    fun deleteApiKey(userPrincipal: UserPrincipal.Authorized, keyName: String): ApiResponse<Unit> {
+    context(userPrincipal: UserPrincipal.Authorized)
+    fun deleteApiKey4User(keyName: String): ApiResponse<Unit> {
         try {
-            val isDeleted = apiKeyManager.deleteApiKey(userId = userPrincipal.userId, keyName = keyName)
+            val isDeleted = apiKeysManager.deleteApiKey(userId = userPrincipal.userId, keyName = keyName)
             return if (isDeleted) ApiResponse.Ok(status = HttpStatusCode.OK, data = Unit)
             else ApiResponse.Error(status = HttpStatusCode.BadRequest, errorMessage = "Api key not found. Nothing to delete.")
         } catch (e: ApiKeyRepositoryException) {
@@ -96,9 +100,8 @@ fun Route.userResource() {
     authenticate(SpuroAuthenticator.AUTH_JWT, SpuroAuthenticator.AUTH_API_KEY) {
         get<UserRoute.Ping> { path ->
             userResource.onAuthenticate(
-                routingContext = this,
                 checkAccessCondition = { userPrincipal -> ResourcePermission.UserRoute.PingGet.id in userPrincipal.permissions }
-            ) { _ ->
+            ) {
                 val response = userResource.ping()
                 call.respond(apiResponse = response)
             }
@@ -106,20 +109,18 @@ fun Route.userResource() {
 
         get<UserRoute.Profile> {
             userResource.onAuthenticate(
-                routingContext = this,
                 checkAccessCondition = { userPrincipal -> ResourcePermission.UserRoute.ProfileGet.id in userPrincipal.permissions }
-            ) { userPrincipal ->
-                val response = userResource.getProfile(userPrincipal = userPrincipal)
+            ) {
+                val response = userResource.getProfile4User()
                 call.respond(apiResponse = response)
             }
         }
 
         post<UserRoute.Avatar, ByteArray> { _, data ->
             userResource.onAuthenticate(
-                routingContext = this,
                 checkAccessCondition = { userPrincipal -> ResourcePermission.UserRoute.AvatarPost.id in userPrincipal.permissions }
-            ) { userPrincipal ->
-                val response = userResource.updateAvatar(userPrincipal = userPrincipal, data = data)
+            ) {
+                val response = userResource.updateAvatar4User(data = data)
                 call.respond(apiResponse = response)
             }
         }
@@ -127,15 +128,19 @@ fun Route.userResource() {
 
     authenticate(SpuroAuthenticator.AUTH_JWT, SpuroAuthenticator.AUTH_API_KEY) {
         post<UserRoute.ApiKey, UserResponse.ApiKeyPermissions> { _, keyPermissions ->
-            userResource.onAuthenticate(routingContext = this) { userPrincipal ->
-                val response = userResource.createApiKey(userPrincipal = userPrincipal, keyPermissions = keyPermissions)
+            userResource.onAuthenticate(
+                checkAccessCondition = { true }
+            ) {
+                val response = userResource.createApiKey4User(keyPermissions = keyPermissions)
                 call.respond(apiResponse = response)
             }
         }
 
         delete<UserRoute.ApiKey.ApiKeyId> { apiKeyId ->
-            userResource.onAuthenticate(routingContext = this) { userPrincipal ->
-                val response = userResource.deleteApiKey(userPrincipal = userPrincipal, keyName = apiKeyId.name)
+            userResource.onAuthenticate(
+                checkAccessCondition = { true }
+            ) {
+                val response = userResource.deleteApiKey4User(keyName = apiKeyId.name)
                 call.respond(apiResponse = response)
             }
         }

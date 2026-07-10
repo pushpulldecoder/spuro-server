@@ -13,9 +13,9 @@ import kotlin.uuid.Uuid
 
 
 @OptIn(ExperimentalUuidApi::class)
-class LocalFileRepository(private val appConfig: AppConfig) : IFileRepository {
+class LocalFilesRepository(private val appConfig: AppConfig) : IFilesRepository {
 
-    val logger = noCoLogger<LocalFileRepository>()
+    val logger = noCoLogger<LocalFilesRepository>()
 
     private val dataDir = File(appConfig.dataPath)
     lateinit var avatarDir: File

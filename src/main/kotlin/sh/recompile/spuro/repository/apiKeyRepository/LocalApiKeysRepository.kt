@@ -16,8 +16,8 @@ import kotlin.uuid.Uuid
 
 
 @OptIn(ExperimentalUuidApi::class)
-class LocalApiKeyRepository(private val database: Database) : IApiKeyRepository {
-    private val logger = noCoLogger<LocalApiKeyRepository>()
+class LocalApiKeysRepository(private val database: Database) : IApiKeysRepository {
+    private val logger = noCoLogger<LocalApiKeysRepository>()
 
     override fun putApiKey(userId: Uuid, keyName: String, keyValue: String, permissions: List<Int>): ApiKeyEntity {
         if (!isApiKeyNameValid(keyName = keyName)) throw ApiKeyInvalidNameException()

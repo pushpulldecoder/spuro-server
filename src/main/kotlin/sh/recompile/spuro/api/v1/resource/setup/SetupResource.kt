@@ -16,7 +16,7 @@ import sh.recompile.spuro.api.v1.respond
 import sh.recompile.spuro.application.AppConfig
 import sh.recompile.spuro.authenticator.SpuroAuthenticator
 import sh.recompile.spuro.authenticator.UserPrincipal
-import sh.recompile.spuro.manager.UserManager
+import sh.recompile.spuro.manager.UsersManager
 import sh.recompile.spuro.repository.userRepository.UserEmailAlreadyExistsException
 import sh.recompile.spuro.repository.userRepository.UserNameAlreadyExistsException
 import sh.recompile.spuro.repository.userRepository.UserRepositoryException
@@ -32,7 +32,7 @@ class SetupResource : ApiV1(), KoinComponent {
     private val logger = noCoLogger<SetupResource>()
     val appConfig: AppConfig by inject()
 
-    val userManager: UserManager by inject()
+    val usersManager: UsersManager by inject()
 
     fun ping(): ApiResponse<String> {
         return ApiResponse.Ok(status = HttpStatusCode.OK, data = "pong")
@@ -40,7 +40,7 @@ class SetupResource : ApiV1(), KoinComponent {
 
     fun register(request: SetupRequest.Register): ApiResponse<String> {
         return try {
-            val userView = userManager.putUser(request.username, request.email, request.password)
+            val userView = usersManager.putUser(request.username, request.email, request.password)
             ApiResponse.Ok(status = HttpStatusCode.Created, data = "User created")
         } catch (e: Exception) {
             logger.error(e)
@@ -53,7 +53,8 @@ class SetupResource : ApiV1(), KoinComponent {
         }
     }
 
-    fun login(userPrincipal: UserPrincipal.Authorized): ApiResponse<String> {
+    context(userPrincipal: UserPrincipal.Authorized)
+    fun login(): ApiResponse<String> {
         val publicKey = appConfig.jwkProvider.get("018d415b-23de-48af-bb19-ed0bc48a8d12").publicKey
         val keySpecPKCS8 = PKCS8EncodedKeySpec(Base64.getDecoder().decode(appConfig.jwtPrivateKey))
         val privateKey = KeyFactory.getInstance("RSA").generatePrivate(keySpecPKCS8)
@@ -84,8 +85,10 @@ fun Route.setupResource() {
 
     authenticate(SpuroAuthenticator.AUTH_BASIC) {
         get<SetupRoute.Login> {
-            setupResource.onAuthenticate(routingContext = this) { userPrincipal ->
-                val response = setupResource.login(userPrincipal = userPrincipal)
+            setupResource.onAuthenticate(
+                checkAccessCondition = { true }
+            ) {
+                val response = setupResource.login()
                 call.respond(apiResponse = response)
             }
         }

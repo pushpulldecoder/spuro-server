@@ -19,7 +19,7 @@ import kotlin.uuid.Uuid
 /**
  * Point of interest
  */
-object POIsTable : LongIdTable(
+object PoisTable : LongIdTable(
     name = "spuro_pois",
     columnName = "id",
 ) {
@@ -35,21 +35,21 @@ object POIsTable : LongIdTable(
     val magnetize = bool("magnetize")
 }
 
-class POIEntity(id: EntityID<Long>) : LongEntity(id) {
-    companion object : LongEntityClass<POIEntity>(POIsTable)
+class PoiEntity(id: EntityID<Long>) : LongEntity(id) {
+    companion object : LongEntityClass<PoiEntity>(PoisTable)
 
     @OptIn(ExperimentalUuidApi::class)
-    var user by UserEntity referencedOn POIsTable.userId
+    var user by UserEntity referencedOn PoisTable.userId
 
-    var geofence by POIsTable.geofence
-    var name by POIsTable.name
-    var center by POIsTable.center
-    var magnetize by POIsTable.magnetize
+    var geofence by PoisTable.geofence
+    var name by PoisTable.name
+    var center by PoisTable.center
+    var magnetize by PoisTable.magnetize
 }
 
 @OptIn(ExperimentalUuidApi::class)
 @Serializable
-sealed class POIModel {
+sealed class PoiModel {
 
     abstract val name: String
     abstract val center: Coordinate
@@ -61,7 +61,7 @@ sealed class POIModel {
         override val center: Coordinate,
         override val geofence: List<Coordinate>,
         override val magnetize: Boolean,
-    ) : POIModel()
+    ) : PoiModel()
 
     data class Stored(
         val id: Long,
@@ -70,21 +70,21 @@ sealed class POIModel {
         override val center: Coordinate,
         override val geofence: List<Coordinate>,
         override val magnetize: Boolean
-    ) : POIModel()
+    ) : PoiModel()
 
     companion object {
         context(jdbcTransaction: JdbcTransaction)
-        fun fromResultRow(resultRow: ResultRow, userId: Uuid): POIModel {
-            val geofencePolygon = resultRow[POIsTable.geofence]
+        fun fromResultRow(resultRow: ResultRow, userId: Uuid): PoiModel {
+            val geofencePolygon = resultRow[PoisTable.geofence]
             val pointCount = geofencePolygon.numPoints()
             val points = (0 until pointCount).map { Coordinate(geofencePolygon.getPoint(it)) }
-            return POIModel.Stored(
-                id = resultRow[POIsTable.id].value,
+            return PoiModel.Stored(
+                id = resultRow[PoisTable.id].value,
                 userId = userId,
-                name = resultRow[POIsTable.name],
+                name = resultRow[PoisTable.name],
                 center = Coordinate(0.0, 0.0),
                 geofence = points,
-                magnetize = resultRow[POIsTable.magnetize],
+                magnetize = resultRow[PoisTable.magnetize],
             )
         }
     }

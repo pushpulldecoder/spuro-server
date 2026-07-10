@@ -26,7 +26,8 @@ class BeaconResource : ApiV1(), KoinComponent {
     val logger = noCoLogger<BeaconResource>()
     val pointsManager: PointsManager by inject()
 
-    fun postGpsLoggerMessage(userPrincipal: UserPrincipal.Authorized, gpsLoggerMessageModel: GpsLoggerMessageModel): ApiResponse<Unit> {
+    context(userPrincipal: UserPrincipal.Authorized)
+    fun postGpsLoggerMessage4User(gpsLoggerMessageModel: GpsLoggerMessageModel): ApiResponse<Unit> {
         val ingestablePointResult = GpsLoggerBeaconMessage2IngestablePointAdaptor(gpsLoggerMessageModel = gpsLoggerMessageModel).adapt(userId = userPrincipal.userId)
         if (ingestablePointResult.isFailure) return ApiResponse.Error(status = HttpStatusCode.UnprocessableEntity, errorMessage = "Unable to upload point")
         val ingestablePoint = ingestablePointResult.getOrNull() ?: return ApiResponse.Error(status = HttpStatusCode.UnprocessableEntity, errorMessage = "Unable to upload point")
@@ -51,10 +52,9 @@ fun Route.beaconResource() {
     authenticate(SpuroAuthenticator.AUTH_JWT, SpuroAuthenticator.AUTH_API_KEY) {
         post<BeaconRoute.GpsLogger, GpsLoggerMessageModel> { _, data ->
             beaconResource.onAuthenticate(
-                routingContext = this,
                 checkAccessCondition = { userPrincipal -> ResourcePermission.BeaconRoute.GpsLoggerPost.id in userPrincipal.permissions }
-            ) { userPrincipal ->
-                val apiResponse = beaconResource.postGpsLoggerMessage(userPrincipal, data)
+            ) {
+                val apiResponse = beaconResource.postGpsLoggerMessage4User(data)
                 call.respond(apiResponse = apiResponse)
             }
         }

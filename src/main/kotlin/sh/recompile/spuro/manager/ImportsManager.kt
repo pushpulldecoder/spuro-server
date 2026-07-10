@@ -13,7 +13,7 @@ import kotlin.uuid.Uuid
 
 
 @OptIn(ExperimentalUuidApi::class)
-class ImportManager : KoinComponent {
+class ImportsManager : KoinComponent {
     val pointsRepository: IPointsRepository by inject()
 
     fun importFromGpsLoggerGpx(userId: Uuid, dataByteArray: ByteArray, beacon: String?): Result<Unit> {

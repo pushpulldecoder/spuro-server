@@ -5,7 +5,7 @@ import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
 @OptIn(ExperimentalUuidApi::class)
-interface IUserRepository {
+interface IUsersRepository {
 
     /**
      * Puts a new [UserEntity]

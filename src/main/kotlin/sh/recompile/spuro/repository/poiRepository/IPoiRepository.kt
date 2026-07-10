@@ -1,13 +1,13 @@
 package sh.recompile.spuro.repository.poiRepository
 
-import sh.recompile.spuro.database.model.POIModel
+import sh.recompile.spuro.database.model.PoiModel
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
 
 @OptIn(ExperimentalUuidApi::class)
 interface IPoiRepository {
-    fun putPOI(userId: Uuid, poiModel: POIModel.New): Long
-    fun getAllPOI(userId: Uuid): List<POIModel>
+    fun putPoi(userId: Uuid, poiModel: PoiModel.New): Long
+    fun getAllPoi(userId: Uuid): List<PoiModel>
 }
 

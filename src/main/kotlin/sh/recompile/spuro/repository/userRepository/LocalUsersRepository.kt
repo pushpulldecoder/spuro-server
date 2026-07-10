@@ -14,8 +14,8 @@ import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
 @OptIn(ExperimentalUuidApi::class)
-class LocalUserRepository(private val database: Database) : IUserRepository {
-    private val logger = noCoLogger<LocalUserRepository>()
+class LocalUsersRepository(private val database: Database) : IUsersRepository {
+    private val logger = noCoLogger<LocalUsersRepository>()
 
     override fun putUser(username: String, email: String, password: String): UserEntity {
         return try {

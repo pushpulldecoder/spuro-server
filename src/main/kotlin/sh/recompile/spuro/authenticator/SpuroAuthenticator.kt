@@ -9,8 +9,8 @@ import io.ktor.server.response.*
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 import sh.recompile.spuro.application.AppConfig
-import sh.recompile.spuro.manager.ApiKeyManager
-import sh.recompile.spuro.manager.UserManager
+import sh.recompile.spuro.manager.ApiKeysManager
+import sh.recompile.spuro.manager.UsersManager
 import kotlin.uuid.ExperimentalUuidApi
 
 
@@ -20,14 +20,14 @@ class SpuroAuthenticator() : KoinComponent {
 
     val appConfig: AppConfig by inject()
 
-    val userManager: UserManager by inject()
-    val apiKeyManager: ApiKeyManager by inject()
+    val usersManager: UsersManager by inject()
+    val apiKeysManager: ApiKeysManager by inject()
 
     fun basicValidator(authenticationConfig: AuthenticationConfig) {
         authenticationConfig.basic(name = AUTH_BASIC) {
             realm = "/"
             validate { credentials ->
-                val user = userManager.validateAndGetUser(email = credentials.name, password = credentials.password)
+                val user = usersManager.validateAndGetUser(email = credentials.name, password = credentials.password)
                 if (user == null) {
                     logger.warn("{auth} Credentials validation failed", AUTH_BASIC)
                     UserPrincipal.Unauthorized
@@ -53,7 +53,7 @@ class SpuroAuthenticator() : KoinComponent {
                     logger.warn("{auth} Token validation failed", AUTH_JWT)
                     UserPrincipal.Unauthorized
                 } else {
-                    val user = userManager.getUser(email = email)
+                    val user = usersManager.getUser(email = email)
                     if (user == null) {
                         logger.warn("{auth} Token validation failed", AUTH_JWT)
                         UserPrincipal.Unauthorized
@@ -75,13 +75,13 @@ class SpuroAuthenticator() : KoinComponent {
         authenticationConfig.apiKey(name = AUTH_API_KEY) {
             headerName = "super-secret-key"
             validate { apiKeyString ->
-                val apiKeyEntity = apiKeyManager.validateApiKey(apiKey = apiKeyString)
+                val apiKeyEntity = apiKeysManager.validateApiKey(apiKey = apiKeyString)
                 if (apiKeyEntity == null) {
                     logger.warn("{auth} Api validation failed", AUTH_API_KEY)
                     UserPrincipal.Unauthorized
                 } else {
                     try {
-                        val userEntity = apiKeyManager.getUser(apiKeyEntity = apiKeyEntity)
+                        val userEntity = apiKeysManager.getUser(apiKeyEntity = apiKeyEntity)
                         logger.info("{auth} Valid user", AUTH_API_KEY)
 //                        val permissions = apiKeyView.permissions.mapNotNull { ResourcePermissionIdMap[it] }
                         UserPrincipal.Authorized.ApiKeyAuth(userId = userEntity.id.value, email = userEntity.email, permissions = apiKeyEntity.permissions)

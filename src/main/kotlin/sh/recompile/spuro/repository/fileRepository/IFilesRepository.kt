@@ -5,7 +5,7 @@ import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
 @OptIn(ExperimentalUuidApi::class)
-interface IFileRepository {
+interface IFilesRepository {
     fun putOrUpdateUserAvatarFile(userId: Uuid, imageByteArray: ByteArray): Uuid
     fun getUserAvatarFile(fileId: Uuid): File?
     fun deleteUserAvatarFile(fileId: Uuid): Boolean

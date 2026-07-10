@@ -13,7 +13,7 @@ import sh.recompile.spuro.api.v1.ApiResponse
 import sh.recompile.spuro.api.v1.ApiV1
 import sh.recompile.spuro.api.v1.ResourcePermission
 import sh.recompile.spuro.api.v1.resource.points.dto.LivePointsResponse
-import sh.recompile.spuro.api.v1.resource.points.model.PointsPageModel
+import sh.recompile.spuro.api.v1.resource.points.requestModel.GetPointsModel
 import sh.recompile.spuro.api.v1.respond
 import sh.recompile.spuro.authenticator.SpuroAuthenticator
 import sh.recompile.spuro.authenticator.UserPrincipal
@@ -35,14 +35,14 @@ class PointsResource : ApiV1(), KoinComponent {
     val pointsManager: PointsManager by inject()
     val geocoderService: GeocoderService by inject()
 
-    fun getRawPointsWithinDateRange(
-        userPrincipal: UserPrincipal.Authorized,
+    context(userPrincipal: UserPrincipal.Authorized)
+    fun getRawPointsWithinDateRange4User(
         start: String?,
         end: String?,
         type: String?,
         page: Int?,
         pageSize: Int?
-    ): ApiResponse<PointsPageModel> {
+    ): ApiResponse<GetPointsModel> {
         if (start == null) return ApiResponse.Error(status = HttpStatusCode.BadRequest, errorMessage = "Invalid format start timestamp")
         if (end == null) return ApiResponse.Error(status = HttpStatusCode.BadRequest, errorMessage = "Invalid format end timestamp")
         if (type == null) return ApiResponse.Error(status = HttpStatusCode.BadRequest, errorMessage = "Invalid format type")
@@ -70,7 +70,8 @@ class PointsResource : ApiV1(), KoinComponent {
         }
     }
 
-    fun countPointsByDate(userPrincipal: UserPrincipal.Authorized, start: String, end: String, offset: String): ApiResponse<PointsRouteResponse.PointsCountByDate> {
+    context(userPrincipal: UserPrincipal.Authorized)
+    fun countPointsByDate4User(start: String, end: String, offset: String): ApiResponse<PointsRouteResponse.PointsCountByDate> {
         val startTimestamp = try {
             LocalDate.parse(start).atStartOfDay().atOffset(ZoneOffset.of(offset))
         } catch (e: Exception) {
@@ -101,7 +102,8 @@ class PointsResource : ApiV1(), KoinComponent {
         }
     }
 
-    suspend fun getLiveLocation(userPrincipal: UserPrincipal.Authorized): ApiResponse<List<LivePointsResponse>> {
+    context(userPrincipal: UserPrincipal.Authorized)
+    suspend fun getLiveLocation4User(): ApiResponse<List<LivePointsResponse>> {
         try {
             val waypoints = pointsManager.getLatestLocationPerBeacon(userId = userPrincipal.userId)
 
@@ -128,11 +130,9 @@ fun Route.pointsResource() {
     authenticate(SpuroAuthenticator.AUTH_JWT, SpuroAuthenticator.AUTH_API_KEY) {
         get<PointsRoute> { request ->
             pointsResource.onAuthenticate(
-                routingContext = this,
                 checkAccessCondition = { userPrincipal -> ResourcePermission.PointsRoute.Raw.id in userPrincipal.permissions }
-            ) { userPrincipal ->
-                val apiResponse = pointsResource.getRawPointsWithinDateRange(
-                    userPrincipal = userPrincipal,
+            ) {
+                val apiResponse = pointsResource.getRawPointsWithinDateRange4User(
                     start = request.start,
                     end = request.end,
                     type = "json",
@@ -147,20 +147,18 @@ fun Route.pointsResource() {
 
         get<PointsRoute.PointsCountDate> { request ->
             pointsResource.onAuthenticate(
-                routingContext = this,
                 checkAccessCondition = { userPrincipal -> ResourcePermission.PointsRoute.PointsRouteCountDateGet.id in userPrincipal.permissions }
-            ) { userPrincipal ->
-                val apiResponse = pointsResource.countPointsByDate(userPrincipal = userPrincipal, start = request.start, end = request.end, offset = request.offset)
+            ) {
+                val apiResponse = pointsResource.countPointsByDate4User(start = request.start, end = request.end, offset = request.offset)
                 call.respond(apiResponse = apiResponse)
             }
         }
 
         get<PointsRoute.Live> { request ->
             pointsResource.onAuthenticate(
-                routingContext = this,
                 checkAccessCondition = { userPrincipal -> ResourcePermission.PointsRoute.PointsRouteLive.id in userPrincipal.permissions }
-            ) { userPrincipal ->
-                val apiResponse = pointsResource.getLiveLocation(userPrincipal = userPrincipal)
+            ) {
+                val apiResponse = pointsResource.getLiveLocation4User()
                 call.respond(apiResponse)
             }
         }

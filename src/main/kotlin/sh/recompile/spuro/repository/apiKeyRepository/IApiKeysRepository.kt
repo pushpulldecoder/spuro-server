@@ -8,7 +8,7 @@ import kotlin.uuid.Uuid
 
 
 @OptIn(ExperimentalUuidApi::class)
-interface IApiKeyRepository {
+interface IApiKeysRepository {
 
     /**
      * Puts a new [ApiKeyEntity]

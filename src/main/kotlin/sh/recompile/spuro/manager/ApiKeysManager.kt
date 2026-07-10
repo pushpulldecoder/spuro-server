@@ -12,10 +12,10 @@ import kotlin.uuid.Uuid
 
 
 @OptIn(ExperimentalUuidApi::class)
-class ApiKeyManager : KoinComponent {
-    private val logger = noCoLogger<LocalApiKeyRepository>()
+class ApiKeysManager : KoinComponent {
+    private val logger = noCoLogger<ApiKeysManager>()
 
-    val apiKeyRepository: IApiKeyRepository by inject()
+    val apiKeysRepository: IApiKeysRepository by inject()
 
     /**
      * @throws ApiKeyNameConflictException Api [keyName] already exists
@@ -28,7 +28,7 @@ class ApiKeyManager : KoinComponent {
         while (trialCount < 5) {
             val newKeyValue = Alice.generateRandomHex(size = 32)
             try {
-                val keyId = apiKeyRepository.putApiKey(userId = userId, keyName = keyName, keyValue = newKeyValue, permissions = permissions)
+                val keyId = apiKeysRepository.putApiKey(userId = userId, keyName = keyName, keyValue = newKeyValue, permissions = permissions)
                 return newKeyValue
             } catch (e: ApiKeyNameConflictException) {
                 logger.debug(e) { "Api key name already exists" }
@@ -53,15 +53,15 @@ class ApiKeyManager : KoinComponent {
     }
 
     fun deleteApiKey(userId: Uuid, keyName: String): Boolean {
-        return apiKeyRepository.deleteApiKey(userId = userId, keyName = keyName)
+        return apiKeysRepository.deleteApiKey(userId = userId, keyName = keyName)
     }
 
     fun getUser(apiKeyEntity: ApiKeyEntity): UserEntity {
-        return apiKeyRepository.getUser(apiKeyEntity = apiKeyEntity)
+        return apiKeysRepository.getUser(apiKeyEntity = apiKeyEntity)
     }
 
     fun validateApiKey(apiKey: String): ApiKeyEntity? {
-        val apiKeyEntity = apiKeyRepository.getApiKey(apiKey)
+        val apiKeyEntity = apiKeysRepository.getApiKey(apiKey)
         return apiKeyEntity
     }
 }

@@ -13,10 +13,11 @@ import kotlin.uuid.ExperimentalUuidApi
 @OptIn(ExperimentalUuidApi::class)
 abstract class ApiV1 {
     private val logger = noCoLogger<ApiV1>()
+
+    context(routingContext: RoutingContext)
     suspend fun onAuthenticate(
-        routingContext: RoutingContext,
-        checkAccessCondition: (UserPrincipal.Authorized) -> Boolean = { true },
-        onSuccess: suspend (UserPrincipal.Authorized) -> Unit,
+        checkAccessCondition: (UserPrincipal.Authorized) -> Boolean,
+        onSuccess: suspend UserPrincipal.Authorized.() -> Unit,
     ) {
         when (val userPrincipal: UserPrincipal? = routingContext.call.principal()) {
             null -> routingContext.call.respond(status = HttpStatusCode.Unauthorized, message = "Invalid credentials")

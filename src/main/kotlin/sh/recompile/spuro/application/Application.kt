@@ -48,16 +48,16 @@ import sh.recompile.spuro.extensions.plugins.RequestLoggingPlugin
 import sh.recompile.spuro.manager.*
 import sh.recompile.spuro.module.notinatim.NominatimApi
 import sh.recompile.spuro.module.serverMonitor.ServerMonitor
-import sh.recompile.spuro.repository.apiKeyRepository.IApiKeyRepository
-import sh.recompile.spuro.repository.apiKeyRepository.LocalApiKeyRepository
-import sh.recompile.spuro.repository.fileRepository.IFileRepository
-import sh.recompile.spuro.repository.fileRepository.LocalFileRepository
+import sh.recompile.spuro.repository.apiKeyRepository.IApiKeysRepository
+import sh.recompile.spuro.repository.apiKeyRepository.LocalApiKeysRepository
+import sh.recompile.spuro.repository.fileRepository.IFilesRepository
+import sh.recompile.spuro.repository.fileRepository.LocalFilesRepository
 import sh.recompile.spuro.repository.poiRepository.IPoiRepository
 import sh.recompile.spuro.repository.poiRepository.LocalPoiRepository
 import sh.recompile.spuro.repository.pointsRepository.IPointsRepository
 import sh.recompile.spuro.repository.pointsRepository.LocalPointsRepository
-import sh.recompile.spuro.repository.userRepository.IUserRepository
-import sh.recompile.spuro.repository.userRepository.LocalUserRepository
+import sh.recompile.spuro.repository.userRepository.IUsersRepository
+import sh.recompile.spuro.repository.userRepository.LocalUsersRepository
 import sh.recompile.spuro.service.geocoder.GeocoderService
 import java.io.File
 import java.net.BindException
@@ -124,11 +124,11 @@ class Spuro : CliktCommand() {
         databaseFactory.migrate(dbConfig)
         val database = databaseFactory.buildDatabase(dbConfig)
 
-        val userRepository: IUserRepository = LocalUserRepository(database)
-        val apiKeyRepository: IApiKeyRepository = LocalApiKeyRepository(database)
+        val userRepository: IUsersRepository = LocalUsersRepository(database)
+        val apiKeyRepository: IApiKeysRepository = LocalApiKeysRepository(database)
         val pointsRepository: IPointsRepository = LocalPointsRepository(database)
         val poiRepository: IPoiRepository = LocalPoiRepository(database)
-        val fileRepository: IFileRepository = LocalFileRepository(appConfig)
+        val fileRepository: IFilesRepository = LocalFilesRepository(appConfig)
 
         val setupResource = SetupResource()
         val userResource = UserResource()
@@ -137,11 +137,11 @@ class Spuro : CliktCommand() {
         val poiResource = PoiResource()
         val importerResource = ImporterResource()
 
-        val userManager = UserManager()
-        val apiKeyManager = ApiKeyManager()
+        val usersManager = UsersManager()
+        val apiKeysManager = ApiKeysManager()
         val pointsManager = PointsManager()
-        val poiManager = PoiManager()
-        val importManager = ImportManager()
+        val poisManager = PoisManager()
+        val importsManager = ImportsManager()
 
         val nominatimApi = NominatimApi()
         val geocoderService = GeocoderService()
@@ -152,9 +152,9 @@ class Spuro : CliktCommand() {
             single<NominatimApi>{ nominatimApi }
             single<GeocoderService> { geocoderService }
 
-            single<IUserRepository> { userRepository }
-            single<IApiKeyRepository> { apiKeyRepository }
-            single<IFileRepository> { fileRepository }
+            single<IUsersRepository> { userRepository }
+            single<IApiKeysRepository> { apiKeyRepository }
+            single<IFilesRepository> { fileRepository }
             single<IPointsRepository> { pointsRepository }
             single<IPoiRepository> { poiRepository }
 
@@ -165,11 +165,11 @@ class Spuro : CliktCommand() {
             single { poiResource }
             single { importerResource }
 
-            single<UserManager> { userManager }
-            single<ApiKeyManager> { apiKeyManager }
+            single<UsersManager> { usersManager }
+            single<ApiKeysManager> { apiKeysManager }
             single<PointsManager> { pointsManager }
-            single<PoiManager> { poiManager }
-            single<ImportManager> { importManager }
+            single<PoisManager> { poisManager }
+            single<ImportsManager> { importsManager }
         }
 
         install(Koin) {

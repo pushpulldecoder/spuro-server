@@ -3,42 +3,42 @@ package sh.recompile.spuro.manager
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 import sh.recompile.spuro.database.model.UserEntity
-import sh.recompile.spuro.repository.fileRepository.IFileRepository
-import sh.recompile.spuro.repository.userRepository.IUserRepository
+import sh.recompile.spuro.repository.fileRepository.IFilesRepository
+import sh.recompile.spuro.repository.userRepository.IUsersRepository
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
 
 @OptIn(ExperimentalUuidApi::class)
-class UserManager : KoinComponent {
+class UsersManager : KoinComponent {
 
-    val userRepository: IUserRepository by inject()
-    val fileRepository: IFileRepository by inject()
+    val usersRepository: IUsersRepository by inject()
+    val filesRepository: IFilesRepository by inject()
 
     fun getUser(id: Uuid): UserEntity? {
-        return userRepository.getUser(id)
+        return usersRepository.getUser(id)
     }
 
     fun getUser(email: String): UserEntity? {
-        return userRepository.getUser(email)
+        return usersRepository.getUser(email)
     }
 
     fun validateAndGetUser(email: String, password: String): UserEntity? {
-        return userRepository.validateAndGetUser(email, password)
+        return usersRepository.validateAndGetUser(email, password)
     }
 
     fun putUser(username: String, email: String, password: String): UserEntity {
-        return userRepository.putUser(username, email, password)
+        return usersRepository.putUser(username, email, password)
     }
 
     fun updateUserAvatar(userId: Uuid, imageByteArray: ByteArray): UserEntity {
         val currentAvatarFileId = getUser(userId)?.avatarId
         if (currentAvatarFileId != null) deleteAvatarFile(currentAvatarFileId)
-        val fileId = fileRepository.putOrUpdateUserAvatarFile(userId, imageByteArray)
-        return userRepository.putOrUpdateUserAvatar(userId, fileId)
+        val fileId = filesRepository.putOrUpdateUserAvatarFile(userId, imageByteArray)
+        return usersRepository.putOrUpdateUserAvatar(userId, fileId)
     }
 
     fun deleteAvatarFile(fileId: Uuid): Boolean {
-        return fileRepository.deleteUserAvatarFile(fileId)
+        return filesRepository.deleteUserAvatarFile(fileId)
     }
 }
