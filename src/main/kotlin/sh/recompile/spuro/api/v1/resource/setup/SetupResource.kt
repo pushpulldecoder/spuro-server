@@ -2,14 +2,12 @@ package sh.recompile.spuro.api.v1.resource.setup
 
 import com.auth0.jwt.JWT
 import com.auth0.jwt.algorithms.Algorithm
+import dev.zacsweers.metro.Inject
 import io.klogging.noCoLogger
 import io.ktor.http.*
 import io.ktor.server.auth.*
 import io.ktor.server.resources.*
 import io.ktor.server.routing.*
-import org.koin.core.component.KoinComponent
-import org.koin.core.component.inject
-import org.koin.ktor.ext.inject
 import sh.recompile.spuro.api.v1.ApiResponse
 import sh.recompile.spuro.api.v1.ApiV1
 import sh.recompile.spuro.api.v1.respond
@@ -28,11 +26,12 @@ import java.util.*
 import kotlin.uuid.ExperimentalUuidApi
 
 
-class SetupResource : ApiV1(), KoinComponent {
+@Inject
+class SetupResource(
+    private val appConfig: AppConfig,
+    private val usersManager: UsersManager
+) : ApiV1() {
     private val logger = noCoLogger<SetupResource>()
-    val appConfig: AppConfig by inject()
-
-    val usersManager: UsersManager by inject()
 
     fun ping(): ApiResponse<String> {
         return ApiResponse.Ok(status = HttpStatusCode.OK, data = "pong")
@@ -44,10 +43,22 @@ class SetupResource : ApiV1(), KoinComponent {
             ApiResponse.Ok(status = HttpStatusCode.Created, data = "User created")
         } catch (e: Exception) {
             logger.error(e)
-            when(e) {
-                is UserEmailAlreadyExistsException -> ApiResponse.Error(status = HttpStatusCode.Conflict, errorMessage = e.message)
-                is UserNameAlreadyExistsException -> ApiResponse.Error(status = HttpStatusCode.Conflict, errorMessage = e.message)
-                is UserRepositoryException -> ApiResponse.Error(status = HttpStatusCode.UnprocessableEntity, errorMessage = "Unknown error")
+            when (e) {
+                is UserEmailAlreadyExistsException -> ApiResponse.Error(
+                    status = HttpStatusCode.Conflict,
+                    errorMessage = e.message
+                )
+
+                is UserNameAlreadyExistsException -> ApiResponse.Error(
+                    status = HttpStatusCode.Conflict,
+                    errorMessage = e.message
+                )
+
+                is UserRepositoryException -> ApiResponse.Error(
+                    status = HttpStatusCode.UnprocessableEntity,
+                    errorMessage = "Unknown error"
+                )
+
                 else -> ApiResponse.Error(status = HttpStatusCode.InternalServerError, errorMessage = "Unknown error")
             }
         }
@@ -67,29 +78,31 @@ class SetupResource : ApiV1(), KoinComponent {
 
         return ApiResponse.Ok(status = HttpStatusCode.OK, data = token)
     }
-}
 
-@OptIn(ExperimentalUuidApi::class)
-fun Route.setupResource() {
-    val setupResource: SetupResource by inject()
+    @OptIn(ExperimentalUuidApi::class)
+    context(route: Route)
+    override fun buildRoute() {
+        with(route) {
 
-    get<SetupRoute.Ping> {
-        val response = setupResource.ping()
-        call.respond(apiResponse = response)
-    }
-
-    post<SetupRoute.Register, SetupRequest.Register> { _, request ->
-        val response = setupResource.register(request = request)
-        call.respond(apiResponse = response)
-    }
-
-    authenticate(SpuroAuthenticator.AUTH_BASIC) {
-        get<SetupRoute.Login> {
-            setupResource.onAuthenticate(
-                checkAccessCondition = { true }
-            ) {
-                val response = setupResource.login()
+            get<SetupRoute.Ping> {
+                val response = this@SetupResource.ping()
                 call.respond(apiResponse = response)
+            }
+
+            post<SetupRoute.Register, SetupRequest.Register> { _, request ->
+                val response = this@SetupResource.register(request = request)
+                call.respond(apiResponse = response)
+            }
+
+            authenticate(SpuroAuthenticator.AUTH_BASIC) {
+                get<SetupRoute.Login> {
+                    this@SetupResource.onAuthenticate(
+                        checkAccessCondition = { true }
+                    ) {
+                        val response = this@SetupResource.login()
+                        call.respond(apiResponse = response)
+                    }
+                }
             }
         }
     }

@@ -1,14 +1,11 @@
 package sh.recompile.spuro.api.v1.resource.points
 
+import dev.zacsweers.metro.Inject
 import io.klogging.noCoLogger
 import io.ktor.http.*
 import io.ktor.server.auth.*
 import io.ktor.server.resources.*
 import io.ktor.server.routing.*
-import io.ktor.utils.io.*
-import org.koin.core.component.KoinComponent
-import org.koin.core.component.inject
-import org.koin.ktor.ext.inject
 import sh.recompile.spuro.api.v1.ApiResponse
 import sh.recompile.spuro.api.v1.ApiV1
 import sh.recompile.spuro.api.v1.ResourcePermission
@@ -30,10 +27,12 @@ import kotlin.uuid.ExperimentalUuidApi
 
 
 @OptIn(ExperimentalUuidApi::class)
-class PointsResource : ApiV1(), KoinComponent {
+@Inject
+class PointsResource(
+    private val pointsManager: PointsManager,
+    private val geocoderService: GeocoderService
+) : ApiV1() {
     val logger = noCoLogger<PointsResource>()
-    val pointsManager: PointsManager by inject()
-    val geocoderService: GeocoderService by inject()
 
     context(userPrincipal: UserPrincipal.Authorized)
     fun getRawPointsWithinDateRange4User(
@@ -120,46 +119,49 @@ class PointsResource : ApiV1(), KoinComponent {
             return ApiResponse.Error(status = HttpStatusCode.BadRequest, errorMessage = "Unable to process request")
         }
     }
-}
 
-@OptIn(InternalAPI::class)
-fun Route.pointsResource() {
-    val pointsResource: PointsResource by inject()
-    val logger = noCoLogger<PointsResource>()
-
-    authenticate(SpuroAuthenticator.AUTH_JWT, SpuroAuthenticator.AUTH_API_KEY) {
-        get<PointsRoute> { request ->
-            pointsResource.onAuthenticate(
-                checkAccessCondition = { userPrincipal -> ResourcePermission.PointsRoute.Raw.id in userPrincipal.permissions }
-            ) {
-                val apiResponse = pointsResource.getRawPointsWithinDateRange4User(
-                    start = request.start,
-                    end = request.end,
-                    type = "json",
+    context(route: Route)
+    override fun buildRoute() {
+        with(route) {
+            authenticate(SpuroAuthenticator.AUTH_JWT, SpuroAuthenticator.AUTH_API_KEY) {
+                get<PointsRoute> { request ->
+                    this@PointsResource.onAuthenticate(
+                        checkAccessCondition = { userPrincipal -> ResourcePermission.PointsRoute.Raw.id in userPrincipal.permissions }
+                    ) {
+                        val apiResponse = this@PointsResource.getRawPointsWithinDateRange4User(
+                            start = request.start,
+                            end = request.end,
+                            type = "json",
 //                    page = request.page,
-                    page = 0,
+                            page = 0,
 //                    pageSize = request.pageSize,
-                    pageSize = 10000,
-                )
-                call.respond(apiResponse = apiResponse)
-            }
-        }
+                            pageSize = 10000,
+                        )
+                        call.respond(apiResponse = apiResponse)
+                    }
+                }
 
-        get<PointsRoute.PointsCountDate> { request ->
-            pointsResource.onAuthenticate(
-                checkAccessCondition = { userPrincipal -> ResourcePermission.PointsRoute.PointsRouteCountDateGet.id in userPrincipal.permissions }
-            ) {
-                val apiResponse = pointsResource.countPointsByDate4User(start = request.start, end = request.end, offset = request.offset)
-                call.respond(apiResponse = apiResponse)
-            }
-        }
+                get<PointsRoute.PointsCountDate> { request ->
+                    this@PointsResource.onAuthenticate(
+                        checkAccessCondition = { userPrincipal -> ResourcePermission.PointsRoute.PointsRouteCountDateGet.id in userPrincipal.permissions }
+                    ) {
+                        val apiResponse = this@PointsResource.countPointsByDate4User(
+                            start = request.start,
+                            end = request.end,
+                            offset = request.offset
+                        )
+                        call.respond(apiResponse = apiResponse)
+                    }
+                }
 
-        get<PointsRoute.Live> { request ->
-            pointsResource.onAuthenticate(
-                checkAccessCondition = { userPrincipal -> ResourcePermission.PointsRoute.PointsRouteLive.id in userPrincipal.permissions }
-            ) {
-                val apiResponse = pointsResource.getLiveLocation4User()
-                call.respond(apiResponse)
+                get<PointsRoute.Live> { request ->
+                    this@PointsResource.onAuthenticate(
+                        checkAccessCondition = { userPrincipal -> ResourcePermission.PointsRoute.PointsRouteLive.id in userPrincipal.permissions }
+                    ) {
+                        val apiResponse = this@PointsResource.getLiveLocation4User()
+                        call.respond(apiResponse)
+                    }
+                }
             }
         }
     }

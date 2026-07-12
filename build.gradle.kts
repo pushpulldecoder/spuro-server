@@ -14,6 +14,7 @@ plugins {
     alias(libs.plugins.kotlinx.rpc.plugin)
     alias(libs.plugins.com.gradleup.shadow)
     alias(libs.plugins.org.flywaydb)
+    alias(libs.plugins.di.metro)
 }
 
 ktor {
@@ -87,10 +88,6 @@ dependencies {
     implementation(libs.ktor.client)
     implementation(libs.ktor.client.content.negotiation)
 
-//    Koin
-    implementation(libs.koin.ktor)
-//    implementation(libs.koin.logger.slf4j)
-
 //    Exposed
     implementation(libs.postgresql)
     implementation(libs.h2)
@@ -106,7 +103,6 @@ dependencies {
     implementation(libs.exposed.kotlin.datetime)
     implementation(libs.hikari)
     implementation(libs.org.flyway)
-    implementation("io.insert-koin:koin-logger-slf4j:4.1.2-Beta1")
     implementation("io.ktor:ktor-server-forwarded-header:3.4.0")
     testImplementation(libs.junit.jupiter)
     runtimeOnly(libs.org.flyway.postgresql)

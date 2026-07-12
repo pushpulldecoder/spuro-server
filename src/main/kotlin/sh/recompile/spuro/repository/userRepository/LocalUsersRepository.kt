@@ -1,5 +1,6 @@
 package sh.recompile.spuro.repository.userRepository
 
+import dev.zacsweers.metro.Inject
 import io.klogging.noCoLogger
 import org.jetbrains.exposed.v1.core.eq
 import org.jetbrains.exposed.v1.exceptions.ExposedSQLException
@@ -14,6 +15,7 @@ import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
 @OptIn(ExperimentalUuidApi::class)
+@Inject
 class LocalUsersRepository(private val database: Database) : IUsersRepository {
     private val logger = noCoLogger<LocalUsersRepository>()
 

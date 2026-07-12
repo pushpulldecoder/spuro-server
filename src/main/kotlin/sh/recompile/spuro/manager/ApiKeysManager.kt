@@ -1,8 +1,7 @@
 package sh.recompile.spuro.manager
 
+import dev.zacsweers.metro.Inject
 import io.klogging.noCoLogger
-import org.koin.core.component.KoinComponent
-import org.koin.core.component.inject
 import sh.recompile.spuro.database.model.ApiKeyEntity
 import sh.recompile.spuro.database.model.UserEntity
 import sh.recompile.spuro.extensions.Alice
@@ -12,10 +11,11 @@ import kotlin.uuid.Uuid
 
 
 @OptIn(ExperimentalUuidApi::class)
-class ApiKeysManager : KoinComponent {
+@Inject
+class ApiKeysManager(
+    private val apiKeysRepository: IApiKeysRepository,
+) {
     private val logger = noCoLogger<ApiKeysManager>()
-
-    val apiKeysRepository: IApiKeysRepository by inject()
 
     /**
      * @throws ApiKeyNameConflictException Api [keyName] already exists

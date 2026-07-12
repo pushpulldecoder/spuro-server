@@ -1,9 +1,8 @@
 package sh.recompile.spuro.manager
 
-import org.koin.core.component.KoinComponent
-import org.koin.core.component.inject
+import dev.zacsweers.metro.Inject
 import sh.recompile.spuro.database.model.PoiModel
-import sh.recompile.spuro.repository.poiRepository.IPoiRepository
+import sh.recompile.spuro.repository.poiRepository.IPoisRepository
 import sh.recompile.spuro.repository.pointsRepository.IPointsRepository
 import sh.recompile.spuro.repository.userRepository.IUsersRepository
 import kotlin.uuid.ExperimentalUuidApi
@@ -11,17 +10,17 @@ import kotlin.uuid.Uuid
 
 
 @OptIn(ExperimentalUuidApi::class)
-class PoisManager : KoinComponent {
-
-    val usersRepository: IUsersRepository by inject()
-    val pointsRepository: IPointsRepository by inject()
-    val geofenceRepository: IPoiRepository by inject()
-
+@Inject
+class PoisManager(
+    private val usersRepository: IUsersRepository,
+    private val pointsRepository: IPointsRepository,
+    private val poisRepository: IPoisRepository,
+) {
     fun putPoi(userId: Uuid, poiModel: PoiModel.New) {
-        geofenceRepository.putPoi(userId, poiModel)
+        poisRepository.putPoi(userId, poiModel)
     }
 
     fun getPoi(userId: Uuid): List<PoiModel> {
-        return geofenceRepository.getAllPoi(userId)
+        return poisRepository.getAllPoi(userId)
     }
 }

@@ -1,20 +1,19 @@
 package sh.recompile.spuro.module.notinatim
 
-import io.ktor.client.HttpClient
-import io.ktor.client.call.body
-import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
-import io.ktor.client.request.get
-import io.ktor.client.statement.request
-import io.ktor.http.URLProtocol
-import io.ktor.http.parameters
-import io.ktor.http.path
-import io.ktor.serialization.kotlinx.json.json
+import dev.zacsweers.metro.Inject
+import io.ktor.client.*
+import io.ktor.client.call.*
+import io.ktor.client.plugins.contentnegotiation.*
+import io.ktor.client.request.*
+import io.ktor.client.statement.*
+import io.ktor.http.*
+import io.ktor.serialization.kotlinx.json.*
 import kotlinx.serialization.json.Json
-import org.koin.core.component.KoinComponent
 import sh.recompile.spuro.module.notinatim.nominatimResponse.ReverseGeocodeResponse
 
 
-class NominatimApi : KoinComponent {
+@Inject
+class NominatimApi {
 
     private val client = HttpClient {
         install(ContentNegotiation) {

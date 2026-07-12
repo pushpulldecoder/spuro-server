@@ -1,13 +1,11 @@
 package sh.recompile.spuro.api.v1.resource.pois
 
+import dev.zacsweers.metro.Inject
 import io.klogging.noCoLogger
 import io.ktor.http.*
 import io.ktor.server.auth.*
 import io.ktor.server.resources.*
 import io.ktor.server.routing.*
-import io.ktor.utils.io.*
-import org.koin.core.component.KoinComponent
-import org.koin.core.component.inject
 import sh.recompile.spuro.api.v1.ApiResponse
 import sh.recompile.spuro.api.v1.ApiV1
 import sh.recompile.spuro.api.v1.pagination.PageMetaInfo
@@ -21,9 +19,11 @@ import sh.recompile.spuro.manager.PoisManager
 import kotlin.uuid.ExperimentalUuidApi
 
 
-class PoiResource : ApiV1(), KoinComponent {
-    val logger = noCoLogger<PoiResource>()
-    val poisManager: PoisManager by inject()
+@Inject
+class PoisResource(
+    private val poisManager: PoisManager
+) : ApiV1() {
+    val logger = noCoLogger<PoisResource>()
 
     @OptIn(ExperimentalUuidApi::class)
     context(userPrincipal: UserPrincipal.Authorized)
@@ -48,29 +48,28 @@ class PoiResource : ApiV1(), KoinComponent {
         )
         return ApiResponse.Ok(status = HttpStatusCode.OK, data = getPoisPageModel)
     }
-}
 
-@OptIn(InternalAPI::class)
-fun Route.poiResource() {
-    val logger = noCoLogger<PoiResource>()
-    val poiResource = PoiResource()
+    context(route: Route)
+    override fun buildRoute() {
+        with(route) {
+            authenticate(SpuroAuthenticator.AUTH_JWT, SpuroAuthenticator.AUTH_API_KEY) {
+                post<PoisRoute, PostPoiModel> { _, data ->
+                    this@PoisResource.onAuthenticate(
+                        checkAccessCondition = { true }
+                    ) {
+                        val apiResponse = this@PoisResource.putPoi(data)
+                        call.respond(apiResponse = apiResponse)
+                    }
+                }
 
-    authenticate(SpuroAuthenticator.AUTH_JWT, SpuroAuthenticator.AUTH_API_KEY) {
-        post<PoisRoute, PostPoiModel> { _, data ->
-            poiResource.onAuthenticate(
-                checkAccessCondition = { true }
-            ) {
-                val apiResponse = poiResource.putPoi(data)
-                call.respond(apiResponse = apiResponse)
-            }
-        }
-
-        get<PoisRoute> {
-            poiResource.onAuthenticate(
-                checkAccessCondition = { true }
-            ) {
-                val apiResponse = poiResource.getAllPoi()
-                call.respond(apiResponse = apiResponse)
+                get<PoisRoute> {
+                    this@PoisResource.onAuthenticate(
+                        checkAccessCondition = { true }
+                    ) {
+                        val apiResponse = this@PoisResource.getAllPoi()
+                        call.respond(apiResponse = apiResponse)
+                    }
+                }
             }
         }
     }

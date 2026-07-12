@@ -3,8 +3,7 @@ package sh.recompile.spuro.manager
 import com.fleeksoft.ksoup.Ksoup
 import com.fleeksoft.ksoup.nodes.Document
 import com.fleeksoft.ksoup.parser.Parser
-import org.koin.core.component.KoinComponent
-import org.koin.core.component.inject
+import dev.zacsweers.metro.Inject
 import sh.recompile.spuro.api.v1.UnprocessableEntity
 import sh.recompile.spuro.model.ingestable.adaptor.GpxTrackPoint2IngestablePointAdaptor
 import sh.recompile.spuro.repository.pointsRepository.IPointsRepository
@@ -13,8 +12,10 @@ import kotlin.uuid.Uuid
 
 
 @OptIn(ExperimentalUuidApi::class)
-class ImportsManager : KoinComponent {
-    val pointsRepository: IPointsRepository by inject()
+@Inject
+class ImportsManager(
+    private val pointsRepository: IPointsRepository
+) {
 
     fun importFromGpsLoggerGpx(userId: Uuid, dataByteArray: ByteArray, beacon: String?): Result<Unit> {
         try {

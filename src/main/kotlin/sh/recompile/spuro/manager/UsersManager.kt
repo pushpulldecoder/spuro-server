@@ -1,7 +1,6 @@
 package sh.recompile.spuro.manager
 
-import org.koin.core.component.KoinComponent
-import org.koin.core.component.inject
+import dev.zacsweers.metro.Inject
 import sh.recompile.spuro.database.model.UserEntity
 import sh.recompile.spuro.repository.fileRepository.IFilesRepository
 import sh.recompile.spuro.repository.userRepository.IUsersRepository
@@ -10,11 +9,11 @@ import kotlin.uuid.Uuid
 
 
 @OptIn(ExperimentalUuidApi::class)
-class UsersManager : KoinComponent {
-
-    val usersRepository: IUsersRepository by inject()
-    val filesRepository: IFilesRepository by inject()
-
+@Inject
+class UsersManager(
+    private val usersRepository: IUsersRepository,
+    private val filesRepository: IFilesRepository,
+) {
     fun getUser(id: Uuid): UserEntity? {
         return usersRepository.getUser(id)
     }

@@ -1,13 +1,11 @@
 package sh.recompile.spuro.api.v1.resource.beacon
 
+import dev.zacsweers.metro.Inject
 import io.klogging.noCoLogger
 import io.ktor.http.*
 import io.ktor.server.auth.*
 import io.ktor.server.resources.*
 import io.ktor.server.routing.*
-import io.ktor.utils.io.*
-import org.koin.core.component.KoinComponent
-import org.koin.core.component.inject
 import sh.recompile.spuro.api.v1.ApiResponse
 import sh.recompile.spuro.api.v1.ApiV1
 import sh.recompile.spuro.api.v1.ResourcePermission
@@ -22,9 +20,11 @@ import kotlin.uuid.ExperimentalUuidApi
 
 
 @OptIn(ExperimentalUuidApi::class)
-class BeaconResource : ApiV1(), KoinComponent {
+@Inject
+class BeaconResource(
+    private val pointsManager: PointsManager
+) : ApiV1() {
     val logger = noCoLogger<BeaconResource>()
-    val pointsManager: PointsManager by inject()
 
     context(userPrincipal: UserPrincipal.Authorized)
     fun postGpsLoggerMessage4User(gpsLoggerMessageModel: GpsLoggerMessageModel): ApiResponse<Unit> {
@@ -42,22 +42,22 @@ class BeaconResource : ApiV1(), KoinComponent {
 
         return ApiResponse.Ok(status = HttpStatusCode.OK, data = Unit)
     }
-}
 
-@OptIn(InternalAPI::class)
-fun Route.beaconResource() {
-    val logger = noCoLogger<BeaconResource>()
-    val beaconResource = BeaconResource()
-
-    authenticate(SpuroAuthenticator.AUTH_JWT, SpuroAuthenticator.AUTH_API_KEY) {
-        post<BeaconRoute.GpsLogger, GpsLoggerMessageModel> { _, data ->
-            beaconResource.onAuthenticate(
-                checkAccessCondition = { userPrincipal -> ResourcePermission.BeaconRoute.GpsLoggerPost.id in userPrincipal.permissions }
-            ) {
-                val apiResponse = beaconResource.postGpsLoggerMessage4User(data)
-                call.respond(apiResponse = apiResponse)
+    context(route: Route)
+    override fun buildRoute() {
+        with(route) {
+            authenticate(SpuroAuthenticator.AUTH_JWT, SpuroAuthenticator.AUTH_API_KEY) {
+                post<BeaconRoute.GpsLogger, GpsLoggerMessageModel> { _, data ->
+                    this@BeaconResource.onAuthenticate(
+                        checkAccessCondition = { userPrincipal -> ResourcePermission.BeaconRoute.GpsLoggerPost.id in userPrincipal.permissions }
+                    ) {
+                        val apiResponse = this@BeaconResource.postGpsLoggerMessage4User(data)
+                        call.respond(apiResponse = apiResponse)
+                    }
+                }
             }
         }
     }
 }
+
 

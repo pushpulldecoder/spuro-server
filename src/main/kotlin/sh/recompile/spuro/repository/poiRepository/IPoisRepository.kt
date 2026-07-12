@@ -6,7 +6,7 @@ import kotlin.uuid.Uuid
 
 
 @OptIn(ExperimentalUuidApi::class)
-interface IPoiRepository {
+interface IPoisRepository {
     fun putPoi(userId: Uuid, poiModel: PoiModel.New): Long
     fun getAllPoi(userId: Uuid): List<PoiModel>
 }

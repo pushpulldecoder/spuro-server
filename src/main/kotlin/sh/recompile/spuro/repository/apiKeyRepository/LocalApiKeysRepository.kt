@@ -1,5 +1,6 @@
 package sh.recompile.spuro.repository.apiKeyRepository
 
+import dev.zacsweers.metro.Inject
 import io.klogging.noCoLogger
 import org.jetbrains.exposed.v1.core.and
 import org.jetbrains.exposed.v1.core.eq
@@ -16,6 +17,7 @@ import kotlin.uuid.Uuid
 
 
 @OptIn(ExperimentalUuidApi::class)
+@Inject
 class LocalApiKeysRepository(private val database: Database) : IApiKeysRepository {
     private val logger = noCoLogger<LocalApiKeysRepository>()
 

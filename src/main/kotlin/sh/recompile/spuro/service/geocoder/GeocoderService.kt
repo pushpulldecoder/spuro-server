@@ -1,17 +1,16 @@
 package sh.recompile.spuro.service.geocoder
 
-import io.jenetics.jpx.Latitude
+import dev.zacsweers.metro.Inject
 import kotlinx.coroutines.delay
-import org.koin.core.component.KoinComponent
-import org.koin.core.component.inject
 import sh.recompile.spuro.module.notinatim.NominatimApi
 import sh.recompile.spuro.module.notinatim.nominatimResponse.ReverseGeocodeResponse
 import kotlin.time.Duration.Companion.seconds
 
 
-class GeocoderService: KoinComponent {
-    private val nominatimApi: NominatimApi by inject()
-
+@Inject
+class GeocoderService(
+    private val nominatimApi: NominatimApi
+) {
     private val cache = mutableMapOf<Pair<Double, Double>, ReverseGeocodeResponse>()
 
     suspend fun getAddress(

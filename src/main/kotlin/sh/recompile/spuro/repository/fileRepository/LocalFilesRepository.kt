@@ -5,6 +5,7 @@ import com.sksamuel.scrimage.nio.JpegWriter
 import com.sksamuel.scrimage.nio.PngWriter
 import de.stefan_oltmann.kim.Kim
 import de.stefan_oltmann.kim.model.MediaFormat
+import dev.zacsweers.metro.Inject
 import io.klogging.noCoLogger
 import sh.recompile.spuro.application.AppConfig
 import java.io.File
@@ -13,6 +14,7 @@ import kotlin.uuid.Uuid
 
 
 @OptIn(ExperimentalUuidApi::class)
+@Inject
 class LocalFilesRepository(private val appConfig: AppConfig) : IFilesRepository {
 
     val logger = noCoLogger<LocalFilesRepository>()

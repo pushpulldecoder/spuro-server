@@ -1,5 +1,6 @@
 package sh.recompile.spuro.repository.pointsRepository
 
+import dev.zacsweers.metro.Inject
 import io.klogging.noCoLogger
 import kotlinx.datetime.LocalDate
 import org.jetbrains.exposed.v1.core.*
@@ -24,6 +25,7 @@ import kotlin.uuid.Uuid
 
 
 @OptIn(ExperimentalUuidApi::class)
+@Inject
 class LocalPointsRepository(private val database: Database) : IPointsRepository {
     private val logger = noCoLogger<LocalPointsRepository>()
 

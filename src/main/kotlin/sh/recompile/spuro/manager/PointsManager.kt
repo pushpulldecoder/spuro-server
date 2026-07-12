@@ -1,8 +1,7 @@
 package sh.recompile.spuro.manager
 
+import dev.zacsweers.metro.Inject
 import kotlinx.datetime.LocalDate
-import org.koin.core.component.KoinComponent
-import org.koin.core.component.inject
 import sh.recompile.spuro.api.v1.pagination.PageMetaInfo
 import sh.recompile.spuro.api.v1.resource.points.requestModel.GetPointsModel
 import sh.recompile.spuro.extensions.time.TimeRange
@@ -17,9 +16,11 @@ import kotlin.uuid.Uuid
 
 
 @OptIn(ExperimentalUuidApi::class)
-class PointsManager : KoinComponent {
-    val usersRepository: IUsersRepository by inject()
-    val pointsRepository: IPointsRepository by inject()
+@Inject
+class PointsManager(
+    private val usersRepository: IUsersRepository,
+    private val pointsRepository: IPointsRepository
+) {
 
     fun putPointUnprocessed(ingestablePoint: IngestablePoint) {
         pointsRepository.stagePoint(ingestablePoint)

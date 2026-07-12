@@ -41,6 +41,9 @@ abstract class ApiV1 {
         }
     }
 
+    context(route: Route)
+    abstract fun buildRoute()
+
     companion object {
         const val BASE_PATH = "/api/v1"
     }

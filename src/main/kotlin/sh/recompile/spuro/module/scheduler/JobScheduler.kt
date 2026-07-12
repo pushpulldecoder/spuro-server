@@ -1,12 +1,7 @@
 package sh.recompile.spuro.module.scheduler
 
-import org.koin.core.component.KoinComponent
-import org.quartz.*
-import org.quartz.CronScheduleBuilder.dailyAtHourAndMinute
-import org.quartz.impl.StdSchedulerFactory
 
-
-class JobScheduler() : KoinComponent {
+class JobScheduler() {
 
 //    private val factory: SchedulerFactory = StdSchedulerFactory()
 //    val scheduler: Scheduler? = factory.scheduler

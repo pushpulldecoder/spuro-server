@@ -1,5 +1,6 @@
 package sh.recompile.spuro.repository.poiRepository
 
+import dev.zacsweers.metro.Inject
 import net.postgis.jdbc.geometry.Polygon
 import org.jetbrains.exposed.v1.core.eq
 import org.jetbrains.exposed.v1.jdbc.Database
@@ -12,7 +13,8 @@ import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
 
-class LocalPoiRepository(private val database: Database) : IPoiRepository {
+@Inject
+class LocalPoisRepository(private val database: Database) : IPoisRepository {
 
     @OptIn(ExperimentalUuidApi::class)
     override fun putPoi(userId: Uuid, poiModel: PoiModel.New): Long {

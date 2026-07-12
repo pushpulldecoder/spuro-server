@@ -1,13 +1,11 @@
 package sh.recompile.spuro.api.v1.resource.user
 
+import dev.zacsweers.metro.Inject
 import io.klogging.noCoLogger
 import io.ktor.http.*
 import io.ktor.server.auth.*
 import io.ktor.server.resources.*
 import io.ktor.server.routing.*
-import org.koin.core.component.KoinComponent
-import org.koin.core.component.inject
-import org.koin.ktor.ext.inject
 import sh.recompile.spuro.api.v1.ApiResponse
 import sh.recompile.spuro.api.v1.ApiV1
 import sh.recompile.spuro.api.v1.ResourcePermission
@@ -23,12 +21,13 @@ import kotlin.uuid.ExperimentalUuidApi
 
 
 @OptIn(ExperimentalUuidApi::class)
-class UserResource : ApiV1(), KoinComponent {
+@Inject
+class UserResource(
+    private val appConfig: AppConfig,
+    private val usersManager: UsersManager,
+    private val apiKeysManager: ApiKeysManager
+) : ApiV1() {
     private val logger = noCoLogger<UserResource>()
-    val appConfig: AppConfig by inject()
-
-    val usersManager: UsersManager by inject()
-    val apiKeysManager: ApiKeysManager by inject()
 
     fun ping(): ApiResponse<String> {
         return ApiResponse.Ok(status = HttpStatusCode.OK, data = "pong")
@@ -91,58 +90,59 @@ class UserResource : ApiV1(), KoinComponent {
             }
         }
     }
-}
 
-fun Route.userResource() {
-    val userResource: UserResource by inject()
-    val logger = noCoLogger<UserResource>()
+    context(route: Route)
+    override fun buildRoute() {
+        val logger = noCoLogger<UserResource>()
 
-    authenticate(SpuroAuthenticator.AUTH_JWT, SpuroAuthenticator.AUTH_API_KEY) {
-        get<UserRoute.Ping> { path ->
-            userResource.onAuthenticate(
-                checkAccessCondition = { userPrincipal -> ResourcePermission.UserRoute.PingGet.id in userPrincipal.permissions }
-            ) {
-                val response = userResource.ping()
-                call.respond(apiResponse = response)
+        with(route) {
+            authenticate(SpuroAuthenticator.AUTH_JWT, SpuroAuthenticator.AUTH_API_KEY) {
+                get<UserRoute.Ping> { path ->
+                    this@UserResource.onAuthenticate(
+                        checkAccessCondition = { userPrincipal -> ResourcePermission.UserRoute.PingGet.id in userPrincipal.permissions }
+                    ) {
+                        val response = this@UserResource.ping()
+                        call.respond(apiResponse = response)
+                    }
+                }
+
+                get<UserRoute.Profile> {
+                    this@UserResource.onAuthenticate(
+                        checkAccessCondition = { userPrincipal -> ResourcePermission.UserRoute.ProfileGet.id in userPrincipal.permissions }
+                    ) {
+                        val response = this@UserResource.getProfile4User()
+                        call.respond(apiResponse = response)
+                    }
+                }
+
+                post<UserRoute.Avatar, ByteArray> { _, data ->
+                    this@UserResource.onAuthenticate(
+                        checkAccessCondition = { userPrincipal -> ResourcePermission.UserRoute.AvatarPost.id in userPrincipal.permissions }
+                    ) {
+                        val response = this@UserResource.updateAvatar4User(data = data)
+                        call.respond(apiResponse = response)
+                    }
+                }
             }
-        }
 
-        get<UserRoute.Profile> {
-            userResource.onAuthenticate(
-                checkAccessCondition = { userPrincipal -> ResourcePermission.UserRoute.ProfileGet.id in userPrincipal.permissions }
-            ) {
-                val response = userResource.getProfile4User()
-                call.respond(apiResponse = response)
+            post<UserRoute.ApiKey, UserResponse.ApiKeyPermissions> { _, keyPermissions ->
+                this@UserResource.onAuthenticate(
+                    checkAccessCondition = { true }
+                ) {
+                    val response = this@UserResource.createApiKey4User(keyPermissions = keyPermissions)
+                    call.respond(apiResponse = response)
+                }
             }
-        }
 
-        post<UserRoute.Avatar, ByteArray> { _, data ->
-            userResource.onAuthenticate(
-                checkAccessCondition = { userPrincipal -> ResourcePermission.UserRoute.AvatarPost.id in userPrincipal.permissions }
-            ) {
-                val response = userResource.updateAvatar4User(data = data)
-                call.respond(apiResponse = response)
+            delete<UserRoute.ApiKey.ApiKeyId> { apiKeyId ->
+                this@UserResource.onAuthenticate(
+                    checkAccessCondition = { true }
+                ) {
+                    val response = this@UserResource.deleteApiKey4User(keyName = apiKeyId.name)
+                    call.respond(apiResponse = response)
+                }
             }
         }
     }
-
-    authenticate(SpuroAuthenticator.AUTH_JWT, SpuroAuthenticator.AUTH_API_KEY) {
-        post<UserRoute.ApiKey, UserResponse.ApiKeyPermissions> { _, keyPermissions ->
-            userResource.onAuthenticate(
-                checkAccessCondition = { true }
-            ) {
-                val response = userResource.createApiKey4User(keyPermissions = keyPermissions)
-                call.respond(apiResponse = response)
-            }
-        }
-
-        delete<UserRoute.ApiKey.ApiKeyId> { apiKeyId ->
-            userResource.onAuthenticate(
-                checkAccessCondition = { true }
-            ) {
-                val response = userResource.deleteApiKey4User(keyName = apiKeyId.name)
-                call.respond(apiResponse = response)
-            }
-        }
-    }
 }
+

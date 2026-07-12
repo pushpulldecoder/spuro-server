@@ -1,13 +1,12 @@
 package sh.recompile.spuro.authenticator
 
+import dev.zacsweers.metro.Inject
 import io.klogging.noCoLogger
 import io.ktor.http.*
 import io.ktor.server.auth.*
 import io.ktor.server.auth.apikey.*
 import io.ktor.server.auth.jwt.*
 import io.ktor.server.response.*
-import org.koin.core.component.KoinComponent
-import org.koin.core.component.inject
 import sh.recompile.spuro.application.AppConfig
 import sh.recompile.spuro.manager.ApiKeysManager
 import sh.recompile.spuro.manager.UsersManager
@@ -15,13 +14,13 @@ import kotlin.uuid.ExperimentalUuidApi
 
 
 @OptIn(ExperimentalUuidApi::class)
-class SpuroAuthenticator() : KoinComponent {
+@Inject
+class SpuroAuthenticator(
+    val appConfig: AppConfig,
+    val usersManager: UsersManager,
+    val apiKeysManager: ApiKeysManager,
+) {
     private val logger = noCoLogger<SpuroAuthenticator>()
-
-    val appConfig: AppConfig by inject()
-
-    val usersManager: UsersManager by inject()
-    val apiKeysManager: ApiKeysManager by inject()
 
     fun basicValidator(authenticationConfig: AuthenticationConfig) {
         authenticationConfig.basic(name = AUTH_BASIC) {
