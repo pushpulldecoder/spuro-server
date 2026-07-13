@@ -47,6 +47,10 @@ flyway-version = "12.10.0"
 flywaydb-version = "12.11.0"
 metro-version = "1.3.0"
 junit-jupiter-version = "6.1.1"
+mockk-version = "1.14.11"
+assertj-arrow-core-version = "2.0.0"
+kotest-version = "6.2.2"
+kotest-plugin-version = "6.2.2"
 
 [libraries]
 
@@ -158,15 +162,27 @@ logback-classic = { module = "ch.qos.logback:logback-classic", version.ref = "lo
 
 kotlin-test-junit = { module = "org.jetbrains.kotlin:kotlin-test-junit", version.ref = "kotlin-version" }
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin-version" }
-junit-jupiter = { group = "org.junit.jupiter", name = "junit-jupiter", version.ref = "junit-jupiter-version" }
+junit-bom = { group = "org.junit", name = "junit-bom", version.ref = "junit-jupiter-version" }
+junit-jupiter = { group = "org.junit.jupiter", name = "junit-jupiter" }
+junit-jupiter-api = { module = "org.junit.jupiter:junit-jupiter-api" }
+junit-jupiter-params = { module = "org.junit.jupiter:junit-jupiter-params"}
+junit-jupiter-engine = { module = "org.junit.jupiter:junit-jupiter-engine"}
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+mockk = { module = "io.mockk:mockk", version.ref = "mockk-version" }
+assertj-arrow-core = { module = "in.rcard:assertj-arrow-core", version.ref = "assertj-arrow-core-version" }
+
+#io-kotest-assertions = { group = "io.kotest", name = "kotest-assertions-core", version.ref = "kotest-version" }
+#io-kotest-property = { group = "io.kotest", name = "kotest-property", version.ref = "kotest-version" }
+#io-kotest-runner-junit5 = { group = "io.kotest", name = "kotest-runner-junit5", version.ref = "kotest-version" }
+
 
 [plugins]
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin-version" }
-kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin-version" }
 ktor = { id = "io.ktor.plugin", version.ref = "ktor-version" }
 kotlin-plugin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin-version" }
 #kotlinx-rpc-plugin = { id = "org.jetbrains.kotlinx.rpc.plugin", version.ref = "kotlinx-rpc" }
 com-gradleup-shadow = { id = "com.gradleup.shadow", version.ref = "gradle-up-version" }
 org-flywaydb = { id = "org.flywaydb.flyway", version.ref = "flywaydb-version" }
 di-metro = { id = "dev.zacsweers.metro", version.ref = "metro-version" }
+#io-kotest = { id = "io.kotest", version.ref = "kotest-plugin-version" }
 

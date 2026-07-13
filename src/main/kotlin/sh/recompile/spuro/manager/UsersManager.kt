@@ -18,7 +18,7 @@ import kotlin.uuid.Uuid
 @OptIn(ExperimentalUuidApi::class)
 @Inject
 class UsersManager(
-    val usersRepository: IUsersRepository,
+    private val usersRepository: IUsersRepository,
     private val filesRepository: IFilesRepository,
 ) {
 

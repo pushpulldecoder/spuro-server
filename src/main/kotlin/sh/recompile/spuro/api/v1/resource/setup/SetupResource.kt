@@ -34,7 +34,7 @@ class SetupResource(
 
     fun ping(): ApiResponse<String> = ApiResponse.Ok(status = HttpStatusCode.OK, data = "pong")
 
-    fun register(request: SetupRequest.Register) = fold(
+    fun register(request: SetupRequest.Register): ApiResponse<String> = fold(
         block = { usersManager.putUser(request.username, request.email, request.password) },
         recover = { error: PutUserError ->
             when (error) {

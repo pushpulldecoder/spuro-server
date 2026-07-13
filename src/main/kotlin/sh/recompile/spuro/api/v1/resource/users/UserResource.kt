@@ -1,4 +1,4 @@
-package sh.recompile.spuro.api.v1.resource.user
+package sh.recompile.spuro.api.v1.resource.users
 
 import arrow.core.raise.fold
 import dev.zacsweers.metro.Inject
@@ -37,7 +37,7 @@ class UserResource(
 
     context(userPrincipal: UserPrincipal.Authorized)
     fun getProfile4User(): ApiResponse<UserResponse.Profile> = fold(
-        block = { usersManager.usersRepository.getUser(userPrincipal.userId) },
+        block = { usersManager.getUser(userPrincipal.userId) },
         recover = { e: GetUserError -> ApiResponse.Error(status = HttpStatusCode.NotFound, errorMessage = "User not found") },
         transform = { userEntity ->
             val profile = UserResponse.Profile(

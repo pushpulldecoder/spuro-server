@@ -15,6 +15,7 @@ plugins {
     alias(libs.plugins.com.gradleup.shadow)
     alias(libs.plugins.org.flywaydb)
     alias(libs.plugins.di.metro)
+//    alias(libs.plugins.io.kotest)
 }
 
 ktor {
@@ -57,10 +58,8 @@ dependencies {
     implementation(libs.kotlinx.coroutines.reactor)
 
 //    Arrow kt
-    implementation(platform("io.arrow-kt:arrow-stack:2.2.3"))
-    // no versions on libraries
-    implementation("io.arrow-kt:arrow-core")
-    implementation("io.arrow-kt:arrow-fx-coroutines")
+    implementation(libs.arrow.core)
+    implementation(libs.arrow.fx.coroutines)
 
 //    Ktor
     implementation(libs.ktor.server.core)
@@ -109,8 +108,17 @@ dependencies {
     implementation(libs.exposed.kotlin.datetime)
     implementation(libs.hikari)
     implementation(libs.org.flyway)
-    implementation("io.ktor:ktor-server-forwarded-header:3.4.0")
+
+    testImplementation(platform(libs.junit.bom))
     testImplementation(libs.junit.jupiter)
+    testImplementation(libs.junit.jupiter.api)
+    testImplementation(libs.junit.jupiter.params)
+    testImplementation(libs.junit.jupiter.engine)
+    testImplementation(libs.junit.platform.launcher)
+    testImplementation(libs.mockk)
+    testImplementation(libs.assertj.arrow.core)
+
+
     runtimeOnly(libs.org.flyway.postgresql)
 
     implementation(libs.locationtech.jts)
@@ -152,12 +160,20 @@ dependencies {
 //    implementation(libs.logback.classic)
     implementation(libs.ktor.server.config.yaml)
     testImplementation(libs.ktor.server.test.host)
-    testImplementation(libs.kotlin.test.junit)
+//    testImplementation(libs.kotlin.test.junit)
     testImplementation(libs.kotlin.test)
+
+//    testImplementation(libs.io.kotest.assertions)
+//    testImplementation(libs.io.kotest.property)
+//    testImplementation(libs.io.kotest.runner.junit5)
 }
 
 configurations.all {
     exclude("ch.qos.logback")
+}
+
+tasks.withType<Test>().configureEach {
+    useJUnitPlatform()
 }
 
 // TODO: Gradle doesn't generate accessors for this use case, so we can't call `tasks.shadowJar` directly like the other examples.

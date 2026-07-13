@@ -1,4 +1,4 @@
-package sh.recompile.spuro.api.v1.resource.beacon
+package sh.recompile.spuro.api.v1.resource.beacons
 
 import dev.zacsweers.metro.Inject
 import io.klogging.noCoLogger
@@ -21,10 +21,10 @@ import kotlin.uuid.ExperimentalUuidApi
 
 @OptIn(ExperimentalUuidApi::class)
 @Inject
-class BeaconResource(
+class BeaconsResource(
     private val pointsManager: PointsManager
 ) : ApiV1() {
-    val logger = noCoLogger<BeaconResource>()
+    val logger = noCoLogger<BeaconsResource>()
 
     context(userPrincipal: UserPrincipal.Authorized)
     fun postGpsLoggerMessage4User(gpsLoggerMessageModel: GpsLoggerMessageModel): ApiResponse<Unit> {
@@ -47,11 +47,11 @@ class BeaconResource(
     override fun buildRoute() {
         with(route) {
             authenticate(SpuroAuthenticator.AUTH_JWT, SpuroAuthenticator.AUTH_API_KEY) {
-                post<BeaconRoute.GpsLogger, GpsLoggerMessageModel> { _, data ->
-                    this@BeaconResource.onAuthenticate(
+                post<BeaconsRoute.GpsLogger, GpsLoggerMessageModel> { _, data ->
+                    this@BeaconsResource.onAuthenticate(
                         checkAccessCondition = { userPrincipal -> ResourcePermission.BeaconRoute.GpsLoggerPost.id in userPrincipal.permissions }
                     ) {
-                        val apiResponse = this@BeaconResource.postGpsLoggerMessage4User(data)
+                        val apiResponse = this@BeaconsResource.postGpsLoggerMessage4User(data)
                         call.respond(apiResponse = apiResponse)
                     }
                 }

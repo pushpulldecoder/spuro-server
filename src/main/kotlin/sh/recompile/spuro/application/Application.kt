@@ -200,7 +200,7 @@ class Spuro : CliktCommand() {
 
             appGraph.setupResource.buildRoute()
             appGraph.userResource.buildRoute()
-            appGraph.beaconResource.buildRoute()
+            appGraph.beaconsResource.buildRoute()
             appGraph.pointsResource.buildRoute()
             appGraph.poisResource.buildRoute()
             appGraph.importsResource.buildRoute()
