@@ -1,5 +1,6 @@
 package sh.recompile.spuro.repository.fileRepository
 
+import arrow.core.raise.context.Raise
 import com.sksamuel.scrimage.ImmutableImage
 import com.sksamuel.scrimage.nio.JpegWriter
 import com.sksamuel.scrimage.nio.PngWriter
@@ -8,6 +9,7 @@ import de.stefan_oltmann.kim.model.MediaFormat
 import dev.zacsweers.metro.Inject
 import io.klogging.noCoLogger
 import sh.recompile.spuro.application.AppConfig
+import sh.recompile.spuro.repository.fileRepository.filesRepositoryError.UpsertAvatarError
 import java.io.File
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
@@ -32,9 +34,10 @@ class LocalFilesRepository(private val appConfig: AppConfig) : IFilesRepository 
     }
 
 
-    override fun putOrUpdateUserAvatarFile(userId: Uuid, imageByteArray: ByteArray): Uuid {
+    context(error: Raise<UpsertAvatarError>)
+    override fun upsertUserAvatarFile(userId: Uuid, imageByteArray: ByteArray): Uuid {
         val metadata = Kim.readMetadata(bytes = imageByteArray)
-        when (metadata?.mediaFormat) {
+        return when (metadata?.mediaFormat) {
             MediaFormat.PNG -> {
                 val newAvatarId = Uuid.random()
 
@@ -42,7 +45,7 @@ class LocalFilesRepository(private val appConfig: AppConfig) : IFilesRepository 
                 val avatarFile = File(avatarDir, newAvatarId.toString())
                 image.output(PngWriter.NoCompression, avatarFile)
 
-                return newAvatarId
+                newAvatarId
             }
 
             MediaFormat.JPEG -> {
@@ -52,11 +55,10 @@ class LocalFilesRepository(private val appConfig: AppConfig) : IFilesRepository 
                 val avatarFile = File(avatarDir, newAvatarId.toString())
                 image.output(JpegWriter.Default, avatarFile)
 
-                return newAvatarId
-
+                newAvatarId
             }
 
-            else -> throw UnknownFileTypeException("Unknown image format. Upload jpeg or png file")
+            else -> error.raise(UpsertAvatarError.FileTypeError)
         }
     }
 

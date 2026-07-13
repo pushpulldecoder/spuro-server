@@ -9,7 +9,7 @@ import sh.recompile.spuro.model.gpxModel.WayPointType
 import sh.recompile.spuro.model.gpxModel.buildWayPointType
 import sh.recompile.spuro.model.ingestable.IngestablePoint
 import sh.recompile.spuro.repository.pointsRepository.IPointsRepository
-import sh.recompile.spuro.repository.userRepository.IUsersRepository
+import sh.recompile.spuro.repository.usersRepository.IUsersRepository
 import java.time.OffsetDateTime
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid

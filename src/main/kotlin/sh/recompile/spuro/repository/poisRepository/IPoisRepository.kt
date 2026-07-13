@@ -1,4 +1,4 @@
-package sh.recompile.spuro.repository.poiRepository
+package sh.recompile.spuro.repository.poisRepository
 
 import sh.recompile.spuro.database.model.PoiModel
 import kotlin.uuid.ExperimentalUuidApi

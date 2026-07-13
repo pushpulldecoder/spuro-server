@@ -19,12 +19,12 @@ import sh.recompile.spuro.repository.apiKeyRepository.IApiKeysRepository
 import sh.recompile.spuro.repository.apiKeyRepository.LocalApiKeysRepository
 import sh.recompile.spuro.repository.fileRepository.IFilesRepository
 import sh.recompile.spuro.repository.fileRepository.LocalFilesRepository
-import sh.recompile.spuro.repository.poiRepository.IPoisRepository
-import sh.recompile.spuro.repository.poiRepository.LocalPoisRepository
+import sh.recompile.spuro.repository.poisRepository.IPoisRepository
+import sh.recompile.spuro.repository.poisRepository.LocalPoisRepository
 import sh.recompile.spuro.repository.pointsRepository.IPointsRepository
 import sh.recompile.spuro.repository.pointsRepository.LocalPointsRepository
-import sh.recompile.spuro.repository.userRepository.IUsersRepository
-import sh.recompile.spuro.repository.userRepository.LocalUsersRepository
+import sh.recompile.spuro.repository.usersRepository.IUsersRepository
+import sh.recompile.spuro.repository.usersRepository.LocalUsersRepository
 import sh.recompile.spuro.service.geocoder.GeocoderService
 
 

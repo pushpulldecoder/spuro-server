@@ -1,5 +1,6 @@
 package sh.recompile.spuro.api.v1.resource.user
 
+import arrow.core.raise.fold
 import dev.zacsweers.metro.Inject
 import io.klogging.noCoLogger
 import io.ktor.http.*
@@ -16,7 +17,8 @@ import sh.recompile.spuro.authenticator.UserPrincipal
 import sh.recompile.spuro.manager.ApiKeysManager
 import sh.recompile.spuro.manager.UsersManager
 import sh.recompile.spuro.repository.apiKeyRepository.*
-import sh.recompile.spuro.repository.fileRepository.UnknownFileTypeException
+import sh.recompile.spuro.repository.fileRepository.filesRepositoryError.UpsertAvatarError
+import sh.recompile.spuro.repository.usersRepository.usersRepositoryError.GetUserError
 import kotlin.uuid.ExperimentalUuidApi
 
 
@@ -34,32 +36,33 @@ class UserResource(
     }
 
     context(userPrincipal: UserPrincipal.Authorized)
-    fun getProfile4User(): ApiResponse<UserResponse.Profile> {
-        val userView = usersManager.getUser(id = userPrincipal.userId)
-        return if (userView == null) ApiResponse.Error(status = HttpStatusCode.NotFound, errorMessage = "User not found")
-        else {
+    fun getProfile4User(): ApiResponse<UserResponse.Profile> = fold(
+        block = { usersManager.usersRepository.getUser(userPrincipal.userId) },
+        recover = { e: GetUserError -> ApiResponse.Error(status = HttpStatusCode.NotFound, errorMessage = "User not found") },
+        transform = { userEntity ->
             val profile = UserResponse.Profile(
-                username = userView.username,
-                email = userView.email,
-                avatarId = userView.avatarId
+                username = userEntity.username,
+                email = userEntity.email,
+                avatarId = userEntity.avatarId
             )
 
             ApiResponse.Ok(status = HttpStatusCode.OK, data = profile)
-        }
-    }
+        },
+    )
 
     context(userPrincipal: UserPrincipal.Authorized)
-    fun updateAvatar4User(data: ByteArray): ApiResponse<Unit> {
-        try {
-            val userView = usersManager.updateUserAvatar(userPrincipal.userId, data)
-            return ApiResponse.Ok(status = HttpStatusCode.OK, data = Unit)
-        } catch (e: Exception) {
-            return when(e) {
-                is  UnknownFileTypeException -> ApiResponse.Error(status = HttpStatusCode.UnprocessableEntity, errorMessage = e.message)
-                else -> ApiResponse.Error(status = HttpStatusCode.UnprocessableEntity, errorMessage = "Unable to upload avatar" ?: "Unknown Error")
+    fun updateAvatar4User(data: ByteArray): ApiResponse<Unit> = fold(
+        block = { usersManager.updateUserAvatar(userPrincipal.userId, data) },
+        recover = { e: UpsertAvatarError ->
+            when(e) {
+                is UpsertAvatarError.FileTypeError -> ApiResponse.Error(status = HttpStatusCode.UnprocessableEntity, errorMessage = e.message)
+                is UpsertAvatarError.UnknownError -> ApiResponse.Error(status = HttpStatusCode.UnprocessableEntity, errorMessage = e.message)
             }
+        },
+        transform = {
+            ApiResponse.Ok(status = HttpStatusCode.OK, data = Unit)
         }
-    }
+    )
 
     context(userPrincipal: UserPrincipal.Authorized)
     fun createApiKey4User(keyPermissions: UserResponse.ApiKeyPermissions): ApiResponse<String> {
@@ -67,7 +70,7 @@ class UserResource(
             val apiKey = apiKeysManager.generateNewApiKey(userId = userPrincipal.userId, keyName = keyPermissions.keyName, permissions = keyPermissions.permissions)
             return ApiResponse.Ok(status = HttpStatusCode.Created, data = apiKey)
         } catch (e: ApiKeyRepositoryException) {
-           return when(e) {
+            return when (e) {
                 is ApiKeyNameConflictException -> ApiResponse.Error(status = HttpStatusCode.BadRequest, errorMessage = "Api key already exists; Use a different name")
                 is ApiKeyUnknownPermissionException -> ApiResponse.Error(status = HttpStatusCode.BadRequest, errorMessage = "Cannot find provided permissions")
                 is ApiKeyInvalidNameException -> ApiResponse.Error(status = HttpStatusCode.BadRequest, errorMessage = "Api key name must only contain alphanumeric characters or dash -")
@@ -84,7 +87,7 @@ class UserResource(
             else ApiResponse.Error(status = HttpStatusCode.BadRequest, errorMessage = "Api key not found. Nothing to delete.")
         } catch (e: ApiKeyRepositoryException) {
             logger.error(e)
-            return when(e) {
+            return when (e) {
                 is ApiKeyNotFoundException -> ApiResponse.Error(status = HttpStatusCode.BadRequest, errorMessage = "Api key not found. Nothing to delete.")
                 is ApiKeyRepositoryException -> ApiResponse.Error(status = HttpStatusCode.InternalServerError, errorMessage = "Unable to delete ApiKey")
             }

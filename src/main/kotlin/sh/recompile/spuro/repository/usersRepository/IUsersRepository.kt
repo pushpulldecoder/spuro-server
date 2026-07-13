@@ -1,8 +1,14 @@
-package sh.recompile.spuro.repository.userRepository
+package sh.recompile.spuro.repository.usersRepository
 
+import arrow.core.raise.Raise
 import sh.recompile.spuro.database.model.UserEntity
+import sh.recompile.spuro.repository.usersRepository.usersRepositoryError.GetUserError
+import sh.recompile.spuro.repository.usersRepository.usersRepositoryError.UserAuthError
+import sh.recompile.spuro.repository.usersRepository.usersRepositoryError.PatchUserError
+import sh.recompile.spuro.repository.usersRepository.usersRepositoryError.PutUserError
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
+
 
 @OptIn(ExperimentalUuidApi::class)
 interface IUsersRepository {
@@ -13,31 +19,36 @@ interface IUsersRepository {
      * @throws UserNameAlreadyExistsException
      * @throws UserRepositoryException
      */
-    fun putUser(username: String, email: String, password: String): UserEntity
+    context(error: Raise<PutUserError>)
+    fun putUser(username: String, email: String, password: String)
 
     /**
      * Get [UserEntity] from id [UserEntity.id]
      * @throws UserRepositoryException
      */
     @OptIn(ExperimentalUuidApi::class)
-    fun getUser(id: Uuid): UserEntity?
+    context(error: Raise<GetUserError>)
+    fun getUser(id: Uuid): UserEntity
 
     /**
      * Get [UserEntity] from email [UserEntity.email]
      * @throws UserRepositoryException
      */
-    fun getUser(email: String): UserEntity?
+    context(error: Raise<GetUserError>)
+    fun getUser(email: String): UserEntity
 
     /**
      * Checks if [email] and [password] corresponds to any [UserEntity] and returns it
      * @throws UserRepositoryException
      */
-    fun validateAndGetUser(email: String, password: String): UserEntity?
+    context(error: Raise<UserAuthError>)
+    fun validateAndGetUser(email: String, password: String): UserEntity
 
     /**
      * Puts or updates user avatar
      * @return [UserEntity] with [UserEntity.avatarId] populated with avatar id
      * @throws UserRepositoryException
      */
-    fun putOrUpdateUserAvatar(userId: Uuid, avatarId: Uuid): UserEntity
+    context(error: Raise<PatchUserError>)
+    fun patchUserAvatar(userId: Uuid, avatarId: Uuid): UserEntity
 }

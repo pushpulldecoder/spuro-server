@@ -1,5 +1,6 @@
 package sh.recompile.spuro.authenticator
 
+import arrow.core.raise.fold
 import dev.zacsweers.metro.Inject
 import io.klogging.noCoLogger
 import io.ktor.http.*
@@ -10,6 +11,8 @@ import io.ktor.server.response.*
 import sh.recompile.spuro.application.AppConfig
 import sh.recompile.spuro.manager.ApiKeysManager
 import sh.recompile.spuro.manager.UsersManager
+import sh.recompile.spuro.repository.usersRepository.usersRepositoryError.GetUserError
+import sh.recompile.spuro.repository.usersRepository.usersRepositoryError.UserAuthError
 import kotlin.uuid.ExperimentalUuidApi
 
 
@@ -26,14 +29,20 @@ class SpuroAuthenticator(
         authenticationConfig.basic(name = AUTH_BASIC) {
             realm = "/"
             validate { credentials ->
-                val user = usersManager.validateAndGetUser(email = credentials.name, password = credentials.password)
-                if (user == null) {
-                    logger.warn("{auth} Credentials validation failed", AUTH_BASIC)
-                    UserPrincipal.Unauthorized
-                } else {
-                    logger.info("{auth} Valid user", AUTH_BASIC)
-                    UserPrincipal.Authorized.BasicAuth(userId = user.id.value, email = user.email)
-                }
+                fold(
+                    block = { usersManager.validateAndGetUser(email = credentials.name, password = credentials.password) },
+                    recover = { error: UserAuthError ->
+                        when (error) {
+                            is UserAuthError.UserNotFound -> logger.warn("{auth} {error} Credentials validation failed", AUTH_BASIC, error)
+                            is UserAuthError.InvalidUserCredentials -> logger.warn("{auth} {error} Credentials validation failed", AUTH_BASIC, error)
+                            is UserAuthError.UnknownError -> logger.warn("{auth} {error} Credentials validation failed", AUTH_BASIC, error)
+                        }
+                    },
+                    transform = { userEntity ->
+                        logger.info("{auth} Valid user", AUTH_BASIC)
+                        UserPrincipal.Authorized.BasicAuth(userId = userEntity.id.value, email = userEntity.email)
+                    }
+                )
             }
         }
     }
@@ -46,20 +55,23 @@ class SpuroAuthenticator(
             }
 
             validate { credentials ->
-//                    !!!   Validate issuer and other info
+//              !!! TODO   Validate issuer and other info
                 val email = credentials.payload.getClaim("email").asString()
                 if (email == "") {
                     logger.warn("{auth} Token validation failed", AUTH_JWT)
                     UserPrincipal.Unauthorized
                 } else {
-                    val user = usersManager.getUser(email = email)
-                    if (user == null) {
-                        logger.warn("{auth} Token validation failed", AUTH_JWT)
-                        UserPrincipal.Unauthorized
-                    } else {
-                        logger.info("{auth} Valid user", AUTH_JWT)
-                        UserPrincipal.Authorized.JwtAuth(userId = user.id.value, email = user.email)
-                    }
+                    fold(
+                        block = { usersManager.getUser(email = email) },
+                        recover = { error: GetUserError ->
+                            logger.warn("{auth} Token validation failed", AUTH_JWT)
+                            UserPrincipal.Unauthorized
+                        },
+                        transform = { userEntity ->
+                            logger.info("{auth} Valid user", AUTH_JWT)
+                            UserPrincipal.Authorized.JwtAuth(userId = userEntity.id.value, email = userEntity.email)
+                        }
+                    )
                 }
             }
 

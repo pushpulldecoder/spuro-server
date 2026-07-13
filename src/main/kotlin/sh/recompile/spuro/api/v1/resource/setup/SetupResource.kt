@@ -1,5 +1,6 @@
 package sh.recompile.spuro.api.v1.resource.setup
 
+import arrow.core.raise.fold
 import com.auth0.jwt.JWT
 import com.auth0.jwt.algorithms.Algorithm
 import dev.zacsweers.metro.Inject
@@ -15,9 +16,7 @@ import sh.recompile.spuro.application.AppConfig
 import sh.recompile.spuro.authenticator.SpuroAuthenticator
 import sh.recompile.spuro.authenticator.UserPrincipal
 import sh.recompile.spuro.manager.UsersManager
-import sh.recompile.spuro.repository.userRepository.UserEmailAlreadyExistsException
-import sh.recompile.spuro.repository.userRepository.UserNameAlreadyExistsException
-import sh.recompile.spuro.repository.userRepository.UserRepositoryException
+import sh.recompile.spuro.repository.usersRepository.usersRepositoryError.PutUserError
 import java.security.KeyFactory
 import java.security.interfaces.RSAPrivateKey
 import java.security.interfaces.RSAPublicKey
@@ -33,36 +32,20 @@ class SetupResource(
 ) : ApiV1() {
     private val logger = noCoLogger<SetupResource>()
 
-    fun ping(): ApiResponse<String> {
-        return ApiResponse.Ok(status = HttpStatusCode.OK, data = "pong")
-    }
+    fun ping(): ApiResponse<String> = ApiResponse.Ok(status = HttpStatusCode.OK, data = "pong")
 
-    fun register(request: SetupRequest.Register): ApiResponse<String> {
-        return try {
-            val userView = usersManager.putUser(request.username, request.email, request.password)
-            ApiResponse.Ok(status = HttpStatusCode.Created, data = "User created")
-        } catch (e: Exception) {
-            logger.error(e)
-            when (e) {
-                is UserEmailAlreadyExistsException -> ApiResponse.Error(
-                    status = HttpStatusCode.Conflict,
-                    errorMessage = e.message
-                )
-
-                is UserNameAlreadyExistsException -> ApiResponse.Error(
-                    status = HttpStatusCode.Conflict,
-                    errorMessage = e.message
-                )
-
-                is UserRepositoryException -> ApiResponse.Error(
-                    status = HttpStatusCode.UnprocessableEntity,
-                    errorMessage = "Unknown error"
-                )
-
-                else -> ApiResponse.Error(status = HttpStatusCode.InternalServerError, errorMessage = "Unknown error")
+    fun register(request: SetupRequest.Register) = fold(
+        block = { usersManager.putUser(request.username, request.email, request.password) },
+        recover = { error: PutUserError ->
+            when (error) {
+                is PutUserError.EmailAlreadyExists -> ApiResponse.Error(status = HttpStatusCode.Conflict, errorMessage = error.message)
+                is PutUserError.NameAlreadyExists -> ApiResponse.Error(status = HttpStatusCode.Conflict, errorMessage = error.message)
+                is PutUserError.UnknownError -> ApiResponse.Error(status = HttpStatusCode.UnprocessableEntity, errorMessage = "Unknown error")
             }
-        }
-    }
+        },
+        catch = { _ -> ApiResponse.Error(status = HttpStatusCode.UnprocessableEntity, errorMessage = "Unknown error") },
+        transform = { ApiResponse.Ok(status = HttpStatusCode.Created, data = "User created")  }
+    )
 
     context(userPrincipal: UserPrincipal.Authorized)
     fun login(): ApiResponse<String> {
@@ -83,7 +66,6 @@ class SetupResource(
     context(route: Route)
     override fun buildRoute() {
         with(route) {
-
             get<SetupRoute.Ping> {
                 val response = this@SetupResource.ping()
                 call.respond(apiResponse = response)

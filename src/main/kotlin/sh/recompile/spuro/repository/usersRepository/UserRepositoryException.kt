@@ -1,4 +1,4 @@
-package sh.recompile.spuro.repository.userRepository
+package sh.recompile.spuro.repository.usersRepository
 
 
 open class UserRepositoryException(override val message: String) : RuntimeException()

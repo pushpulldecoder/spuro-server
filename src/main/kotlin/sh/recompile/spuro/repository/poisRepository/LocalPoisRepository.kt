@@ -1,4 +1,4 @@
-package sh.recompile.spuro.repository.poiRepository
+package sh.recompile.spuro.repository.poisRepository
 
 import dev.zacsweers.metro.Inject
 import net.postgis.jdbc.geometry.Polygon

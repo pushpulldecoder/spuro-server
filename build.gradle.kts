@@ -11,7 +11,7 @@ plugins {
     alias(libs.plugins.kotlin.jvm)
     alias(libs.plugins.ktor)
     alias(libs.plugins.kotlin.plugin.serialization)
-    alias(libs.plugins.kotlinx.rpc.plugin)
+//    alias(libs.plugins.kotlinx.rpc.plugin)
     alias(libs.plugins.com.gradleup.shadow)
     alias(libs.plugins.org.flywaydb)
     alias(libs.plugins.di.metro)
@@ -48,13 +48,19 @@ dependencies {
 //    implementation(libs.ktor.server.task.scheduling.mongodb)
 //    implementation(libs.ktor.server.task.scheduling.jdbc)
 
-    api(libs.kotlinx.rpc.krpc.serialization.json)
-    api(libs.kotlinx.rpc.core)
+//    api(libs.kotlinx.rpc.krpc.serialization.json)
+//    api(libs.kotlinx.rpc.core)
 
 
 //    Coroutine
     implementation(libs.kotlinx.coroutines.core)
     implementation(libs.kotlinx.coroutines.reactor)
+
+//    Arrow kt
+    implementation(platform("io.arrow-kt:arrow-stack:2.2.3"))
+    // no versions on libraries
+    implementation("io.arrow-kt:arrow-core")
+    implementation("io.arrow-kt:arrow-fx-coroutines")
 
 //    Ktor
     implementation(libs.ktor.server.core)
@@ -140,8 +146,8 @@ dependencies {
 //    Xml parser
     implementation(libs.parser.ksoup)
 
-    implementation(libs.kotlinx.rpc.krpc.ktor.client)
-    implementation(libs.kotlinx.rpc.krpc.ktor.server)
+//    implementation(libs.kotlinx.rpc.krpc.ktor.client)
+//    implementation(libs.kotlinx.rpc.krpc.ktor.server)
 
 //    implementation(libs.logback.classic)
     implementation(libs.ktor.server.config.yaml)

@@ -2,9 +2,9 @@ package sh.recompile.spuro.manager
 
 import dev.zacsweers.metro.Inject
 import sh.recompile.spuro.database.model.PoiModel
-import sh.recompile.spuro.repository.poiRepository.IPoisRepository
+import sh.recompile.spuro.repository.poisRepository.IPoisRepository
 import sh.recompile.spuro.repository.pointsRepository.IPointsRepository
-import sh.recompile.spuro.repository.userRepository.IUsersRepository
+import sh.recompile.spuro.repository.usersRepository.IUsersRepository
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
