@@ -2,10 +2,11 @@ package sh.recompile.spuro.manager
 
 import dev.zacsweers.metro.Inject
 import io.klogging.noCoLogger
-import sh.recompile.spuro.database.model.ApiKeyEntity
-import sh.recompile.spuro.database.model.UserEntity
+import sh.recompile.spuro.database.model.ApiKeyModel
+import sh.recompile.spuro.database.model.UserModel
 import sh.recompile.spuro.extensions.Alice
 import sh.recompile.spuro.repository.apiKeyRepository.*
+import sh.recompile.spuro.repository.userRepository.IUsersRepository
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
@@ -14,6 +15,7 @@ import kotlin.uuid.Uuid
 @Inject
 class ApiKeysManager(
     private val apiKeysRepository: IApiKeysRepository,
+    private val usersRepository: IUsersRepository,
 ) {
     private val logger = noCoLogger<ApiKeysManager>()
 
@@ -56,12 +58,12 @@ class ApiKeysManager(
         return apiKeysRepository.deleteApiKey(userId = userId, keyName = keyName)
     }
 
-    fun getUser(apiKeyEntity: ApiKeyEntity): UserEntity {
-        return apiKeysRepository.getUser(apiKeyEntity = apiKeyEntity)
+    fun getUser(apiKeyModel: ApiKeyModel): UserModel? {
+        return usersRepository.getUser(apiKeyModel.userId)
     }
 
-    fun validateApiKey(apiKey: String): ApiKeyEntity? {
-        val apiKeyEntity = apiKeysRepository.getApiKey(apiKey)
-        return apiKeyEntity
+    fun validateApiKey(apiKey: String): ApiKeyModel? {
+        val apiKeyModel = apiKeysRepository.getApiKey(apiKey)
+        return apiKeyModel
     }
 }

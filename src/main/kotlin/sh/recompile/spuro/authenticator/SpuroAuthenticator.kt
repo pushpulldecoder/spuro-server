@@ -32,7 +32,7 @@ class SpuroAuthenticator(
                     UserPrincipal.Unauthorized
                 } else {
                     logger.info("{auth} Valid user", AUTH_BASIC)
-                    UserPrincipal.Authorized.BasicAuth(userId = user.id.value, email = user.email)
+                    UserPrincipal.Authorized.BasicAuth(userId = user.id, email = user.email)
                 }
             }
         }
@@ -58,7 +58,7 @@ class SpuroAuthenticator(
                         UserPrincipal.Unauthorized
                     } else {
                         logger.info("{auth} Valid user", AUTH_JWT)
-                        UserPrincipal.Authorized.JwtAuth(userId = user.id.value, email = user.email)
+                        UserPrincipal.Authorized.JwtAuth(userId = user.id, email = user.email)
                     }
                 }
             }
@@ -74,16 +74,21 @@ class SpuroAuthenticator(
         authenticationConfig.apiKey(name = AUTH_API_KEY) {
             headerName = "super-secret-key"
             validate { apiKeyString ->
-                val apiKeyEntity = apiKeysManager.validateApiKey(apiKey = apiKeyString)
-                if (apiKeyEntity == null) {
+                val apiKeyModel = apiKeysManager.validateApiKey(apiKey = apiKeyString)
+                if (apiKeyModel == null) {
                     logger.warn("{auth} Api validation failed", AUTH_API_KEY)
                     UserPrincipal.Unauthorized
                 } else {
                     try {
-                        val userEntity = apiKeysManager.getUser(apiKeyEntity = apiKeyEntity)
+                        val userEntity = apiKeysManager.getUser(apiKeyModel = apiKeyModel)
+                            ?: return@validate UserPrincipal.Unauthorized
                         logger.info("{auth} Valid user", AUTH_API_KEY)
 //                        val permissions = apiKeyView.permissions.mapNotNull { ResourcePermissionIdMap[it] }
-                        UserPrincipal.Authorized.ApiKeyAuth(userId = userEntity.id.value, email = userEntity.email, permissions = apiKeyEntity.permissions)
+                        UserPrincipal.Authorized.ApiKeyAuth(
+                            userId = userEntity.id,
+                            email = userEntity.email,
+                            permissions = apiKeyModel.permissions
+                        )
                     } catch (e: Exception) {
                         logger.error(e)
                         logger.warn("{auth} Api validation failed", AUTH_API_KEY)

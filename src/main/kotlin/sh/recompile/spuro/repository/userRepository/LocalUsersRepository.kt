@@ -8,25 +8,28 @@ import org.jetbrains.exposed.v1.jdbc.Database
 import org.postgresql.util.PSQLException
 import sh.recompile.spuro.database.factory.DatabaseFactory.Companion.dbTransactionBlocking
 import sh.recompile.spuro.database.model.UserEntity
+import sh.recompile.spuro.database.model.UserModel
 import sh.recompile.spuro.database.model.UsersTable
 import sh.recompile.spuro.extensions.Alice
 import sh.recompile.spuro.extensions.Alice.calculateHash
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
+
 @OptIn(ExperimentalUuidApi::class)
 @Inject
 class LocalUsersRepository(private val database: Database) : IUsersRepository {
     private val logger = noCoLogger<LocalUsersRepository>()
 
-    override fun putUser(username: String, email: String, password: String): UserEntity {
+    override fun putUser(username: String, email: String, password: String): UserModel {
         return try {
             dbTransactionBlocking(db = database) {
-                UserEntity.new {
+                val userEntity = UserEntity.new {
                     this.username = username
                     this.email = email
                     this.passwordHash = password.calculateHash()
                 }
+                UserModel.fromEntity(userEntity)
             }
         } catch (e: ExposedSQLException) {
             logger.error(e)
@@ -42,10 +45,14 @@ class LocalUsersRepository(private val database: Database) : IUsersRepository {
         }
     }
 
-    override fun getUser(id: Uuid): UserEntity? {
+    override fun getUser(id: Uuid): UserModel? {
         return try {
             dbTransactionBlocking(db = database, readOnly = true) {
-                val user = UserEntity.find { UsersTable.id eq id }.singleOrNull()
+                val user = UserEntity
+                    .find { UsersTable.id eq id }
+                    .map { UserModel.fromEntity(it) }
+                    .singleOrNull()
+
                 return@dbTransactionBlocking user
             }
         } catch (e: ExposedSQLException) {
@@ -57,10 +64,14 @@ class LocalUsersRepository(private val database: Database) : IUsersRepository {
         }
     }
 
-    override fun getUser(email: String): UserEntity? {
+    override fun getUser(email: String): UserModel? {
         return try {
             dbTransactionBlocking(db = database, readOnly = true) {
-                val user = UserEntity.find { UsersTable.email eq email }.singleOrNull()
+                val user = UserEntity
+                    .find { UsersTable.email eq email }
+                    .map { UserModel.fromEntity(it) }
+                    .singleOrNull()
+
                 return@dbTransactionBlocking user
             }
         } catch (e: ExposedSQLException) {
@@ -72,15 +83,18 @@ class LocalUsersRepository(private val database: Database) : IUsersRepository {
         }
     }
 
-    override fun validateAndGetUser(email: String, password: String): UserEntity? {
+    override fun validateAndGetUser(email: String, password: String): UserModel? {
         return try {
             dbTransactionBlocking(db = database, readOnly = true) {
-                val user = UserEntity.find { UsersTable.email eq email }.singleOrNull()
+                val userModel = UserEntity
+                    .find { UsersTable.email eq email }
+                    .map { UserModel.fromEntity(it) }
+                    .singleOrNull()
 
-                if (user == null) return@dbTransactionBlocking null
+                if (userModel == null) return@dbTransactionBlocking null
 
-                val isUserValidated = Alice.validateHash(plainText = password, goodHash = user.passwordHash)
-                if (isUserValidated) return@dbTransactionBlocking user
+                val isUserValidated = Alice.validateHash(plainText = password, goodHash = userModel.passwordHash)
+                if (isUserValidated) return@dbTransactionBlocking userModel
                 else return@dbTransactionBlocking null
             }
         } catch (e: ExposedSQLException) {
@@ -92,14 +106,16 @@ class LocalUsersRepository(private val database: Database) : IUsersRepository {
         }
     }
 
-    override fun putOrUpdateUserAvatar(userId: Uuid, avatarId: Uuid): UserEntity {
+    override fun putOrUpdateUserAvatar(userId: Uuid, avatarId: Uuid): UserModel {
         return try {
             dbTransactionBlocking(db = database) {
-                val user = UserEntity.find { UsersTable.id eq userId }.singleOrNull()
-                if (user == null) throw Exception("Unknown error")
+                val userEntity = UserEntity
+                    .find { UsersTable.id eq userId }
+                    .firstOrNull()
+                if (userEntity == null) throw Exception("Unknown error")
                 else {
-                    user.avatarId = avatarId
-                    user
+                    userEntity.avatarId = avatarId
+                    UserModel.fromEntity(userEntity)
                 }
             }
         } catch (e: ExposedSQLException) {

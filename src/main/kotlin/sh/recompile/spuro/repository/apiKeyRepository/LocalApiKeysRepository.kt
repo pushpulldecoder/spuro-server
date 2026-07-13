@@ -9,6 +9,7 @@ import org.jetbrains.exposed.v1.jdbc.Database
 import org.postgresql.util.PSQLException
 import sh.recompile.spuro.api.v1.ResourcePermissionIdMap
 import sh.recompile.spuro.database.model.ApiKeyEntity
+import sh.recompile.spuro.database.model.ApiKeyModel
 import sh.recompile.spuro.database.model.ApiKeysTable
 import sh.recompile.spuro.database.model.UserEntity
 import sh.recompile.spuro.database.utils.dbTransactionBlocking
@@ -21,7 +22,7 @@ import kotlin.uuid.Uuid
 class LocalApiKeysRepository(private val database: Database) : IApiKeysRepository {
     private val logger = noCoLogger<LocalApiKeysRepository>()
 
-    override fun putApiKey(userId: Uuid, keyName: String, keyValue: String, permissions: List<Int>): ApiKeyEntity {
+    override fun putApiKey(userId: Uuid, keyName: String, keyValue: String, permissions: List<Int>): ApiKeyModel {
         if (!isApiKeyNameValid(keyName = keyName)) throw ApiKeyInvalidNameException()
         val mappedPermissions = permissions.map { ResourcePermissionIdMap[it] }
         if (mappedPermissions.isEmpty()) throw ApiKeyUnknownPermissionException()
@@ -32,12 +33,13 @@ class LocalApiKeysRepository(private val database: Database) : IApiKeysRepositor
 
         try {
             return dbTransactionBlocking(db = database) {
-                ApiKeyEntity.new {
+                val apiKeyEntity = ApiKeyEntity.new {
                     this.user = user
                     this.keyName = keyName
                     this.keyValue = keyValue
                     this.permissions = permissions
                 }
+                ApiKeyModel.fromEntity(apiKeyEntity)
             }
         } catch (e: ExposedSQLException) {
             logger.error(e) { "Failed to insert $keyName" }
@@ -54,10 +56,13 @@ class LocalApiKeysRepository(private val database: Database) : IApiKeysRepositor
         }
     }
 
-    override fun getApiKey(apiKeyValue: String): ApiKeyEntity? {
+    override fun getApiKey(apiKeyValue: String): ApiKeyModel? {
         return try {
             dbTransactionBlocking(readOnly = true) {
-                ApiKeyEntity.find { ApiKeysTable.keyValue eq apiKeyValue }.firstOrNull()
+                val apiKeyEntity = ApiKeyEntity
+                    .find { ApiKeysTable.keyValue eq apiKeyValue }
+                    .firstOrNull() ?: return@dbTransactionBlocking null
+                ApiKeyModel.fromEntity(apiKeyEntity)
             }
         } catch (e: ExposedSQLException) {
             logger.error(e)
@@ -71,8 +76,9 @@ class LocalApiKeysRepository(private val database: Database) : IApiKeysRepositor
     override fun deleteApiKey(userId: Uuid, keyName: String): Boolean {
         return try {
             dbTransactionBlocking(db = database) {
-
-                val apiKeyEntity = ApiKeyEntity.find { (ApiKeysTable.userId eq userId) and (ApiKeysTable.keyName eq keyName) }.firstOrNull()
+                val apiKeyEntity = ApiKeyEntity
+                    .find { (ApiKeysTable.userId eq userId) and (ApiKeysTable.keyName eq keyName) }
+                    .firstOrNull()
                 if (apiKeyEntity == null) throw ApiKeyNotFoundException(message = "Cannot delete api key. Not found.")
                 apiKeyEntity.delete()
                 true
@@ -83,17 +89,6 @@ class LocalApiKeysRepository(private val database: Database) : IApiKeysRepositor
         } catch (e: Exception) {
             logger.error(e) { "Failed to delete $keyName" }
             throw ApiKeyRepositoryException(message = "Failed to delete $keyName. Unknown error.")
-        }
-    }
-
-    override fun getUser(apiKeyEntity: ApiKeyEntity): UserEntity {
-        return try {
-            dbTransactionBlocking(db = database) {
-                apiKeyEntity.user
-            }
-        } catch (e: Exception) {
-            logger.error(e)
-            throw ApiKeyRepositoryException(message = "Failed to get user from key")
         }
     }
 

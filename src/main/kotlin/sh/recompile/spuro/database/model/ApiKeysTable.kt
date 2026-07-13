@@ -6,6 +6,7 @@ import org.jetbrains.exposed.v1.core.dao.id.EntityID
 import org.jetbrains.exposed.v1.core.dao.id.UuidTable
 import org.jetbrains.exposed.v1.dao.UuidEntity
 import org.jetbrains.exposed.v1.dao.UuidEntityClass
+import org.jetbrains.exposed.v1.jdbc.JdbcTransaction
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
@@ -29,4 +30,28 @@ class ApiKeyEntity(id: EntityID<Uuid>) : UuidEntity(id) {
     var keyName by ApiKeysTable.keyName
     var keyValue by ApiKeysTable.keyValue
     var permissions by ApiKeysTable.permissions
+}
+
+data class ApiKeyModel(
+    val id: Uuid,
+    val userId: Uuid,
+    val keyName: String,
+    val keyValue: String,
+    val permissions: List<Int>,
+) {
+    companion object {
+
+        context(jdbcTransaction: JdbcTransaction)
+        fun fromEntity(entity: ApiKeyEntity): ApiKeyModel {
+            return with(jdbcTransaction) {
+                ApiKeyModel(
+                    id = entity.id.value,
+                    userId = entity.user.id.value,
+                    keyName = entity.keyName,
+                    keyValue = entity.keyValue,
+                    permissions = entity.permissions,
+                )
+            }
+        }
+    }
 }

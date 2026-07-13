@@ -1,8 +1,6 @@
 package sh.recompile.spuro.repository.apiKeyRepository
 
-import sh.recompile.spuro.database.model.ApiKeyEntity
-import sh.recompile.spuro.database.model.UserEntity
-import sh.recompile.spuro.database.utils.dbTransactionBlocking
+import sh.recompile.spuro.database.model.ApiKeyModel
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
@@ -11,33 +9,26 @@ import kotlin.uuid.Uuid
 interface IApiKeysRepository {
 
     /**
-     * Puts a new [ApiKeyEntity]
-     * @return Newly stored [ApiKeyEntity]
+     * Puts a new [ApiKeyModel]
+     * @return Newly stored [ApiKeyModel]
      * @throws ApiKeyRepositoryException
      * @throws ApiKeyNameConflictException
      * @throws ApiKeyValueConflictException
      * @throws ApiKeyUnknownPermissionException
      * @throws ApiKeyInvalidNameException
      */
-    fun putApiKey(userId: Uuid, keyName: String, keyValue: String, permissions: List<Int>): ApiKeyEntity
+    fun putApiKey(userId: Uuid, keyName: String, keyValue: String, permissions: List<Int>): ApiKeyModel
 
     /**
-     * Get [ApiKeyEntity] from [ApiKeyEntity.keyValue]
+     * Get [ApiKeyModel] from [ApiKeyModel.keyValue]
      * @throws ApiKeyRepositoryException
      */
-    fun getApiKey(apiKeyValue: String): ApiKeyEntity?
+    fun getApiKey(apiKeyValue: String): ApiKeyModel?
 
     /**
-     * Deletes [ApiKeyEntity] with [keyName]
+     * Deletes [ApiKeyModel] with [keyName]
      * @throws ApiKeyNotFoundException
      * @throws ApiKeyRepositoryException
      */
     fun deleteApiKey(userId: Uuid, keyName: String): Boolean
-
-//    *** Kinda an antipattern but not exactly. Find a better way to perform it if possible.
-    /**
-     * Extract [ApiKeyEntity.user]. Workaround to access [dbTransactionBlocking] context.
-     * @throws ApiKeyRepositoryException
-     */
-    fun getUser(apiKeyEntity: ApiKeyEntity): UserEntity
 }

@@ -1,6 +1,6 @@
 package sh.recompile.spuro.repository.userRepository
 
-import sh.recompile.spuro.database.model.UserEntity
+import sh.recompile.spuro.database.model.UserModel
 import kotlin.uuid.ExperimentalUuidApi
 import kotlin.uuid.Uuid
 
@@ -8,36 +8,36 @@ import kotlin.uuid.Uuid
 interface IUsersRepository {
 
     /**
-     * Puts a new [UserEntity]
+     * Puts a new [UserModel]
      * @throws UserEmailAlreadyExistsException
      * @throws UserNameAlreadyExistsException
      * @throws UserRepositoryException
      */
-    fun putUser(username: String, email: String, password: String): UserEntity
+    fun putUser(username: String, email: String, password: String): UserModel
 
     /**
-     * Get [UserEntity] from id [UserEntity.id]
+     * Get [UserModel] from id [UserModel.id]
      * @throws UserRepositoryException
      */
     @OptIn(ExperimentalUuidApi::class)
-    fun getUser(id: Uuid): UserEntity?
+    fun getUser(id: Uuid): UserModel?
 
     /**
-     * Get [UserEntity] from email [UserEntity.email]
+     * Get [UserModel] from email [UserModel.email]
      * @throws UserRepositoryException
      */
-    fun getUser(email: String): UserEntity?
+    fun getUser(email: String): UserModel?
 
     /**
-     * Checks if [email] and [password] corresponds to any [UserEntity] and returns it
+     * Checks if [email] and [password] corresponds to any [UserModel] and returns it
      * @throws UserRepositoryException
      */
-    fun validateAndGetUser(email: String, password: String): UserEntity?
+    fun validateAndGetUser(email: String, password: String): UserModel?
 
     /**
      * Puts or updates user avatar
-     * @return [UserEntity] with [UserEntity.avatarId] populated with avatar id
+     * @return [UserModel] with [UserModel.avatarId] populated with avatar id
      * @throws UserRepositoryException
      */
-    fun putOrUpdateUserAvatar(userId: Uuid, avatarId: Uuid): UserEntity
+    fun putOrUpdateUserAvatar(userId: Uuid, avatarId: Uuid): UserModel
 }
