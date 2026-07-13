@@ -11,10 +11,11 @@ plugins {
     alias(libs.plugins.kotlin.jvm)
     alias(libs.plugins.ktor)
     alias(libs.plugins.kotlin.plugin.serialization)
-    alias(libs.plugins.kotlinx.rpc.plugin)
+//    alias(libs.plugins.kotlinx.rpc.plugin)
     alias(libs.plugins.com.gradleup.shadow)
     alias(libs.plugins.org.flywaydb)
     alias(libs.plugins.di.metro)
+//    alias(libs.plugins.io.kotest)
 }
 
 ktor {
@@ -48,13 +49,17 @@ dependencies {
 //    implementation(libs.ktor.server.task.scheduling.mongodb)
 //    implementation(libs.ktor.server.task.scheduling.jdbc)
 
-    api(libs.kotlinx.rpc.krpc.serialization.json)
-    api(libs.kotlinx.rpc.core)
+//    api(libs.kotlinx.rpc.krpc.serialization.json)
+//    api(libs.kotlinx.rpc.core)
 
 
 //    Coroutine
     implementation(libs.kotlinx.coroutines.core)
     implementation(libs.kotlinx.coroutines.reactor)
+
+//    Arrow kt
+    implementation(libs.arrow.core)
+    implementation(libs.arrow.fx.coroutines)
 
 //    Ktor
     implementation(libs.ktor.server.core)
@@ -103,8 +108,17 @@ dependencies {
     implementation(libs.exposed.kotlin.datetime)
     implementation(libs.hikari)
     implementation(libs.org.flyway)
-    implementation("io.ktor:ktor-server-forwarded-header:3.4.0")
+
+    testImplementation(platform(libs.junit.bom))
     testImplementation(libs.junit.jupiter)
+    testImplementation(libs.junit.jupiter.api)
+    testImplementation(libs.junit.jupiter.params)
+    testImplementation(libs.junit.jupiter.engine)
+    testImplementation(libs.junit.platform.launcher)
+    testImplementation(libs.mockk)
+    testImplementation(libs.assertj.arrow.core)
+
+
     runtimeOnly(libs.org.flyway.postgresql)
 
     implementation(libs.locationtech.jts)
@@ -140,18 +154,26 @@ dependencies {
 //    Xml parser
     implementation(libs.parser.ksoup)
 
-    implementation(libs.kotlinx.rpc.krpc.ktor.client)
-    implementation(libs.kotlinx.rpc.krpc.ktor.server)
+//    implementation(libs.kotlinx.rpc.krpc.ktor.client)
+//    implementation(libs.kotlinx.rpc.krpc.ktor.server)
 
 //    implementation(libs.logback.classic)
     implementation(libs.ktor.server.config.yaml)
     testImplementation(libs.ktor.server.test.host)
-    testImplementation(libs.kotlin.test.junit)
+//    testImplementation(libs.kotlin.test.junit)
     testImplementation(libs.kotlin.test)
+
+//    testImplementation(libs.io.kotest.assertions)
+//    testImplementation(libs.io.kotest.property)
+//    testImplementation(libs.io.kotest.runner.junit5)
 }
 
 configurations.all {
     exclude("ch.qos.logback")
+}
+
+tasks.withType<Test>().configureEach {
+    useJUnitPlatform()
 }
 
 // TODO: Gradle doesn't generate accessors for this use case, so we can't call `tasks.shadowJar` directly like the other examples.
