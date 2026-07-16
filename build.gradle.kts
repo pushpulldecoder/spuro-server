@@ -58,8 +58,8 @@ dependencies {
     implementation(libs.kotlinx.coroutines.reactor)
 
 //    Arrow kt
-    implementation(libs.arrow.core)
-    implementation(libs.arrow.fx.coroutines)
+//    implementation(libs.arrow.core)
+//    implementation(libs.arrow.fx.coroutines)
 
 //    Ktor
     implementation(libs.ktor.server.core)
@@ -116,7 +116,7 @@ dependencies {
     testImplementation(libs.junit.jupiter.engine)
     testImplementation(libs.junit.platform.launcher)
     testImplementation(libs.mockk)
-    testImplementation(libs.assertj.arrow.core)
+//    testImplementation(libs.assertj.arrow.core)
 
 
     runtimeOnly(libs.org.flyway.postgresql)
