@@ -15,14 +15,16 @@ import sh.recompile.spuro.api.v1.respond
 import sh.recompile.spuro.application.AppConfig
 import sh.recompile.spuro.authenticator.SpuroAuthenticator
 import sh.recompile.spuro.authenticator.UserPrincipal
+import sh.recompile.spuro.extensions.sError.SError
 import sh.recompile.spuro.manager.UsersManager
-import sh.recompile.spuro.repository.usersRepository.usersRepositoryError.PutUserError
+import sh.recompile.spuro.repository.usersRepository.ExposedSQLError
+import sh.recompile.spuro.repository.usersRepository.UserEmailConflictError
+import sh.recompile.spuro.repository.usersRepository.UsernameConflictError
 import java.security.KeyFactory
 import java.security.interfaces.RSAPrivateKey
 import java.security.interfaces.RSAPublicKey
 import java.security.spec.PKCS8EncodedKeySpec
 import java.util.*
-import kotlin.uuid.ExperimentalUuidApi
 
 
 @Inject
@@ -36,11 +38,12 @@ class SetupResource(
 
     fun register(request: SetupRequest.Register): ApiResponse<String> = fold(
         block = { usersManager.putUser(request.username, request.email, request.password) },
-        recover = { error: PutUserError ->
+        recover = { error: SError ->
             when (error) {
-                is PutUserError.EmailAlreadyExists -> ApiResponse.Error(status = HttpStatusCode.Conflict, errorMessage = error.message)
-                is PutUserError.NameAlreadyExists -> ApiResponse.Error(status = HttpStatusCode.Conflict, errorMessage = error.message)
-                is PutUserError.UnknownError -> ApiResponse.Error(status = HttpStatusCode.UnprocessableEntity, errorMessage = "Unknown error")
+                is UsernameConflictError -> ApiResponse.Error(status = HttpStatusCode.Conflict, errorMessage = "Username already exists")
+                is UserEmailConflictError -> ApiResponse.Error(status = HttpStatusCode.Conflict, errorMessage = "Email already exists")
+                is ExposedSQLError -> ApiResponse.Error(status = HttpStatusCode.InternalServerError, errorMessage = "Unexpected error occurred")
+                is SError -> ApiResponse.Error(status = HttpStatusCode.UnprocessableEntity, errorMessage = "Unknown error")
             }
         },
         catch = { _ -> ApiResponse.Error(status = HttpStatusCode.UnprocessableEntity, errorMessage = "Unknown error") },
@@ -62,7 +65,6 @@ class SetupResource(
         return ApiResponse.Ok(status = HttpStatusCode.OK, data = token)
     }
 
-    @OptIn(ExperimentalUuidApi::class)
     context(route: Route)
     override fun buildRoute() {
         with(route) {

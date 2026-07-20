@@ -14,15 +14,15 @@ import sh.recompile.spuro.api.v1.respond
 import sh.recompile.spuro.application.AppConfig
 import sh.recompile.spuro.authenticator.SpuroAuthenticator
 import sh.recompile.spuro.authenticator.UserPrincipal
+import sh.recompile.spuro.extensions.sError.SError
 import sh.recompile.spuro.manager.ApiKeysManager
 import sh.recompile.spuro.manager.UsersManager
 import sh.recompile.spuro.repository.apiKeyRepository.*
-import sh.recompile.spuro.repository.fileRepository.filesRepositoryError.UpsertAvatarError
-import sh.recompile.spuro.repository.usersRepository.usersRepositoryError.GetUserError
-import kotlin.uuid.ExperimentalUuidApi
+import sh.recompile.spuro.repository.fileRepository.FileFormatError
+import sh.recompile.spuro.repository.fileRepository.FileIOError
+import sh.recompile.spuro.repository.usersRepository.UserNotFoundError
 
 
-@OptIn(ExperimentalUuidApi::class)
 @Inject
 class UserResource(
     private val appConfig: AppConfig,
@@ -38,7 +38,12 @@ class UserResource(
     context(userPrincipal: UserPrincipal.Authorized)
     fun getProfile4User(): ApiResponse<UserResponse.Profile> = fold(
         block = { usersManager.getUser(userPrincipal.userId) },
-        recover = { e: GetUserError -> ApiResponse.Error(status = HttpStatusCode.NotFound, errorMessage = "User not found") },
+        recover = { error: SError ->
+            when (error) {
+                is UserNotFoundError -> ApiResponse.Error(status = HttpStatusCode.NotFound, errorMessage = "User not found")
+                is SError -> ApiResponse.Error(status = HttpStatusCode.InternalServerError, errorMessage = "Unknown error")
+            }
+        },
         transform = { userEntity ->
             val profile = UserResponse.Profile(
                 username = userEntity.username,
@@ -53,10 +58,11 @@ class UserResource(
     context(userPrincipal: UserPrincipal.Authorized)
     fun updateAvatar4User(data: ByteArray): ApiResponse<Unit> = fold(
         block = { usersManager.updateUserAvatar(userPrincipal.userId, data) },
-        recover = { e: UpsertAvatarError ->
-            when(e) {
-                is UpsertAvatarError.FileTypeError -> ApiResponse.Error(status = HttpStatusCode.UnprocessableEntity, errorMessage = e.message)
-                is UpsertAvatarError.UnknownError -> ApiResponse.Error(status = HttpStatusCode.UnprocessableEntity, errorMessage = e.message)
+        recover = { error: SError ->
+            when (error) {
+                is FileFormatError -> ApiResponse.Error(status = HttpStatusCode.UnprocessableEntity, errorMessage = "Invalid file format. Use PNG or JPEG file")
+                is FileIOError -> ApiResponse.Error(status = HttpStatusCode.UnprocessableEntity, errorMessage = "Unknown Error")
+                is SError -> ApiResponse.Error(status = HttpStatusCode.UnprocessableEntity, errorMessage = "Unknown Error")
             }
         },
         transform = {

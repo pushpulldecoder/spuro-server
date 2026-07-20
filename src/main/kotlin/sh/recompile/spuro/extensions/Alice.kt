@@ -23,7 +23,6 @@ object Alice {
     const val PBKDF2_INDEX: Int = 2
 
 
-    @OptIn(ExperimentalStdlibApi::class)
     fun generateRandomHex(size: Int): String {
         val random = SecureRandom()
         val bytes = ByteArray(size) // 256-bit key
@@ -39,7 +38,6 @@ object Alice {
      * @param plainText the api key to hash
      * @return a salted PBKDF2 hash of the api key
      */
-    @OptIn(ExperimentalStdlibApi::class)
     @Throws(NoSuchAlgorithmException::class, InvalidKeySpecException::class)
     fun calculateHash(plainText: String): String {
 
@@ -66,7 +64,6 @@ object Alice {
      * @param goodHash the hash of the valid plain text
      * @return true if the plain text is correct, false if not
      */
-    @OptIn(ExperimentalStdlibApi::class)
     @Throws(NoSuchAlgorithmException::class, InvalidKeySpecException::class)
     fun validateHash(plainText: String, goodHash: String): Boolean {
         // Decode the hash into its parameters

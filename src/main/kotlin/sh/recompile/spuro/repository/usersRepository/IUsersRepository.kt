@@ -2,53 +2,66 @@ package sh.recompile.spuro.repository.usersRepository
 
 import arrow.core.raise.Raise
 import sh.recompile.spuro.database.model.UserEntity
-import sh.recompile.spuro.repository.usersRepository.usersRepositoryError.GetUserError
-import sh.recompile.spuro.repository.usersRepository.usersRepositoryError.UserAuthError
-import sh.recompile.spuro.repository.usersRepository.usersRepositoryError.PatchUserError
-import sh.recompile.spuro.repository.usersRepository.usersRepositoryError.PutUserError
-import kotlin.uuid.ExperimentalUuidApi
+import sh.recompile.spuro.extensions.sError.SError
 import kotlin.uuid.Uuid
 
 
-@OptIn(ExperimentalUuidApi::class)
 interface IUsersRepository {
 
     /**
      * Puts a new [UserEntity]
-     * @throws UserEmailAlreadyExistsException
-     * @throws UserNameAlreadyExistsException
-     * @throws UserRepositoryException
+     * @param username Must be unique
+     * @param email Must be unique
+     * @param password Must be valid
+     * @throws UsernameConflictError
+     * @throws UserEmailConflictError
+     * @throws ExposedSQLError
+     * @throws SError
+     * @return Unit if successfully creates a new user
      */
-    context(error: Raise<PutUserError>)
+    context(error: Raise<SError>)
     fun putUser(username: String, email: String, password: String)
 
     /**
      * Get [UserEntity] from id [UserEntity.id]
-     * @throws UserRepositoryException
+     * @param id [UserEntity.id] to locate
+     * @throws UserNotFoundError User with [UserEntity.id] not found
+     * @throws SError Uncaught exception
+     * @return [UserEntity]
      */
-    @OptIn(ExperimentalUuidApi::class)
-    context(error: Raise<GetUserError>)
+    context(error: Raise<SError>)
     fun getUser(id: Uuid): UserEntity
 
     /**
      * Get [UserEntity] from email [UserEntity.email]
-     * @throws UserRepositoryException
+     * @param email [UserEntity.email] to locate
+     * @throws UserNotFoundError User with [UserEntity.email] not found
+     * @throws SError Uncaught exception
+     * @return [UserEntity]
      */
-    context(error: Raise<GetUserError>)
+    context(error: Raise<SError>)
     fun getUser(email: String): UserEntity
 
     /**
      * Checks if [email] and [password] corresponds to any [UserEntity] and returns it
-     * @throws UserRepositoryException
+     * @param email Email to validate
+     * @param  password Plain password to validate
+     * @throws UserNotFoundError
+     * @throws InvalidUserCredentials
+     * @throws SError
+     * @return [UserEntity]
      */
-    context(error: Raise<UserAuthError>)
+    context(error: Raise<SError>)
     fun validateAndGetUser(email: String, password: String): UserEntity
 
     /**
-     * Puts or updates user avatar
-     * @return [UserEntity] with [UserEntity.avatarId] populated with avatar id
-     * @throws UserRepositoryException
+     * Updates [UserEntity.avatarId] with a new value
+     * @param userId
+     * @param avatarId New [UserEntity.avatarId]
+     * @throws UserNotFoundError
+     * @throws SError
+     * @return [UserEntity] with updated value
      */
-    context(error: Raise<PatchUserError>)
+    context(error: Raise<SError>)
     fun patchUserAvatar(userId: Uuid, avatarId: Uuid): UserEntity
 }
