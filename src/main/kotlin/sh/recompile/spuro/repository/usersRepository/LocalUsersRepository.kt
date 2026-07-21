@@ -74,6 +74,20 @@ class LocalUsersRepository(private val database: Database) : IUsersRepository {
     }
 
     context(error: Raise<SError>)
+    override fun patchUserAvatar(userId: Uuid, avatarId: Uuid): UserEntity = try {
+        dbTransactionBlocking(db = database) {
+            val userEntity = UserEntity.find { UsersTable.id eq userId }.singleOrNull()
+            ensureNotNull(userEntity) { error.raise(UserNotFoundError(message = "User $userId not found")) }
+
+            userEntity.avatarId = avatarId
+            userEntity
+        }
+    } catch (e: Exception) {
+        logger.error(e)
+        error.raise(SError(message = "Failed to patch user. Unknown error.", exception = e))
+    }
+
+    context(error: Raise<SError>)
     override fun validateAndGetUser(email: String, password: String): UserEntity = try {
         dbTransactionBlocking(db = database, readOnly = true) {
             val userEntity = UserEntity.find { UsersTable.email eq email }.singleOrNull()
@@ -87,19 +101,5 @@ class LocalUsersRepository(private val database: Database) : IUsersRepository {
     } catch (e: Exception) {
         logger.error(e)
         error.raise(SError(message = "Failed to validate user. Unknown error.", exception = e))
-    }
-
-    context(error: Raise<SError>)
-    override fun patchUserAvatar(userId: Uuid, avatarId: Uuid): UserEntity = try {
-        dbTransactionBlocking(db = database) {
-            val userEntity = UserEntity.find { UsersTable.id eq userId }.singleOrNull()
-            ensureNotNull(userEntity) { error.raise(UserNotFoundError(message = "User $userId not found")) }
-            
-            userEntity.avatarId = avatarId
-            userEntity
-        }
-    } catch (e: Exception) {
-        logger.error(e)
-        error.raise(SError(message = "Failed to patch user. Unknown error.", exception = e))
     }
 }

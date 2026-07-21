@@ -1,35 +1,49 @@
 package sh.recompile.spuro.extensions.sError
 
 import arrow.core.Either
-import arrow.core.raise.RaiseDSL
 import arrow.core.raise.context.Raise
+import arrow.core.raise.context.withError
 import kotlin.contracts.ExperimentalContracts
-import kotlin.contracts.InvocationKind.AT_MOST_ONCE
-import kotlin.contracts.InvocationKind.EXACTLY_ONCE
 import kotlin.contracts.contract
-import arrow.core.raise.withError as withErrorExt
 
 
 open class SError(
     open val message: String? = null,
     open val exception: Exception? = null
-)
 
-@OptIn(ExperimentalContracts::class)
+
+) {
+    override fun hashCode(): Int {
+        var result = message.hashCode()
+        result = 31 * result + exception.hashCode()
+        return result
+    }
+
+    override fun equals(other: Any?): Boolean {
+        if (this === other) return true
+        if (javaClass != other?.javaClass) return false
+
+        other as SError
+
+        if (message != other.message) return false
+        if (exception != other.exception) return false
+
+        return true
+    }
+}
+
 context(raise: Raise<Error>)
-@RaiseDSL
 inline fun <Error, OtherError, A> withErrorAndLog(
     block: context(Raise<OtherError>) () -> A,
     log: (OtherError) -> Unit,
     transform: (OtherError) -> Error,
-): A {
-    contract {
-        callsInPlace(block, EXACTLY_ONCE)
-        callsInPlace(transform, AT_MOST_ONCE)
-    }
-    return raise.withErrorExt(transform, block)
-}
-
+): A = withError(
+    block = block,
+    transform = {
+        log(it)
+        transform(it)
+    },
+)
 
 @OptIn(ExperimentalContracts::class)
 fun <L, R> Either<L, R>.isLeft2(): Boolean {
