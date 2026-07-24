@@ -36,24 +36,26 @@ class UserResource(
     }
 
     context(userPrincipal: UserPrincipal.Authorized)
-    fun getProfile4User(): ApiResponse<UserResponse.Profile> = fold(
-        block = { usersManager.getUser(userPrincipal.userId) },
-        recover = { error: SError ->
-            when (error) {
-                is UserNotFoundError -> ApiResponse.Error(status = HttpStatusCode.NotFound, errorMessage = "User not found")
-                is SError -> ApiResponse.Error(status = HttpStatusCode.InternalServerError, errorMessage = "Unknown error")
-            }
-        },
-        transform = { userEntity ->
-            val profile = UserResponse.Profile(
-                username = userEntity.username,
-                email = userEntity.email,
-                avatarId = userEntity.avatarId
-            )
+    fun getProfile4User(): ApiResponse<UserResponse.Profile> {
+        val userEntityEither = usersManager.getUser(userPrincipal.userId)
+        return userEntityEither.fold(
+            ifLeft = { error: SError ->
+                when (error) {
+                    is UserNotFoundError -> ApiResponse.Error(status = HttpStatusCode.NotFound, errorMessage = "User not found")
+                    is SError -> ApiResponse.Error(status = HttpStatusCode.InternalServerError, errorMessage = "Unknown error")
+                }
+            },
+            ifRight = { userEntity ->
+                val profile = UserResponse.Profile(
+                    username = userEntity.username,
+                    email = userEntity.email,
+                    avatarId = userEntity.avatarId
+                )
 
-            ApiResponse.Ok(status = HttpStatusCode.OK, data = profile)
-        },
-    )
+                ApiResponse.Ok(status = HttpStatusCode.OK, data = profile)
+            }
+        )
+    }
 
     context(userPrincipal: UserPrincipal.Authorized)
     fun updateAvatar4User(data: ByteArray): ApiResponse<Unit> = fold(

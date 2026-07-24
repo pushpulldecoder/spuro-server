@@ -1,6 +1,6 @@
 package sh.recompile.spuro.repository.usersRepository
 
-import arrow.core.raise.Raise
+import arrow.core.Either
 import sh.recompile.spuro.database.model.UserEntity
 import sh.recompile.spuro.extensions.sError.SError
 import kotlin.uuid.Uuid
@@ -20,11 +20,9 @@ interface IUsersRepository {
      * @throws ExposedSQLError
      * @throws SError
      *
-     * @return Unit if successfully creates a new user
+     * @return [UsernameConflictError] | [UserEmailConflictError] | [ExposedSQLError] | [SError] || [Unit] if successfully creates a new user
      */
-    context(error: Raise<SError>)
-    fun putUser(username: String, email: String, password: String)
-
+    fun putUser(username: String, email: String, password: String): Either<SError, Unit>
     /**
      * Get [UserEntity] from id [UserEntity.id]
      *
@@ -33,10 +31,9 @@ interface IUsersRepository {
      * @throws UserNotFoundError User with [UserEntity.id] not found
      * @throws SError Uncaught exception
      *
-     * @return [UserEntity]
+     * @return [UserNotFoundError] | [SError] || [UserEntity]
      */
-    context(error: Raise<SError>)
-    fun getUser(id: Uuid): UserEntity
+    fun getUser(id: Uuid): Either<SError, UserEntity>
 
     /**
      * Get [UserEntity] from email [UserEntity.email]
@@ -46,10 +43,9 @@ interface IUsersRepository {
      * @throws UserNotFoundError User with [UserEntity.email] not found
      * @throws SError Uncaught exception
      *
-     * @return [UserEntity]
+     * @return [UserNotFoundError] | [SError] || [UserEntity]
      */
-    context(error: Raise<SError>)
-    fun getUser(email: String): UserEntity
+    fun getUser(email: String): Either<SError, UserEntity>
 
     /**
      * Updates [UserEntity.avatarId] with a new value
@@ -60,10 +56,9 @@ interface IUsersRepository {
      * @throws UserNotFoundError
      * @throws SError
      *
-     * @return [UserEntity] with updated value
+     * @return [SError] | [UserNotFoundError] || [UserEntity] with updated value
      */
-    context(error: Raise<SError>)
-    fun patchUserAvatar(userId: Uuid, avatarId: Uuid): UserEntity
+    fun patchUserAvatar(userId: Uuid, avatarId: Uuid): Either<SError, UserEntity>
 
     /**
      * Checks if [email] and [password] corresponds to any [UserEntity] and returns it
@@ -75,8 +70,7 @@ interface IUsersRepository {
      * @throws InvalidUserCredentials
      * @throws SError
      *
-     * @return [UserEntity]
+     * @return [UserNotFoundError] | [InvalidUserCredentials] | [SError] || [UserEntity]
      */
-    context(error: Raise<SError>)
-    fun validateAndGetUser(email: String, password: String): UserEntity
+    fun validateAndGetUser(email: String, password: String): Either<SError, UserEntity>
 }

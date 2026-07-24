@@ -1,7 +1,9 @@
 package sh.recompile.spuro.repository.fileRepository
 
-import arrow.core.raise.context.Raise
+import arrow.core.Either
+import arrow.core.left
 import arrow.core.raise.either
+import arrow.core.right
 import com.sksamuel.scrimage.ImmutableImage
 import com.sksamuel.scrimage.nio.JpegWriter
 import com.sksamuel.scrimage.nio.PngWriter
@@ -11,7 +13,6 @@ import dev.zacsweers.metro.Inject
 import io.klogging.noCoLogger
 import sh.recompile.spuro.application.AppConfig
 import sh.recompile.spuro.extensions.sError.SError
-import sh.recompile.spuro.extensions.sError.isLeft2
 import java.io.File
 import java.io.IOException
 import kotlin.uuid.Uuid
@@ -34,12 +35,10 @@ class LocalFilesRepository(private val appConfig: AppConfig) : IFilesRepository 
         createDataDirectories()
     }
 
-
-    context(error: Raise<SError>)
-    override fun upsertUserAvatarFile(imageByteArray: ByteArray): Uuid {
+    override fun upsertUserAvatarFile(imageByteArray: ByteArray): Either<SError, Uuid> {
         val metadata = Kim.readMetadata(bytes = imageByteArray)
-        try {
-            return when (metadata?.mediaFormat) {
+        return try {
+            when (metadata?.mediaFormat) {
                 MediaFormat.PNG -> {
                     val newAvatarId = Uuid.random()
 
@@ -47,7 +46,7 @@ class LocalFilesRepository(private val appConfig: AppConfig) : IFilesRepository 
                     val avatarFile = File(avatarDir, newAvatarId.toString())
                     image.output(PngWriter.NoCompression, avatarFile)
 
-                    newAvatarId
+                    newAvatarId.right()
                 }
 
                 MediaFormat.JPEG -> {
@@ -57,35 +56,32 @@ class LocalFilesRepository(private val appConfig: AppConfig) : IFilesRepository 
                     val avatarFile = File(avatarDir, newAvatarId.toString())
                     image.output(JpegWriter.Default, avatarFile)
 
-                    newAvatarId
+                    newAvatarId.right()
                 }
 
-                else -> error.raise(FileFormatError(message = "Unknown file format", exception = null))
+                else -> FileFormatError(message = "Unknown file format", exception = null).left()
             }
         } catch (e: IOException) {
-            error.raise(FileIOError(message = "Unable to save image file. Unknown error", exception = e))
+            FileIOError(message = "Unable to save image file. Unknown error", exception = e).left()
         } catch (e: Exception) {
-            error.raise(SError(message = "Unable to save image file. Unknown error", exception = e))
+            SError(message = "Unable to save image file. Unknown error", exception = e).left()
         }
     }
 
-    context(error: Raise<FileNotFound>)
-    override fun getUserAvatarFile(fileId: Uuid): File {
+    override fun getUserAvatarFile(fileId: Uuid): Either<FileNotFound, File> {
         val avatarFile = File(avatarDir, fileId.toString())
-        if (avatarFile.exists()) return avatarFile
-        else error.raise(FileNotFound)
+        return if (avatarFile.exists()) avatarFile.right()
+        else FileNotFound.left()
     }
 
-    context(error: Raise<SError>)
-    override fun deleteUserAvatarFile(fileId: Uuid) {
+    override fun deleteUserAvatarFile(fileId: Uuid): Either<SError, Unit> = either {
+        val avatarFile = getUserAvatarFile(fileId)
         try {
-            val avatarFile = either { getUserAvatarFile(fileId) }
-            if (avatarFile.isLeft2()) return
-            avatarFile.value.delete()
+            avatarFile.onRight { it.delete() }
         } catch (e: IOException) {
-            error.raise(FileIOError(message = "Unable to delete $fileId file", exception = e))
+            raise(FileIOError(message = "Unable to delete $fileId file", exception = e))
         } catch (e: Exception) {
-            error.raise(SError(message = "Unable to delete $fileId file. Unknown error", exception = e))
+            raise(SError(message = "Unable to delete $fileId file. Unknown error", exception = e))
         }
     }
 }

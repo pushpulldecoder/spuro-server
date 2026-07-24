@@ -1,12 +1,11 @@
 package sh.recompile.spuro.manager
 
-import arrow.core.raise.Raise
-import arrow.core.raise.context.withError
+import arrow.core.Either
+import arrow.core.raise.either
 import dev.zacsweers.metro.Inject
 import io.klogging.noCoLogger
 import sh.recompile.spuro.database.model.UserEntity
 import sh.recompile.spuro.extensions.sError.SError
-import sh.recompile.spuro.extensions.sError.withErrorAndLog
 import sh.recompile.spuro.repository.fileRepository.FileFormatError
 import sh.recompile.spuro.repository.fileRepository.FileIOError
 import sh.recompile.spuro.repository.fileRepository.IFilesRepository
@@ -22,82 +21,126 @@ class UsersManager(
 ) {
     private val logger = noCoLogger<UsersManager>()
 
-    context(error: Raise<SError>)
-    fun putUser(username: String, email: String, password: String) {
+    /**
+     * Puts a new [UserEntity]
+     *
+     * @param username Must be unique
+     * @param email Must be unique
+     * @param password Must be valid
+     *
+     * @throws UsernameConflictError
+     * @throws UserEmailConflictError
+     * @throws ExposedSQLError
+     * @throws SError
+     *
+     * @return [ExposedSQLError] | [SError] || [Unit] if successfully creates a new user
+     */
+    fun putUser(username: String, email: String, password: String): Either<SError, Unit> {
         return usersRepository.putUser(username, email, password)
     }
 
     /**
-     * Get user from [UserEntity.id]
-     * @throws [UserNotFoundError]
+     * Get [UserEntity] from id [UserEntity.id]
+     *
+     * @param id [UserEntity.id] to locate
+     *
+     * @throws UserNotFoundError User with [UserEntity.id] not found
+     * @throws SError Uncaught exception
+     *
+     * @return [UserNotFoundError] | [SError] || [UserEntity]
      */
-    context(error: Raise<SError>)
-    fun getUser(id: Uuid): UserEntity {
+    fun getUser(id: Uuid): Either<SError, UserEntity> {
         return usersRepository.getUser(id)
     }
 
-    context(error: Raise<SError>)
-    fun getUser(email: String): UserEntity {
+    /**
+     * Get [UserEntity] from email [UserEntity.email]
+     *
+     * @param email [UserEntity.email] to locate
+     *
+     * @throws UserNotFoundError User with [UserEntity.email] not found
+     * @throws SError Uncaught exception
+     *
+     * @return [UserNotFoundError] | [SError] || [UserEntity]
+     */
+    fun getUser(email: String): Either<SError, UserEntity> {
         return usersRepository.getUser(email)
     }
 
-    context(error: Raise<SError>)
-    fun validateAndGetUser(email: String, password: String): UserEntity {
+    /**
+     * Checks if [email] and [password] corresponds to any [UserEntity] and returns it
+     *
+     * @param email Email to validate
+     * @param  password Plain password to validate
+     *
+     * @throws UserNotFoundError
+     * @throws InvalidUserCredentials
+     * @throws SError
+     *
+     * @return [UserNotFoundError] | [InvalidUserCredentials] | [SError] || [UserEntity]
+     */
+    fun validateAndGetUser(email: String, password: String): Either<SError, UserEntity> {
         return usersRepository.validateAndGetUser(email, password)
     }
 
     /**
+     * Deletes current avatar file if present and creates new one from [imageByteArray]
+     *
+     * @param userId
+     * @param imageByteArray Byte array of avatar file. Must be PNG or JPEG
+     *
      * @throws FileFormatError
-     * @throws FileIOError
      * @throws SError
+     *
+     * @return [FileFormatError] | [SError] || [UserEntity] with updated value
      */
-    context(error: Raise<SError>)
-    fun updateUserAvatar(userId: Uuid, imageByteArray: ByteArray): UserEntity {
-        val storedUserEntity = withErrorAndLog(
-            block = { getUser(id = userId) },
-            log = { error ->
-                when (error) {
-                    is UserNotFoundError -> logger.warn("User not found")
-                    is SError -> logger.error("Unknown error")
+    fun updateUserAvatar(userId: Uuid, imageByteArray: ByteArray): Either<SError, UserEntity> = either {
+        val storedUserEntity = getUser(id = userId).mapLeft { error ->
+            when (error) {
+                is UserNotFoundError -> {
+                    logger.warn("User not found")
+                    SError(message = "Invalid credentials")
                 }
-            },
-            transform = { error: SError ->
-                when (error) {
-                    is UserNotFoundError -> SError(message = "Invalid credentials")
-                    is SError -> SError(message = "Unknown Error")
+
+                is SError -> {
+                    logger.error("Unknown error")
+                    SError(message = "Unknown Error")
                 }
-            },
-        )
+            }
+        }.bind()
 
         val currentAvatarFileId = storedUserEntity.avatarId
         if (currentAvatarFileId != null) deleteAvatarFile(currentAvatarFileId)
 
-        val fileId = withError(
-            block = { filesRepository.upsertUserAvatarFile(imageByteArray) },
-            transform = { error ->
+        val fileId = filesRepository.upsertUserAvatarFile(imageByteArray)
+            .mapLeft { error ->
                 when (error) {
                     is FileFormatError -> error
                     is FileIOError -> SError(message = error.message, exception = error.exception)
                     is SError -> error
                 }
-            },
-        )
+            }.bind()
 
-        val patchedUserEntity = withError(
-            block = { usersRepository.patchUserAvatar(userId = userId, avatarId = fileId) },
-            transform = { error ->
+        usersRepository.patchUserAvatar(userId = userId, avatarId = fileId)
+            .mapLeft { error ->
                 when (error) {
                     is UserNotFoundError -> SError(message = "Invalid credentials")
                     is SError -> SError(message = "Unknown Error")
                 }
-            },
-        )
-
-        return patchedUserEntity
+            }.bind()
     }
 
-    context(raise: Raise<SError>)
-    fun deleteAvatarFile(fileId: Uuid) {
+    /**
+     * Delete avatar file [fileId]
+     *
+     * @param fileId File name to delete
+     *
+     * @throws FileIOError
+     * @throws SError
+     *
+     * @return [FileIOError] | [SError] || [Unit] if successfully deleted
+     */
+    fun deleteAvatarFile(fileId: Uuid): Either<SError, Unit> {
         return filesRepository.deleteUserAvatarFile(fileId)
     }
 }
